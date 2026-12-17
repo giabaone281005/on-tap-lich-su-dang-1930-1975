@@ -1,0 +1,4088 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi PT — Lịch Sử Đảng CSVN (1930–1975)</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-2: #f1efe9;
+      --surface-hover: #faf8f5;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #e7e5e4;
+      --primary: #b91c1c;
+      --primary-hover: #991b1b;
+      --primary-soft: #fef2f2;
+      --primary-border: #fecaca;
+      --gold: #b45309;
+      --gold-soft: #fffbeb;
+      --gold-border: #fde68a;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow-sm: 0 1px 2px rgba(28,25,23,0.06);
+      --shadow-md: 0 6px 18px rgba(28,25,23,0.08);
+      --shadow-lg: 0 14px 34px rgba(28,25,23,0.12);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121110;
+      --surface: #1c1917;
+      --surface-2: #262220;
+      --surface-hover: #2c2725;
+      --text: #f5f5f4;
+      --text-muted: #a8a29e;
+      --border: #332e2b;
+      --primary: #ef4444;
+      --primary-hover: #f87171;
+      --primary-soft: rgba(239, 68, 68, 0.14);
+      --primary-border: rgba(239, 68, 68, 0.32);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --gold-border: rgba(245, 158, 11, 0.32);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --green-border: rgba(74, 222, 128, 0.32);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 8px 20px rgba(0,0,0,0.38);
+      --shadow-lg: 0 16px 36px rgba(0,0,0,0.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #b91c1c, #dc2626 60%, #d97706);
+      color: #fef08a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .progress-mini-bar {
+      width: 64px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #f59e0b);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .icon-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--primary-border);
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-tabs {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      padding: 12px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .nav-tab:hover { color: var(--text); }
+
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-count {
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .nav-tab.active .tab-count {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 20px 64px;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .era-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .era-card::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--era-color, var(--primary));
+    }
+
+    .era-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-border);
+    }
+
+    .era-card.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .era-years {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--era-color, var(--primary));
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .era-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin: 2px 0 4px;
+    }
+
+    .era-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Toolbar / Controls */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-box .search-ico {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.92rem;
+      opacity: 0.65;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .pill-btn.gold.active {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .pill-btn.blue.active {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    /* Timeline */
+    .timeline-list {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--primary), #d97706, #1d4ed8, #15803d);
+      border-radius: 999px;
+      opacity: 0.35;
+    }
+
+    .tl-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .tl-item:hover {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .tl-item.mastered {
+      border-left: 4px solid var(--green);
+      opacity: 0.88;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -24px;
+      top: 20px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--primary-border);
+    }
+
+    .tl-item.must-know .tl-dot {
+      background: #f59e0b;
+      box-shadow: 0 0 0 3px var(--gold-border);
+    }
+
+    .tl-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .tl-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .date-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-weight: 800;
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .tag.hot {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .tag.page {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .tl-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .tl-body {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .tl-body ul {
+      margin: 6px 0 0 18px;
+    }
+
+    .tl-body li { margin-bottom: 3px; }
+
+    .tl-note {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: var(--gold-soft);
+      border-left: 3px solid var(--gold);
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .master-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .master-btn.done {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    /* Blur self-test mode */
+    .blurred {
+      filter: blur(6px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+
+    .blurred.revealed {
+      filter: none;
+    }
+
+    /* Definitions / Documents Grid */
+    .def-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+
+    .def-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .def-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-border);
+    }
+
+    .def-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .def-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .def-cat {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+
+    .def-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .def-content {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .def-content ul {
+      margin: 6px 0 0 18px;
+    }
+
+    .def-content li { margin-bottom: 4px; }
+
+    .quote-box {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--primary);
+      font-style: italic;
+      font-size: 0.86rem;
+    }
+
+    .pt-tip {
+      margin-top: auto;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      font-size: 0.82rem;
+    }
+
+    /* Comparison Tables */
+    .comp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .comp-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .comp-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 800;
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    td:first-child {
+      font-weight: 700;
+      background: var(--surface-hover);
+      width: 170px;
+    }
+
+    .highlight-red { color: var(--primary); font-weight: 700; }
+    .highlight-green { color: var(--green); font-weight: 700; }
+    .highlight-gold { color: var(--gold); font-weight: 700; }
+
+    /* Flashcards */
+    .fc-shell {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .fc-stage {
+      perspective: 1200px;
+      margin: 18px 0;
+    }
+
+    .fc-card {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .fc-card.flipped { transform: rotateY(180deg); }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .fc-back {
+      transform: rotateY(180deg);
+      background: var(--surface);
+      border-color: var(--primary-border);
+      text-align: left;
+      align-items: flex-start;
+      justify-content: flex-start;
+      overflow-y: auto;
+    }
+
+    .fc-label {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .fc-counter {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .fc-q {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-top: 14px;
+    }
+
+    .fc-hint {
+      margin-top: 18px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .fc-a {
+      margin-top: 32px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      width: 100%;
+    }
+
+    .fc-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+
+    .btn:hover { background: var(--surface-2); }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.primary:hover { background: var(--primary-hover); }
+    .btn.green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .btn.danger { background: var(--danger-soft); color: var(--danger); border-color: var(--primary-border); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Quiz */
+    .quiz-shell {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .quiz-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      flex: 1 1 120px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .stat-box .lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+    }
+
+    .quiz-q {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 10px 0 18px;
+      line-height: 1.5;
+    }
+
+    .quiz-opts {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-opt .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .quiz-opt.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--text);
+    }
+
+    .quiz-opt.correct .opt-letter {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .quiz-opt.wrong .opt-letter {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .quiz-explain {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 11px;
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .quiz-explain.show { display: block; }
+
+    .quiz-nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .q-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q-dot.current { border-color: var(--primary); color: var(--primary); border-width: 2px; }
+    .q-dot.ok { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .q-dot.bad { background: var(--danger-soft); color: var(--danger); border-color: var(--primary-border); }
+
+    .empty-state {
+      text-align: center;
+      padding: 42px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Print Cheat Sheet */
+    @media print {
+      .topbar, .nav-wrap, .toolbar, .master-btn, .hero-grid { display: none !important; }
+      body { background: #fff; color: #000; }
+      .tl-item, .def-card, .comp-card { break-inside: avoid; box-shadow: none; border-color: #ccc; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 14px; }
+      main { padding: 14px 12px 50px; }
+      .def-grid { grid-template-columns: 1fr; }
+      .fc-face { padding: 20px 16px; }
+      .fc-q { font-size: 1.06rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">★</div>
+        <div>
+          <h1>Ôn Thi PT: Lịch Sử Đảng CSVN (1930–1975)</h1>
+          <p>Trích lọc chuẩn Giáo trình Bộ GD&amp;ĐT (9/2019) — Chương 1 &amp; Chương 2 (tr. 14–116)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="progress-chip" title="Tiến độ các mốc đã đánh dấu thuộc">
+          <span>Đã thuộc: <strong id="masteredCount">0/0</strong></span>
+          <div class="progress-mini-bar"><div class="progress-mini-fill" id="masteredFill"></div></div>
+        </div>
+        <button class="icon-btn" id="printBtn" title="In tờ tổng hợp ôn nhanh">🖨️ In ôn nhanh</button>
+        <button class="icon-btn" id="themeBtn" title="Đổi giao diện Sáng / Tối">🌙 Tối</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="timeline">⏱️ Mốc Thời Gian <span class="tab-count" id="cnt-timeline">0</span></button>
+      <button class="nav-tab" data-tab="definitions">📚 Định Nghĩa &amp; Văn Kiện <span class="tab-count" id="cnt-def">0</span></button>
+      <button class="nav-tab" data-tab="compare">⚖️ Bảng So Sánh (Bẫy PT) <span class="tab-count" id="cnt-comp">0</span></button>
+      <button class="nav-tab" data-tab="flashcards">🃏 Flashcards <span class="tab-count" id="cnt-fc">0</span></button>
+      <button class="nav-tab" data-tab="quiz">🎯 Luyện Trắc Nghiệm PT <span class="tab-count" id="cnt-quiz">0</span></button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- TAB 1: TIMELINE -->
+    <section id="tab-timeline" class="tab-panel active">
+      <div class="hero-grid" id="eraGrid"></div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-ico">🔍</span>
+          <input type="text" id="tlSearch" placeholder="Tìm năm, hội nghị, sự kiện, nhân vật (vd: TW 8, 1946, Đồng Khởi)..." />
+        </div>
+        <div class="filter-group">
+          <button class="pill-btn gold" id="tlHotToggle">⭐ Chỉ xem trọng tâm PT</button>
+          <button class="pill-btn blue" id="tlHideDateToggle">🙈 Che mốc ngày</button>
+          <button class="pill-btn blue" id="tlHideEventToggle">🙈 Che nội dung</button>
+          <button class="pill-btn" id="tlUnmasteredToggle">📌 Chưa thuộc</button>
+        </div>
+      </div>
+
+      <div class="timeline-list" id="timelineList"></div>
+    </section>
+
+    <!-- TAB 2: DEFINITIONS & DOCUMENTS -->
+    <section id="tab-definitions" class="tab-panel">
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-ico">🔍</span>
+          <input type="text" id="defSearch" placeholder="Tìm định nghĩa, văn kiện, nghị quyết, khẩu hiệu..." />
+        </div>
+        <div class="filter-group" id="defFilters"></div>
+      </div>
+      <div class="def-grid" id="defGrid"></div>
+    </section>
+
+    <!-- TAB 3: COMPARISONS -->
+    <section id="tab-compare" class="tab-panel">
+      <div id="compList"></div>
+    </section>
+
+    <!-- TAB 4: FLASHCARDS -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="fc-shell">
+        <div class="toolbar">
+          <div class="filter-group" id="fcFilters"></div>
+          <div class="filter-group">
+            <button class="pill-btn" id="fcOnlyUnknown">📌 Chỉ ôn chưa nhớ</button>
+            <button class="pill-btn" id="fcShuffle">🔀 Đảo thẻ</button>
+          </div>
+        </div>
+
+        <div class="fc-stage">
+          <div class="fc-card" id="fcCard">
+            <div class="fc-face fc-front">
+              <span class="fc-label" id="fcCat">Chủ đề</span>
+              <span class="fc-counter" id="fcCounter">1 / 1</span>
+              <div class="fc-q" id="fcQ">Đang tải...</div>
+              <div class="fc-hint">Nhấp vào thẻ hoặc nhấn <strong>Space</strong> để lật xem đáp án</div>
+            </div>
+            <div class="fc-face fc-back">
+              <span class="fc-label">Đáp án chuẩn giáo trình</span>
+              <span class="fc-counter" id="fcCounterBack">1 / 1</span>
+              <div class="fc-a" id="fcA"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="btn" id="fcPrev">← Thẻ trước</button>
+          <button class="btn danger" id="fcMarkHard">❌ Chưa nhớ (1)</button>
+          <button class="btn green" id="fcMarkKnown">✅ Đã nhớ (2)</button>
+          <button class="btn primary" id="fcNext">Thẻ tiếp →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: QUIZ -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="quiz-shell">
+        <div class="toolbar">
+          <div class="filter-group" id="quizFilters"></div>
+          <div class="filter-group">
+            <button class="pill-btn" id="quizShuffleBtn">🔀 Đảo đề</button>
+            <button class="pill-btn gold" id="quizWrongOnlyBtn">🎯 Làm lại câu sai</button>
+            <button class="pill-btn" id="quizResetBtn">🔄 Làm lại từ đầu</button>
+          </div>
+        </div>
+
+        <div class="quiz-stats">
+          <div class="stat-box"><div class="num" id="qStatDone">0/0</div><div class="lbl">Đã làm</div></div>
+          <div class="stat-box"><div class="num" style="color:var(--green)" id="qStatCorrect">0</div><div class="lbl">Đúng</div></div>
+          <div class="stat-box"><div class="num" style="color:var(--danger)" id="qStatWrong">0</div><div class="lbl">Sai</div></div>
+          <div class="stat-box"><div class="num" style="color:var(--gold)" id="qStatScore">0%</div><div class="lbl">Tỷ lệ đúng</div></div>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="tag hot" id="quizEraBadge">Giai đoạn</span>
+            <span class="tag page" id="quizIdxBadge">Câu 1 / 1</span>
+          </div>
+          <div class="quiz-q" id="quizQ">Đang tải câu hỏi...</div>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <div class="quiz-explain" id="quizExplain"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:18px;gap:10px;flex-wrap:wrap;">
+            <button class="btn" id="quizPrevBtn">← Câu trước</button>
+            <button class="btn primary" id="quizNextBtn">Câu tiếp theo →</button>
+          </div>
+        </div>
+
+        <div class="quiz-nav-grid" id="quizNavGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STUDY_DATA = {
+  "eras": [
+    {
+      "id": "e1",
+      "years": "1930",
+      "short": "1930 — Thành lập Đảng",
+      "title": "Đảng ra đời & Cương lĩnh đầu tiên",
+      "color": "#b91c1c",
+      "pages": "Tr. 14–31"
+    },
+    {
+      "id": "e2",
+      "years": "1930 – 1945",
+      "short": "1930–1945 — Giành chính quyền",
+      "title": "Đấu tranh giành chính quyền & CMT8",
+      "color": "#d97706",
+      "pages": "Tr. 31–60"
+    },
+    {
+      "id": "e3",
+      "years": "1945 – 1954",
+      "short": "1945–1954 — Chống Pháp",
+      "title": "Bảo vệ chính quyền & Chống Pháp",
+      "color": "#1d4ed8",
+      "pages": "Tr. 61–87"
+    },
+    {
+      "id": "e4",
+      "years": "1954 – 1975",
+      "short": "1954–1975 — Chống Mỹ",
+      "title": "CNXH miền Bắc & Chống Mỹ cứu nước",
+      "color": "#15803d",
+      "pages": "Tr. 87–116"
+    }
+  ],
+  "timeline": [
+    {
+      "id": "t01",
+      "era": "e1",
+      "date": "6-1 đến 7-2-1930",
+      "hot": true,
+      "page": "tr. 26–28",
+      "title": "Hội nghị thành lập Đảng Cộng sản Việt Nam tại Cửu Long (Hồng Kông)",
+      "summary": "Nguyễn Ái Quốc (phái viên Quốc tế Cộng sản) triệu tập và chủ trì hợp nhất các tổ chức cộng sản thành một chính đảng duy nhất.",
+      "bullets": [
+        "Thành phần: 2 đại biểu Đông Dương CS Đảng (Trịnh Đình Cửu, Nguyễn Đức Cảnh) và 2 đại biểu An Nam CS Đảng (Châu Văn Liêm, Nguyễn Thiệu).",
+        "Thống nhất 5 điểm lớn: bỏ thành kiến cũ; định tên Đảng là <strong>Đảng Cộng sản Việt Nam</strong>; thảo Chính cương và Điều lệ sơ lược; định kế hoạch thống nhất trong nước; cử Ban Trung ương lâm thời.",
+        "Thông qua <strong>4 văn kiện</strong> do Nguyễn Ái Quốc soạn thảo: <em>Chánh cương vắn tắt</em>, <em>Sách lược vắn tắt</em>, <em>Chương trình tóm tắt</em>, <em>Điều lệ vắn tắt</em>.",
+        "Hội nghị có giá trị như một Đại hội Đảng."
+      ],
+      "note": "BẪY PT: Đông Dương Cộng sản Liên đoàn KHÔNG tham dự Hội nghị hợp nhất, mà gia nhập sau vào ngày <strong>24-2-1930</strong>. Ngày kỷ niệm <strong>3-2</strong> do <strong>Đại hội III (9-1960)</strong> quyết nghị!"
+    },
+    {
+      "id": "t02",
+      "era": "e1",
+      "date": "3-2-1930",
+      "hot": true,
+      "page": "tr. 26",
+      "title": "Ngày kỷ niệm thành lập Đảng Cộng sản Việt Nam",
+      "summary": "Đại hội đại biểu toàn quốc lần thứ III của Đảng (9-1960) quyết nghị lấy ngày 3-2 dương lịch hằng năm làm ngày kỷ niệm thành lập Đảng.",
+      "bullets": [
+        "Sản phẩm kết hợp 3 yếu tố: <strong>Chủ nghĩa Mác–Lênin (+ tư tưởng HCM) + Phong trào công nhân + Phong trào yêu nước Việt Nam</strong>.",
+        "Chấm dứt hoàn toàn sự khủng hoảng, bế tắc về đường lối cứu nước."
+      ],
+      "note": "Cương lĩnh chính trị đầu tiên (2-1930) gồm <strong>2 văn kiện</strong>: <em>Chánh cương vắn tắt</em> và <em>Sách lược vắn tắt</em> (phân biệt với 4 văn kiện thông qua tại Hội nghị)."
+    },
+    {
+      "id": "t03",
+      "era": "e1",
+      "date": "24-2-1930",
+      "hot": true,
+      "page": "tr. 28",
+      "title": "Hoàn thành thống nhất hoàn toàn các tổ chức cộng sản trong nước",
+      "summary": "Lâm thời chấp ủy Đảng Cộng sản Việt Nam ra Quyết nghị chấp nhận Đông Dương Cộng sản Liên đoàn gia nhập Đảng Cộng sản Việt Nam.",
+      "bullets": [
+        "Trước đó, 3 tổ chức cộng sản ra đời nửa cuối 1929: Đông Dương CS Đảng (17-6-1929, 312 Khâm Thiên, báo <em>Búa liềm</em>), Đông Dương CS Liên đoàn (9–12/1929, từ Tân Việt), An Nam CS Đảng (11-1929, Khánh Hội Sài Gòn, <em>Tạp chí Bônsơvich</em>)."
+      ],
+      "note": "Trước 1930 nhớ mốc Chi bộ Cộng sản đầu tiên: <strong>3-1929 tại số 5D phố Hàm Long (Hà Nội)</strong>."
+    },
+    {
+      "id": "t04",
+      "era": "e2",
+      "date": "5-1930 – 9-1930",
+      "hot": true,
+      "page": "tr. 32",
+      "title": "Cao trào cách mạng 1930–1931 và Xô viết Nghệ – Tĩnh",
+      "summary": "Phong trào đấu tranh bùng nổ mạnh mẽ từ 1-5-1930, đỉnh cao tháng 9-1930 ở Nghệ An, Hà Tĩnh với sự ra đời của chính quyền Xô viết ở thôn, xã.",
+      "bullets": [
+        "8-1930: Tổng bãi công công nhân Bến Thủy – Vinh đánh dấu thời kỳ đấu tranh kịch liệt.",
+        "12-9-1930: Cuộc biểu tình nông dân <strong>Hưng Nguyên (Nghệ An)</strong> bị máy bay Pháp ném bom giết <strong>171 người</strong>.",
+        "4-1931: Toàn bộ BCH Trung ương bị bắt, phong trào tạm lắng xuống."
+      ],
+      "note": "Xô viết Nghệ – Tĩnh là các ủy ban tự quản do tổ chức đảng lãnh đạo ban chấp hành nông hội thực hiện ở thôn, xã."
+    },
+    {
+      "id": "t05",
+      "era": "e2",
+      "date": "14 đến 31-10-1930",
+      "hot": true,
+      "page": "tr. 33–35",
+      "title": "Hội nghị Trung ương 1 & Luận cương chính trị tháng 10-1930",
+      "summary": "Họp tại Hương Cảng (Hồng Kông), thông qua Luận cương chính trị do Trần Phú soạn thảo.",
+      "bullets": [
+        "Đổi tên <strong>Đảng Cộng sản Việt Nam</strong> thành <strong>Đảng Cộng sản Đông Dương</strong>.",
+        "Bầu đồng chí <strong>Trần Phú</strong> làm Tổng Bí thư đầu tiên.",
+        "Khẳng định: <em>“Vấn đề thổ địa là cái cốt của cách mạng tư sản dân quyền”</em>; động lực chính chỉ gồm <strong>công nhân và nông dân</strong>."
+      ],
+      "note": "BẪY PT: Luận cương 10-1930 có 3 hạn chế lớn (không nêu rõ mâu thuẫn chủ yếu, nặng đấu tranh giai cấp/ruộng đất hơn GPDT, không có chiến lược đại đoàn kết rộng rãi) do ảnh hưởng tư tưởng <strong>tả khuynh</strong>."
+    },
+    {
+      "id": "t06",
+      "era": "e2",
+      "date": "18-11-1930",
+      "hot": true,
+      "page": "tr. 35",
+      "title": "Chỉ thị thành lập “Hội phản đế Đồng minh”",
+      "summary": "Thường vụ Trung ương Đảng ban hành Chỉ thị thành lập tổ chức mặt trận dân tộc thống nhất đầu tiên.",
+      "bullets": [
+        "Nhằm tập hợp đoàn kết các giai cấp, tầng lớp dân tộc chống đế quốc."
+      ],
+      "note": "Đây là tổ chức <strong>mặt trận đầu tiên</strong> do Đảng chủ trương thành lập."
+    },
+    {
+      "id": "t07",
+      "era": "e2",
+      "date": "11-4-1931",
+      "hot": true,
+      "page": "tr. 35–36",
+      "title": "Quốc tế Cộng sản công nhận Đảng CS Đông Dương là chi bộ độc lập",
+      "summary": "Giai đoạn 1931 bị địch khủng bố ác liệt nhưng Đảng khẳng định vị thế quốc tế.",
+      "bullets": [
+        "18-4-1931: Tổng Bí thư Trần Phú bị bắt tại Sài Gòn; 6-9-1931 hy sinh tại Nhà thương Chợ Quán (<em>“Hãy giữ vững chí khí chiến đấu!”</em>).",
+        "5-1931: Thường vụ TW phê phán chủ trương sai lầm của Xứ ủy Trung Kỳ (<em>“thanh trừ trí, phú, địa, hào...”</em>).",
+        "6-6-1931: Nguyễn Ái Quốc bị Anh bắt giam ở Hồng Kông (đầu 1934 ra tù về Liên Xô)."
+      ]
+    },
+    {
+      "id": "t08",
+      "era": "e2",
+      "date": "15-6-1932",
+      "hot": false,
+      "page": "tr. 36–37",
+      "title": "Chương trình hành động của Đảng Cộng sản Đông Dương",
+      "summary": "Lê Hồng Phong và các đồng chí công bố theo chỉ thị Quốc tế Cộng sản để khôi phục tổ chức Đảng và phong trào.",
+      "bullets": [
+        "3-1933: Hà Huy Tập (bút danh <strong>Hồng Thế Công</strong>) xuất bản <em>Sơ thảo lịch sử phong trào cộng sản Đông Dương</em>.",
+        "Đầu 1934: Thành lập <strong>Ban Chỉ huy ở ngoài</strong> của Đảng CS Đông Dương."
+      ]
+    },
+    {
+      "id": "t09",
+      "era": "e2",
+      "date": "Tháng 3-1935",
+      "hot": true,
+      "page": "tr. 37–38",
+      "title": "Đại hội đại biểu lần thứ nhất của Đảng (Ma Cao, Trung Quốc)",
+      "summary": "Đánh dấu sự phục hồi hệ thống tổ chức của Đảng và phong trào cách mạng quần chúng.",
+      "bullets": [
+        "3 nhiệm vụ trước mắt: củng cố phát triển Đảng; đẩy mạnh vận động tập hợp quần chúng; mở rộng tuyên truyền chống đế quốc, chống chiến tranh, ủng hộ Liên Xô và CM Trung Quốc.",
+        "Bầu đồng chí <strong>Lê Hồng Phong</strong> làm Tổng Bí thư; cử Nguyễn Ái Quốc làm đại diện Đảng bên cạnh Quốc tế Cộng sản.",
+        "Hạn chế: chưa đặt nhiệm vụ giải phóng dân tộc lên hàng đầu (Hồ Chí Minh nhận xét chính sách Đại hội Ma Cao <em>“không sát với phong trào cách mạng thế giới và trong nước lúc bấy giờ”</em>)."
+      ],
+      "note": "BẪY PT: Địa điểm Đại hội I là <strong>Ma Cao (Trung Quốc)</strong>, Tổng Bí thư là <strong>Lê Hồng Phong</strong> (không phải Trần Phú!)."
+    },
+    {
+      "id": "t10",
+      "era": "e2",
+      "date": "Tháng 7-1935",
+      "hot": false,
+      "page": "tr. 38",
+      "title": "Đại hội VII Quốc tế Cộng sản (Mátxcơva)",
+      "summary": "Xác định kẻ thù nguy hiểm trước mắt là chủ nghĩa phát xít; chủ trương lập mặt trận nhân dân rộng rãi chống phát xít, bảo vệ dân chủ và hòa bình.",
+      "bullets": [
+        "Đoàn ĐCS Đông Dương tham dự: <strong>Lê Hồng Phong, Nguyễn Thị Minh Khai, Hoàng Văn Nọn</strong>.",
+        "Lê Hồng Phong được bầu làm Ủy viên BCH Quốc tế Cộng sản."
+      ]
+    },
+    {
+      "id": "t11",
+      "era": "e2",
+      "date": "26-7-1936",
+      "hot": true,
+      "page": "tr. 38–39",
+      "title": "Hội nghị Trung ương 2 (Thượng Hải) — Mở đầu Cao trào dân chủ 1936–1939",
+      "summary": "Do Lê Hồng Phong chủ trì, định lại chính sách mới phù hợp tình hình Chính phủ Mặt trận Nhân dân Pháp lên cầm quyền.",
+      "bullets": [
+        "Nhiệm vụ trước mắt: chống phát xít, chống chiến tranh đế quốc, chống <strong>phản động thuộc địa và tay sai</strong>; đòi <strong>tự do, dân chủ, cơm áo và hòa bình</strong>.",
+        "Thành lập <strong>Mặt trận nhân dân phản đế rộng rãi</strong>.",
+        "Chuyển sang hình thức đấu tranh <strong>công khai, nửa công khai, hợp pháp, nửa hợp pháp</strong> kết hợp bí mật, bất hợp pháp.",
+        "8-1936 đến 3-1938: Đồng chí <strong>Hà Huy Tập</strong> làm Tổng Bí thư."
+      ],
+      "note": "Phong trào tiêu biểu 1936–1937: <em>Đông Dương đại hội</em> (Nam Kỳ có 600 Ủy ban hành động), bãi công công nhân vùng mỏ (12-11-1936), đón rước Gôđa & Brêviê, Hội truyền bá quốc ngữ (cuối 1937)."
+    },
+    {
+      "id": "t12",
+      "era": "e2",
+      "date": "Tháng 10-1936",
+      "hot": true,
+      "page": "tr. 39–40",
+      "title": "Văn kiện “Chung quanh vấn đề chiến sách mới”",
+      "summary": "Bước đầu khắc phục hạn chế của Luận cương 10-1930 về mối quan hệ giữa giải phóng dân tộc và cách mạng ruộng đất.",
+      "bullets": [
+        "Khẳng định: <em>“Cuộc dân tộc giải phóng không nhất thiết phải kết chặt với cuộc cách mạng điền địa”</em>; phải chọn địch nhân chính, nguy hiểm nhất để tập trung lực lượng đánh thắng."
+      ],
+      "note": "BẪY PT: Văn kiện này là <strong>bước đầu khắc phục</strong> hạn chế Luận cương 10-1930 (khắc phục <strong>triệt để</strong> là Hội nghị TW 8 tháng 5-1941)."
+    },
+    {
+      "id": "t13",
+      "era": "e2",
+      "date": "29 – 30-3-1938",
+      "hot": true,
+      "page": "tr. 39–41",
+      "title": "Hội nghị Trung ương tháng 3-1938 & Mặt trận Dân chủ Đông Dương",
+      "summary": "Quyết định lập Mặt trận Dân chủ Đông Dương và bầu Tổng Bí thư Nguyễn Văn Cừ.",
+      "bullets": [
+        "Đổi tên mặt trận thành <strong>Mặt trận Dân chủ Đông Dương</strong>.",
+        "Bầu <strong>Nguyễn Văn Cừ</strong> làm Tổng Bí thư (năm 1939 xuất bản tác phẩm nổi tiếng <em>Tự chỉ trích</em>).",
+        "Sách lý luận công khai 1937–1938: <em>Tờrốtxky và phản cách mạng</em> (Hà Huy Tập / Thanh Hương, 5-5-1937), <em>Vấn đề dân cày</em> (Qua Ninh / Trường Chinh & Vân Đình / Võ Nguyên Giáp, 1938), <em>Chủ nghĩa Các Mác</em> (Hải Triều)."
+      ]
+    },
+    {
+      "id": "t14",
+      "era": "e2",
+      "date": "Tháng 11-1939",
+      "hot": true,
+      "page": "tr. 42–43",
+      "title": "Hội nghị Trung ương 6 (Bà Điểm, Hóc Môn, Gia Định) — Mở đầu chuyển hướng chiến lược",
+      "summary": "Sau khi CTTG II bùng nổ (9-1939) và Pháp đặt ĐCS Đông Dương ra ngoài vòng pháp luật (28-9-1939), Đảng bước đầu chuyển hướng chỉ đạo chiến lược.",
+      "bullets": [
+        "Lấy <strong>quyền lợi dân tộc làm tối cao</strong>; tạm gác khẩu hiệu <em>“cách mạng ruộng đất”</em>, chỉ tịch thu ruộng đất đế quốc và địa chủ phản bội dân tộc.",
+        "Lập <strong>Mặt trận dân tộc thống nhất phản đế Đông Dương</strong>.",
+        "Đưa nhân dân bước vào thời kỳ trực tiếp vận động giải phóng dân tộc."
+      ],
+      "note": "Tháng 9-1940 Nhật vào Đông Dương -> nhân dân chịu cảnh <strong>“một cổ hai tròng”</strong>."
+    },
+    {
+      "id": "t15",
+      "era": "e2",
+      "date": "9-1940 – 1-1941",
+      "hot": true,
+      "page": "tr. 43, 45–46",
+      "title": "Hội nghị TW 7 (11-1940) & 3 tiếng súng báo hiệu khởi nghĩa toàn quốc",
+      "summary": "Bắc Sơn, Nam Kỳ và Đô Lương mở đầu bước đấu tranh vũ trang; Hội nghị TW 7 họp tại Đình Bảng (Từ Sơn, Bắc Ninh).",
+      "bullets": [
+        "<strong>27-9-1940</strong>: Khởi nghĩa <strong>Bắc Sơn</strong> chiếm đồn Mỏ Nhài -> thành lập Đội du kích Bắc Sơn (sau thành Cứu quốc quân).",
+        "<strong>11-1940</strong>: Hội nghị TW 7 (Đình Bảng) lập lại BCH TW nhưng vẫn <em>còn trăn trở, chưa thật dứt khoát</em> đặt GPDT lên trước thổ địa; quyết định đình chỉ khởi nghĩa Nam Kỳ.",
+        "<strong>23-11-1940</strong>: Khởi nghĩa <strong>Nam Kỳ</strong> bùng nổ (lệnh hoãn chưa kịp đến), bị đàn áp khốc liệt.",
+        "<strong>13-1-1941</strong>: Binh biến <strong>Đô Lương</strong> (Chợ Rạng, Nghệ An) do Đội Cung chỉ huy."
+      ]
+    },
+    {
+      "id": "t16",
+      "era": "e2",
+      "date": "28-1-1941",
+      "hot": true,
+      "page": "tr. 43",
+      "title": "Nguyễn Ái Quốc trở về nước (Cao Bằng)",
+      "summary": "Sau 30 năm hoạt động ở nước ngoài, Nguyễn Ái Quốc về nước trực tiếp lãnh đạo cách mạng Việt Nam.",
+      "bullets": [
+        "Chọn Cao Bằng làm nơi thí điểm xây dựng Mặt trận Việt Minh và căn cứ địa."
+      ],
+      "note": "Sau đó 6-6-1941 Người gửi thư kêu gọi đồng bào cả nước đặt quyền lợi GPDT lên trên hết."
+    },
+    {
+      "id": "t17",
+      "era": "e2",
+      "date": "Tháng 5-1941",
+      "hot": true,
+      "page": "tr. 43–45",
+      "title": "Hội nghị Trung ương 8 (Pác Bó, Cao Bằng) — Hoàn chỉnh chuyển hướng chiến lược",
+      "summary": "Do Nguyễn Ái Quốc chủ trì; hoàn chỉnh chuyển hướng từ 11-1939 và khắc phục triệt để hạn chế của Luận cương 10-1930.",
+      "bullets": [
+        "Giải quyết <strong>một vấn đề cần kíp “dân tộc giải phóng”</strong>; đặt quyền lợi giai cấp dưới sự sinh tử, tồn vong của quốc gia, dân tộc.",
+        "Thi hành chính sách <strong>“dân tộc tự quyết”</strong>: mỗi nước Đông Dương lập một mặt trận riêng -> ở Việt Nam lập <strong>Mặt trận Việt Minh</strong> (tổ chức quần chúng mang tên <strong>“cứu quốc”</strong>; 25-10-1941 công bố Tuyên ngôn).",
+        "Lập nước <strong>Việt Nam Dân chủ Cộng hòa</strong> — nhà nước của chung toàn thể dân tộc.",
+        "Xác định <strong>chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm</strong>; đi từ khởi nghĩa từng phần tiến tới tổng khởi nghĩa.",
+        "Bầu đồng chí <strong>Trường Chinh</strong> làm Tổng Bí thư."
+      ],
+      "note": "BẪY PT: TW 6 (11-1939) = <em>mở đầu</em>; TW 7 (11-1940) = <em>trăn trở</em>; TW 8 (5-1941) = <em>hoàn chỉnh & khắc phục triệt để</em>!"
+    },
+    {
+      "id": "t18",
+      "era": "e2",
+      "date": "Năm 1943",
+      "hot": true,
+      "page": "tr. 47",
+      "title": "Đề cương về văn hóa Việt Nam & Hội nghị BTV TW Võng La (2-1943)",
+      "summary": "Xác định văn hóa là một trận địa cách mạng với 3 nguyên tắc vàng.",
+      "bullets": [
+        "2-1943: Hội nghị BTV TW ở <strong>Võng La (Đông Anh, Phúc Yên – nay thuộc Hà Nội)</strong> mở rộng phong trào chuẩn bị khởi nghĩa.",
+        "1943: Công bố <strong>Đề cương về văn hóa Việt Nam</strong> theo 3 nguyên tắc: <strong>dân tộc, khoa học và đại chúng</strong>.",
+        "6-1944: Giúp thành lập <strong>Đảng Dân chủ Việt Nam</strong>; cuối 1944 lập <strong>Hội Văn hóa cứu quốc VN</strong>."
+      ]
+    },
+    {
+      "id": "t19",
+      "era": "e2",
+      "date": "22-12-1944",
+      "hot": true,
+      "page": "tr. 48",
+      "title": "Thành lập Đội Việt Nam tuyên truyền giải phóng quân",
+      "summary": "Do Võ Nguyên Giáp tổ chức tại Cao Bằng theo Chỉ thị của Hồ Chí Minh (có giá trị như một cương lĩnh quân sự tóm tắt).",
+      "bullets": [
+        "Chiến thắng 2 trận đầu tiên liên tiếp: <strong>Phai Khắt (25-12-1944)</strong> và <strong>Nà Ngần (26-12-1944)</strong>."
+      ]
+    },
+    {
+      "id": "t20",
+      "era": "e2",
+      "date": "9-3 & 12-3-1945",
+      "hot": true,
+      "page": "tr. 49–50",
+      "title": "Nhật đảo chính Pháp (9-3) & Chỉ thị “Nhật, Pháp bắn nhau và hành động của chúng ta” (12-3-1945)",
+      "summary": "Hội nghị BTV TW mở rộng tại Đình Bảng (Bắc Ninh) ra Chỉ thị 12-3-1945 phát động Cao trào kháng Nhật cứu nước.",
+      "bullets": [
+        "Xác định kẻ thù cụ thể, trước mắt và <strong>duy nhất</strong> là <strong>phát xít Nhật</strong>.",
+        "Đổi khẩu hiệu từ <em>“đánh đuổi phát xít Nhật–Pháp”</em> thành <strong>“đánh đuổi phát xít Nhật”</strong>.",
+        "Khẩu hiệu hành động bùng nổ tại Bắc Bộ & Bắc Trung Bộ: <strong>“Phá kho thóc, giải quyết nạn đói”</strong>.",
+        "Thực chất cao trào: <em>khởi nghĩa từng phần và chiến tranh du kích cục bộ</em>."
+      ],
+      "note": "BẪY PT: Đình Bảng (Bắc Ninh) là nơi họp của 2 hội nghị: <strong>TW 7 (11-1940)</strong> và <strong>BTV TW mở rộng ra Chỉ thị 12-3-1945</strong>."
+    },
+    {
+      "id": "t21",
+      "era": "e2",
+      "date": "15-5 & 4-6-1945",
+      "hot": true,
+      "page": "tr. 50",
+      "title": "Thống nhất Việt Nam giải phóng quân & Thành lập Khu giải phóng Việt Bắc",
+      "summary": "Hoàn thiện lực lượng vũ trang và căn cứ địa chính của cả nước trước Tổng khởi nghĩa.",
+      "bullets": [
+        "<strong>15-5-1945</strong>: Hội nghị quân sự cách mạng Bắc Kỳ tại <strong>Hiệp Hòa (Bắc Giang)</strong> thống nhất các LLVT thành <strong>Việt Nam giải phóng quân</strong>, xây dựng <strong>7 chiến khu</strong>.",
+        "<strong>4-6-1945</strong>: Thành lập <strong>Khu giải phóng Việt Bắc</strong> gồm hầu hết <strong>6 tỉnh</strong> (Cao Bằng, Bắc Cạn, Lạng Sơn, Thái Nguyên, Tuyên Quang, Hà Giang) và vùng lân cận."
+      ]
+    },
+    {
+      "id": "t22",
+      "era": "e2",
+      "date": "13 đến 16-8-1945",
+      "hot": true,
+      "page": "tr. 51–53",
+      "title": "Quân lệnh số 1 — Hội nghị toàn quốc của Đảng — Đại hội quốc dân Tân Trào",
+      "summary": "Khi Nhật đầu hàng Đồng minh (15-8-1945), Đảng chớp thời cơ vàng (trước khi quân Đồng minh vào Đông Dương theo Hội nghị Potsdam 7-1945) phát động Tổng khởi nghĩa.",
+      "bullets": [
+        "<strong>23h ngày 13-8-1945</strong>: Ủy ban Khởi nghĩa toàn quốc ban bố <strong>Quân lệnh số 1</strong>.",
+        "<strong>14–15/8/1945</strong>: <strong>Hội nghị toàn quốc của Đảng ở Tân Trào</strong> quyết định tổng khởi nghĩa theo <strong>3 nguyên tắc: tập trung, thống nhất và kịp thời</strong>; khẩu hiệu: <em>“Phản đối xâm lược! Hoàn toàn độc lập! Chính quyền nhân dân!”</em>.",
+        "<strong>16-8-1945</strong>: <strong>Đại hội quốc dân Tân Trào</strong> (~60 đại biểu) thông qua <strong>10 chính sách lớn</strong> của Việt Minh, lập <strong>Ủy ban giải phóng dân tộc Việt Nam</strong> do Hồ Chí Minh làm Chủ tịch."
+      ],
+      "note": "BẪY PT: Ranh giới giải giáp Nhật của Hội nghị Potsdam (7-1945) là <strong>vĩ tuyến 16</strong> (Bắc: Trung Hoa dân quốc; Nam: Anh)."
+    },
+    {
+      "id": "t23",
+      "era": "e2",
+      "date": "14 đến 25-8-1945",
+      "hot": true,
+      "page": "tr. 53–54",
+      "title": "Tổng khởi nghĩa Tháng Tám thắng lợi trên toàn quốc",
+      "summary": "Trong vòng nửa cuối tháng 8, nhân dân cả nước đồng loạt giành chính quyền nhanh chóng, ít đổ máu.",
+      "bullets": [
+        "<strong>14–18/8</strong>: 4 tỉnh giành chính quyền sớm nhất là <strong>Hải Dương, Bắc Giang, Hà Tĩnh, Quảng Nam</strong>.",
+        "<strong>19-8-1945</strong>: Giành chính quyền tại <strong>Hà Nội</strong> (cổ vũ mạnh mẽ cả nước).",
+        "<strong>23-8-1945</strong>: Giành chính quyền tại <strong>Huế</strong>.",
+        "<strong>25-8-1945</strong>: Giành chính quyền tại <strong>Sài Gòn</strong> (sau tỉnh thí điểm <strong>Tân An</strong>)."
+      ]
+    },
+    {
+      "id": "t24",
+      "era": "e2",
+      "date": "27-8 đến 2-9-1945",
+      "hot": true,
+      "page": "tr. 55–56",
+      "title": "Bảo Đại thoái vị (30-8) & Tuyên ngôn Độc lập (2-9-1945)",
+      "summary": "Khai sinh nước Việt Nam Dân chủ Cộng hòa — nhà nước của nhân dân đầu tiên ở Đông Nam Á.",
+      "bullets": [
+        "<strong>27-8</strong>: Cải tổ thành Chính phủ lâm thời VNDCCH (công bố <strong>28-8</strong>; Trường Chinh tự nguyện rút để mở rộng đoàn kết).",
+        "<strong>30-8</strong>: Bảo Đại thoái vị tại Ngọ Môn (Huế); Bác Hồ soạn Tuyên ngôn Độc lập tại <strong>nhà số 48 phố Hàng Ngang, Hà Nội</strong>.",
+        "<strong>2-9-1945</strong>: Tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc <strong>Tuyên ngôn Độc lập</strong>. Đảng mới <strong>15 tuổi</strong> đã lãnh đạo nắm chính quyền toàn quốc."
+      ]
+    },
+    {
+      "id": "t25",
+      "era": "e3",
+      "date": "3-9 & 23-9-1945",
+      "hot": true,
+      "page": "tr. 62–66",
+      "title": "Tình thế “ngàn cân treo sợi tóc” & Nam Bộ kháng chiến",
+      "summary": "Nước nhà đối mặt thù trong giặc ngoài (20 vạn quân Tưởng, 2 vạn Anh-Ấn, 6 vạn Nhật, Pháp tái xâm lược), 2 triệu người chết đói, 95% mù chữ, 50% ruộng bỏ hoang, ngân khố trống rỗng.",
+      "bullets": [
+        "<strong>3-9-1945</strong>: Phiên họp đầu tiên của Chính phủ lâm thời xác định 3 nhiệm vụ cấp bách: <strong>diệt giặc đói, diệt giặc dốt, diệt giặc ngoại xâm</strong>.",
+        "<strong>Đêm 22 rạng 23-9-1945</strong>: Pháp nổ súng đánh chiếm Sài Gòn – Chợ Lớn -> <strong>Nam Bộ kháng chiến</strong> bùng nổ (26-9 chi đội Nam tiến lên đường; Bác Hồ tặng Nam Bộ danh hiệu <strong>“Thành đồng Tổ quốc”</strong>).",
+        "<strong>11-11-1945</strong>: Đảng ra thông cáo <em>“tự ý tự giải tán”</em> để rút vào bí mật, chỉ để lại hoạt động công khai dưới danh nghĩa <strong>“Hội nghiên cứu chủ nghĩa Mác ở Đông Dương”</strong>."
+      ],
+      "note": "BẪY PT: Thách thức lớn nhất, nghiêm trọng nhất sau CMT8 là âm mưu tái xâm lược của <strong>thực dân Pháp</strong> (không phải giặc đói hay quân Tưởng!)."
+    },
+    {
+      "id": "t26",
+      "era": "e3",
+      "date": "25-11-1945",
+      "hot": true,
+      "page": "tr. 63",
+      "title": "Chỉ thị “Kháng chiến kiến quốc” của BCH Trung ương Đảng",
+      "summary": "Văn kiện cương lĩnh định hướng con đường đi lên của cách mạng Việt Nam ngay sau khi giành chính quyền.",
+      "bullets": [
+        "Kẻ thù chính: <strong>thực dân Pháp xâm lược</strong>.",
+        "Mục tiêu vẫn là <strong>dân tộc giải phóng</strong>; khẩu hiệu: <strong>“Dân tộc trên hết, Tổ quốc trên hết”</strong>.",
+        "4 nhiệm vụ chủ yếu trước mắt: <strong>Củng cố chính quyền, chống thực dân Pháp xâm lược, bài trừ nội phản, cải thiện đời sống cho nhân dân</strong>.",
+        "Ngoại giao: <em>“ít kẻ thù, nhiều bạn đồng minh”</em>; với Tưởng: <strong>“Hoa – Việt thân thiện”</strong>; với Pháp: <strong>“độc lập về chính trị, nhân nhượng về kinh tế”</strong>."
+      ]
+    },
+    {
+      "id": "t27",
+      "era": "e3",
+      "date": "6-1 & 9-11-1946",
+      "hot": true,
+      "page": "tr. 64–65",
+      "title": "Tổng tuyển cử Quốc hội khóa I (6-1) & Hiến pháp đầu tiên (9-11-1946)",
+      "summary": "Xây dựng cơ sở pháp lý vững chắc cho chế độ mới, đẩy lùi giặc đói và giặc dốt.",
+      "bullets": [
+        "<strong>6-1-1946</strong>: Tổng tuyển cử (>89% cử tri đi bầu), bầu <strong>333 đại biểu</strong> Quốc hội khóa I.",
+        "<strong>2-3-1946</strong>: Quốc hội họp phiên đầu tiên tại Nhà hát lớn Hà Nội, lập Chính phủ chính thức (10 bộ) do Hồ Chí Minh làm Chủ tịch; Nguyễn Văn Tố làm Trưởng ban Thường trực QH.",
+        "<strong>9-11-1946</strong>: Thông qua <strong>Hiến pháp năm 1946</strong> (Hiến pháp đầu tiên, Hồ Chí Minh làm trưởng ban soạn thảo).",
+        "Thành tựu: Giảm tô 25%, đầu 1946 cơ bản đẩy lùi nạn đói; Bình dân học vụ giúp <strong>hơn 2,5 triệu người</strong> thoát mù chữ; lập <strong>Hội Liên Việt</strong> (Huỳnh Thúc Kháng làm Hội trưởng)."
+      ]
+    },
+    {
+      "id": "t28",
+      "era": "e3",
+      "date": "28-2 đến 9-3-1946",
+      "hot": true,
+      "page": "tr. 67–68",
+      "title": "Chuyển sách lược Hòa Pháp đuổi Tưởng — Hiệp định Sơ bộ (6-3-1946)",
+      "summary": "Trước Hiệp ước Hoa–Pháp (28-2-1946), Đảng chuyển từ hòa Tưởng đánh Pháp sang hòa Pháp đuổi 20 vạn quân Tưởng.",
+      "bullets": [
+        "<strong>3-3-1946</strong>: Chỉ thị <em>Tình hình và chủ trương</em> quyết định <strong>“dàn hòa với Pháp”</strong>.",
+        "<strong>6-3-1946</strong>: Tại Hà Nội, <strong>Hồ Chí Minh</strong> ký với <strong>J. Sainteny</strong> bản <strong>Hiệp định Sơ bộ</strong>: Pháp công nhận VN là <strong>quốc gia tự do</strong> (có chính phủ, nghị viện, tài chính, quân đội riêng trong Liên bang Đông Dương thuộc khối Liên hiệp Pháp); <strong>15.000 quân Pháp</strong> ra Bắc thay 20 vạn quân Tưởng và rút dần trong <strong>5 năm</strong>.",
+        "<strong>9-3-1946</strong>: Chỉ thị <em>Hòa để tiến</em> yêu cầu nâng cao cảnh giác, sẵn sàng kháng chiến."
+      ],
+      "note": "BẪY PT: Hiệp định Sơ bộ công nhận VN là <strong>“quốc gia tự do”</strong> (chưa phải “độc lập”). Trước đó hòa Tưởng ta nhượng <strong>70 ghế Quốc hội</strong> không qua bầu cử cho Việt Quốc, Việt Cách."
+    },
+    {
+      "id": "t29",
+      "era": "e3",
+      "date": "6-7 đến 14-9-1946",
+      "hot": true,
+      "page": "tr. 68–69",
+      "title": "Hội nghị Phôngtenơblô, Vụ án Ôn Như Hầu & Tạm ước 14-9-1946",
+      "summary": "Kéo dài thêm thời gian hòa bình quý báu để chuẩn bị lực lượng kháng chiến lâu dài.",
+      "bullets": [
+        "<strong>6-7 đến 10-9-1946</strong>: Phái đoàn QH VN do <strong>Phạm Văn Đồng</strong> dẫn đầu đàm phán tại Phôngtenơblô (Pháp) — không thành công do Pháp hiếu chiến.",
+        "<strong>12-7-1946</strong>: Huỳnh Thúc Kháng chỉ đạo Công an phá tan âm mưu đảo chính (dự định 14-7) của Đại Việt – Quốc dân đảng tại <strong>số 7 Ôn Như Hầu / 132 Duvigneau</strong>.",
+        "<strong>14-9-1946</strong>: Hồ Chí Minh ký với <strong>Marius Moutet</strong> bản <strong>Tạm ước 14-9</strong> tại Marseill (Pháp): nhân nhượng thêm quyền lợi kinh tế, văn hóa để kéo dài hòa bình."
+      ]
+    },
+    {
+      "id": "t30",
+      "era": "e3",
+      "date": "12-12 đến 19-12-1946",
+      "hot": true,
+      "page": "tr. 70–72",
+      "title": "Toàn quốc kháng chiến bùng nổ & Đường lối kháng chiến chống Pháp",
+      "summary": "Trước 3 tối hậu thư của Pháp ngày 18-12, Đảng phát động toàn quốc kháng chiến chống thực dân Pháp xâm lược.",
+      "bullets": [
+        "<strong>12-12-1946</strong>: Trung ương Đảng ra <em>Chỉ thị Toàn dân kháng chiến</em>.",
+        "<strong>18-12-1946</strong>: Hội nghị BTV TW mở rộng tại <strong>làng Vạn Phúc (Hà Đông)</strong> quyết định phát động toàn quốc kháng chiến.",
+        "<strong>19-12-1946</strong>: Hồ Chí Minh ra <em>Lời kêu gọi toàn quốc kháng chiến</em>. <strong>20h ngày 19-12</strong> nổ súng từ Bắc vĩ tuyến 16 trở ra (20h03 Pháo đài Láng bắn loạt đầu tiên).",
+        "Quân dân Hà Nội (<strong>Trung đoàn Thủ đô</strong>) chiến đấu <strong>60 ngày đêm</strong> (<em>“Quyết tử cho Tổ quốc quyết sinh”</em>), rút lên chiến khu ngày 17-2-1947.",
+        "<strong>8-1947</strong>: Trường Chinh công bố <em>Kháng chiến nhất định thắng lợi</em> -> hoàn chỉnh đường lối: <strong>Toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính</strong>."
+      ]
+    },
+    {
+      "id": "t31",
+      "era": "e3",
+      "date": "Thu – Đông 1947",
+      "hot": true,
+      "page": "tr. 74",
+      "title": "Chiến thắng Việt Bắc Thu – Đông 1947 (75 ngày đêm)",
+      "summary": "Đánh bại cuộc tiến công 15.000 quân (3 mũi) của Pháp lên ATK Việt Bắc (12 tỉnh), kết thúc 21-12-1947.",
+      "bullets": [
+        "<strong>15-10-1947</strong>: BTV TW ra Chỉ thị <em>phải phá tan cuộc tấn công mùa đông của giặc Pháp</em>.",
+        "Ý nghĩa: Bảo toàn cơ quan đầu não và căn cứ địa, <strong>đánh bại hoàn toàn âm mưu “đánh nhanh, thắng nhanh”</strong> của Pháp."
+      ],
+      "note": "Năm 1948 nhớ 3 mốc phụ: phong Đại tướng Võ Nguyên Giáp (đầu 1948), 6 lời dạy Công an nhân dân (11-3-1948), Lời kêu gọi Thi đua ái quốc (11-6-1948), Hội nghị Văn hóa toàn quốc (7-1948)."
+    },
+    {
+      "id": "t32",
+      "era": "e3",
+      "date": "1-1950 & 16-9 đến 17-10-1950",
+      "hot": true,
+      "page": "tr. 75–77",
+      "title": "Ngoại giao đột phá (1950) & Chiến dịch Biên giới Thu – Đông 1950",
+      "summary": "Các nước XHCN công nhận VNDCCH; ta chủ động mở chiến dịch lớn đầu tiên phá thế bao vây.",
+      "bullets": [
+        "<strong>18-1-1950</strong>: Trung Quốc công nhận & đặt quan hệ ngoại giao; <strong>30-1-1950</strong>: Liên Xô công nhận; <strong>2-1950</strong>: Đông Âu, Triều Tiên công nhận.",
+        "<strong>19-3-1950</strong>: Hơn 50 vạn người dân Sài Gòn biểu tình chống Mỹ can thiệp (trước đó 9-1-1950: 3.000 SV biểu tình, Trần Văn Ơn hy sinh).",
+        "<strong>16-9 đến 17-10-1950 (30 ngày đêm)</strong>: <strong>Chiến dịch Biên giới</strong> (Cao Bằng – Lạng Sơn) — <strong>chiến dịch quân sự lớn đầu tiên ta chủ động mở</strong>, Hồ Chí Minh trực tiếp chỉ đạo -> <strong>kết thúc thời kỳ chiến đấu trong vòng vây</strong>, mở ra cục diện mới."
+      ]
+    },
+    {
+      "id": "t33",
+      "era": "e3",
+      "date": "11 đến 19-2-1951",
+      "hot": true,
+      "page": "tr. 77–80",
+      "title": "Đại hội đại biểu toàn quốc lần thứ II của Đảng (Chiêm Hóa, Tuyên Quang)",
+      "summary": "“Đại hội kháng chiến kiến quốc” (158 chính thức, 53 dự khuyết đại diện >766.000 đảng viên) đưa Đảng ra hoạt động công khai.",
+      "bullets": [
+        "Quyết định tách 3 Đảng riêng cho Việt Nam, Lào, Campuchia. Ở VN đổi tên thành <strong>Đảng Lao động Việt Nam</strong>.",
+        "Thông qua <strong>Chính cương của Đảng Lao động Việt Nam</strong> (Trường Chinh trình bày) và Điều lệ mới (13 chương, 71 điều).",
+        "Bầu <strong>Hồ Chí Minh</strong> làm Chủ tịch Đảng, <strong>Trường Chinh</strong> làm Tổng Bí thư.",
+        "Hạn chế nhận thức: tư tưởng “tả” khuynh, giáo điều, đưa cả lý luận Xtalin và tư tưởng Mao Trạch Đông vào làm nền tảng tư tưởng."
+      ],
+      "note": "BẪY PT: Địa điểm là xã Vinh Quang (nay là Kim Bình), huyện Chiêm Hóa, tỉnh Tuyên Quang. Sau đó TW 3 (4-1952) đề ra <em>“chỉnh Đảng, chỉnh quân”</em>."
+    },
+    {
+      "id": "t34",
+      "era": "e3",
+      "date": "11 & 12-1953",
+      "hot": true,
+      "page": "tr. 81–82",
+      "title": "Cương lĩnh ruộng đất, Luật Cải cách ruộng đất & Quyết định mở Điện Biên Phủ",
+      "summary": "Động viên sức người sức của nông dân cho tiền tuyến và chủ động phá sản Kế hoạch Nava (7-1953, dự kiến 18 tháng).",
+      "bullets": [
+        "<strong>11-1953</strong>: Hội nghị TW 5 & Hội nghị toàn quốc lần thứ nhất thông qua <strong>Cương lĩnh ruộng đất (23 điều)</strong>.",
+        "<strong>4-12-1953</strong>: Quốc hội khóa I (kỳ họp thứ 3) thông qua <strong>Luật Cải cách ruộng đất</strong> (19-12-1953 Bác Hồ ký ban hành).",
+        "<strong>6-12-1953</strong>: Bộ Chính trị quyết định mở <strong>Chiến dịch Điện Biên Phủ</strong>, giao Đại tướng <strong>Võ Nguyên Giáp</strong> làm Tư lệnh kiêm Bí thư Đảng ủy chiến dịch."
+      ]
+    },
+    {
+      "id": "t35",
+      "era": "e3",
+      "date": "13-3 đến 7-5-1954",
+      "hot": true,
+      "page": "tr. 83",
+      "title": "Chiến thắng lịch sử Điện Biên Phủ (56 ngày đêm)",
+      "summary": "Ta huy động ~5 vạn quân, thực hiện phương châm “đánh chắc, tiến chắc”, “đánh chắc thắng” qua 3 đợt tiến công lớn.",
+      "bullets": [
+        "<strong>13-3-1954</strong>: Nổ súng mở màn phân khu phía Bắc trung tâm Mường Thanh.",
+        "<strong>17h30 ngày 7-5-1954</strong>: Đánh chiếm hầm chỉ huy, bắt sống tướng <strong>Đờ Cátơri (de Castries)</strong> và toàn bộ Bộ chỉ huy tập đoàn cứ điểm.",
+        "Lần đầu tiên trong lịch sử phong trào GPDT, một nước thuộc địa nhỏ bé đánh thắng một cường quốc thực dân."
+      ]
+    },
+    {
+      "id": "t36",
+      "era": "e3",
+      "date": "21-7-1954",
+      "hot": true,
+      "page": "tr. 84–85",
+      "title": "Ký kết Hiệp định Giơnevơ chấm dứt chiến tranh ở Đông Dương",
+      "summary": "Sau 75 ngày đàm phán (từ 8-5-1954, đoàn VNDCCH do Phó Thủ tướng Phạm Văn Đồng dẫn đầu), 8 phiên toàn thể, 23 phiên cấp trưởng đoàn.",
+      "bullets": [
+        "Là <strong>văn bản pháp lý quốc tế đầu tiên</strong> công nhận các quyền dân tộc cơ bản (độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ) của Việt Nam, Lào, Campuchia.",
+        "Riêng <strong>đại biểu Mỹ không ký</strong> Bản Tuyên bố cuối cùng (nhưng cam kết tôn trọng)."
+      ],
+      "note": "Kết thúc thắng lợi 9 năm kháng chiến chống Pháp; miền Bắc hoàn toàn giải phóng."
+    },
+    {
+      "id": "t37",
+      "era": "e4",
+      "date": "15–17/7/1954 & 10-10-1954",
+      "hot": true,
+      "page": "tr. 87–91",
+      "title": "Đặc điểm “1 nước 2 chế độ”, Hội nghị TW 6 (7-1954) & Giải phóng miền Bắc",
+      "summary": "Đất nước tạm chia cắt ở vĩ tuyến 17 với đặc điểm chưa có tiền lệ: miền Bắc đi lên CNXH, miền Nam thành thuộc địa kiểu mới của Mỹ.",
+      "bullets": [
+        "<strong>15–17/7/1954 (TW 6)</strong>: Xác định <strong>đế quốc Mỹ là kẻ thù chính và trực tiếp</strong> của nhân dân Đông Dương; từ 7-1954 chuyển từ đấu tranh quân sự sang đấu tranh chính trị ở miền Nam.",
+        "<strong>10-10-1954</strong>: Lính Pháp cuối cùng rút khỏi Hà Nội; <strong>16-5-1955</strong>: Toàn bộ quân Pháp rút khỏi miền Bắc.",
+        "<strong>10-1954</strong>: Lập Xứ ủy Nam Bộ do <strong>Lê Duẩn</strong> làm Bí thư."
+      ]
+    },
+    {
+      "id": "t38",
+      "era": "e4",
+      "date": "8-1956 & 9-1956",
+      "hot": true,
+      "page": "tr. 89–92",
+      "title": "Đề cương CM miền Nam (Lê Duẩn) & Hội nghị TW 10 sửa sai CCRĐ",
+      "summary": "Miền Bắc hoàn thành CCRĐ (7-1956: chia >810.000 ha cho >2 triệu hộ) và sửa sai; miền Nam định hình con đường cách mạng chống Mỹ–Diệm.",
+      "bullets": [
+        "<strong>8-1956</strong>: Lê Duẩn dự thảo <em>Đề cương đường lối cách mạng Việt Nam ở miền Nam</em>: khẳng định chỉ có con đường cách mạng, ngoài con đường cách mạng không có con đường khác.",
+        "<strong>9-1956 (Hội nghị TW 10 khóa II)</strong>: Nghiêm khắc kiểm điểm, công khai tự phê bình, chỉ đạo sửa sai trong Cải cách ruộng đất (và chấn chỉnh vấn đề Nhân văn Giai phẩm).",
+        "<strong>11-1958 (TW 14)</strong>: Đề ra Kế hoạch 3 năm (1958–1960); <strong>4-1959 (TW 16)</strong>: Hợp tác hóa nông nghiệp (3 nguyên tắc) và cải tạo hòa bình tư sản (công tư hợp doanh)."
+      ],
+      "note": "BẪY PT: Năm 1957 nông nghiệp miền Bắc đạt mức năm 1939. Từ 1958 ở miền Nam, đảng bộ thực hiện chủ trương <strong>“điều” và “lắng”</strong> để bảo toàn lực lượng trước Luật 10/59."
+    },
+    {
+      "id": "t39",
+      "era": "e4",
+      "date": "Tháng 1-1959",
+      "hot": true,
+      "page": "tr. 93",
+      "title": "Hội nghị Trung ương 15 (khóa II) — Nghị quyết 15 lịch sử",
+      "summary": "Mở đường cho cách mạng miền Nam sử dụng bạo lực cách mạng, tạo bước ngoặt dẫn tới Đồng Khởi.",
+      "bullets": [
+        "Chủ trương: Tiếp tục cách mạng DTDCND, <strong>sử dụng bạo lực cách mạng với 2 lực lượng chính trị và vũ trang</strong>, kết hợp đấu tranh chính trị với quân sự, tiến tới khởi nghĩa vũ trang giành chính quyền.",
+        "<strong>19-5-1959</strong>: Mở <strong>đường 559</strong> (đường Hồ Chí Minh trên bộ). *(Sau đó <strong>23-10-1961</strong> mở <strong>đường 759</strong> trên biển)*."
+      ]
+    },
+    {
+      "id": "t40",
+      "era": "e4",
+      "date": "17-1-1960 & 20-12-1960",
+      "hot": true,
+      "page": "tr. 93–94",
+      "title": "Phong trào Đồng Khởi (Bến Tre) & Mặt trận DTGP miền Nam VN",
+      "summary": "Bước nhảy vọt chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công.",
+      "bullets": [
+        "<strong>17-1-1960</strong>: <strong>Đồng Khởi</strong> bùng nổ tại huyện <strong>Mỏ Cày (Bến Tre)</strong> do <strong>Nguyễn Thị Định</strong> lãnh đạo -> đến cuối 1960 lập chính quyền tự quản ở 1.383/2.627 xã.",
+        "Ý nghĩa: Chuyển CM miền Nam <strong>từ thế giữ gìn lực lượng sang thế tiến công, từ khởi nghĩa từng phần sang chiến tranh cách mạng</strong>.",
+        "<strong>20-12-1960</strong>: Thành lập <strong>Mặt trận Dân tộc giải phóng miền Nam Việt Nam</strong> tại xã Tân Lập (Tây Ninh), Chủ tịch: <strong>Luật sư Nguyễn Hữu Thọ</strong> (Chương trình 10 điểm)."
+      ]
+    },
+    {
+      "id": "t41",
+      "era": "e4",
+      "date": "Tháng 9-1960",
+      "hot": true,
+      "page": "tr. 94–96",
+      "title": "Đại hội đại biểu toàn quốc lần thứ III của Đảng (Hà Nội)",
+      "summary": "“Đại hội xây dựng CNXH ở miền Bắc và đấu tranh hòa bình thống nhất nước nhà” — hoàn chỉnh đường lối chiến lược chung.",
+      "bullets": [
+        "Thực hiện đồng thời <strong>2 chiến lược cách mạng</strong>: CM XHCN ở miền Bắc (vai trò <strong>quyết định nhất</strong>) & CM DTDCND ở miền Nam (vai trò <strong>quyết định trực tiếp</strong>).",
+        "Nhiệm vụ trung tâm thời kỳ quá độ lên CNXH ở miền Bắc: <strong>Công nghiệp hóa XHCN</strong> (ưu tiên phát triển CN nặng hợp lý, đồng thời phát triển nông nghiệp và CN nhẹ).",
+        "Bầu <strong>Hồ Chí Minh</strong> làm Chủ tịch Đảng, <strong>Lê Duẩn</strong> làm Bí thư thứ nhất BCH TW (47 chính thức, 31 dự khuyết).",
+        "Đề ra <strong>Kế hoạch 5 năm lần thứ nhất (1961–1965)</strong> (các phong trào: Đại Phong, Duyên Hải, Thành Công, Bắc Lý, Ba nhất, Mỗi người làm việc bằng hai)."
+      ],
+      "note": "BẪY PT: Hạn chế của Đại hội III là nhận thức về con đường lên CNXH còn giản đơn, <strong>chưa dự kiến về chặng đường đầu tiên</strong> của thời kỳ quá độ."
+    },
+    {
+      "id": "t42",
+      "era": "e4",
+      "date": "1961 – giữa 1965",
+      "hot": true,
+      "page": "tr. 98–100",
+      "title": "Đánh bại chiến lược “Chiến tranh đặc biệt” của Mỹ",
+      "summary": "Mỹ (TT Kennedy) dùng công thức “cố vấn, vũ khí Mỹ + quân chủ lực VNCH”, lập 17.000 ấp chiến lược, trực thăng vận & thiết xa vận.",
+      "bullets": [
+        "<strong>15-2-1961</strong>: Thống nhất thành <strong>Quân giải phóng miền Nam VN</strong>; <strong>10-8-1961</strong>: Mỹ bắt đầu rải chất độc Điôxin; <strong>10-1961</strong>: Lập <strong>Trung ương Cục miền Nam</strong> (Bí thư: <strong>Nguyễn Văn Linh</strong>; danh nghĩa công khai: Đảng Nhân dân CM miền Nam VN).",
+        "<strong>2-1-1963</strong>: <strong>Chiến thắng Ấp Bắc (Mỹ Tho)</strong> mở ra cao trào phá ấp chiến lược; <strong>1-11-1963</strong>: Đảo chính giết Ngô Đình Diệm & Ngô Đình Nhu.",
+        "<strong>12-1963 (Hội nghị TW 9)</strong>: Xác định <strong>đấu tranh vũ trang đóng vai trò quyết định trực tiếp</strong> trên chiến trường.",
+        "<strong>9-1964</strong>: Cử Đại tướng <strong>Nguyễn Chí Thanh</strong> làm Bí thư TW Cục, Chính ủy Quân giải phóng.",
+        "Các chiến thắng quyết định phá sản hoàn toàn “Chiến tranh đặc biệt”: <strong>Bình Giã (12-1964), Ba Gia (5-1965), Đồng Xoài (7-1965)</strong> với phương châm <strong>“2 chân, 3 mũi, 3 vùng”</strong>."
+      ]
+    },
+    {
+      "id": "t43",
+      "era": "e4",
+      "date": "5-8-1964 & 8-3-1965",
+      "hot": true,
+      "page": "tr. 100–103",
+      "title": "Mỹ đánh phá miền Bắc (5-8-1964) & Đổ bộ Đà Nẵng mở “Chiến tranh cục bộ” (8-3-1965)",
+      "summary": "Mỹ dựng “sự kiện vịnh Bắc Bộ” phá hoại miền Bắc lần 1 và ồ ạt đưa quân viễn chinh Mỹ trực tiếp tham chiến ở miền Nam.",
+      "bullets": [
+        "<strong>5-8-1964</strong>: Sự kiện vịnh Bắc Bộ -> Mỹ mở chiến tranh phá hoại miền Bắc lần thứ nhất.",
+        "<strong>8-3-1965</strong>: Quân chiến đấu Mỹ đổ bộ vào <strong>Đà Nẵng</strong> -> triển khai chiến lược <strong>“Chiến tranh cục bộ”</strong> (TT L. Johnson)."
+      ]
+    },
+    {
+      "id": "t44",
+      "era": "e4",
+      "date": "3-1965 & 12-1965",
+      "hot": true,
+      "page": "tr. 101–102",
+      "title": "Hội nghị Trung ương 11 (3-1965) & Trung ương 12 (12-1965)",
+      "summary": "Phát động kháng chiến chống Mỹ, cứu nước trên phạm vi toàn quốc và hoạch định đường lối giai đoạn mới.",
+      "bullets": [
+        "Quyết tâm: <em>“Quyết tâm đánh thắng giặc Mỹ xâm lược”</em> — nhiệm vụ thiêng liêng của cả dân tộc từ Nam chí Bắc.",
+        "Phương châm: Đánh lâu dài, dựa vào sức mình là chính, càng đánh càng mạnh; giành thắng lợi quyết định trong thời gian tương đối ngắn trên chiến trường miền Nam.",
+        "Miền Nam là <strong>tiền tuyến lớn</strong> (giữ vững và phát triển thế tiến công; đấu tranh quân sự quyết định trực tiếp), miền Bắc là <strong>hậu phương lớn</strong>.",
+        "Khẩu hiệu chung của cả nước: <strong>“Tất cả để đánh thắng giặc Mỹ xâm lược”</strong>."
+      ]
+    },
+    {
+      "id": "t45",
+      "era": "e4",
+      "date": "1965 – 1967",
+      "hot": true,
+      "page": "tr. 103–106",
+      "title": "Đánh thắng 2 mùa khô, Lời kêu gọi 17-7-1966 & Hội nghị TW 13 (28-1-1967)",
+      "summary": "Quân dân hai miền giáng trả quyết liệt quân Mỹ và mở thêm mặt trận ngoại giao.",
+      "bullets": [
+        "Các trận thắng Mỹ đầu tiên: <strong>Núi Thành (5-1965), Vạn Tường (8-1965), Plâyme (11-1965)</strong>; bẻ gãy 2 cuộc phản công mùa khô 1965–1966 và 1966–1967 (thực hiện phương châm <strong>“bốn bám”</strong>).",
+        "<strong>17-7-1966</strong>: Hồ Chí Minh ra Lời kêu gọi: <strong>“Không có gì quý hơn độc lập, tự do”</strong>. Phong trào miền Bắc: <em>Ba sẵn sàng, Ba đảm đang, Tay cày tay súng, Tay búa tay súng...</em>",
+        "<strong>28-1-1967 (Hội nghị TW 13)</strong>: Quyết định <strong>mở mặt trận ngoại giao</strong>, tạo cục diện <strong>“vừa đánh, vừa đàm”</strong>.",
+        "<strong>7-1967</strong>: <strong>Phạm Hùng</strong> làm Bí thư TW Cục miền Nam thay Đại tướng Nguyễn Chí Thanh qua đời."
+      ]
+    },
+    {
+      "id": "t46",
+      "era": "e4",
+      "date": "Tết Mậu Thân 1968",
+      "hot": true,
+      "page": "tr. 106–108",
+      "title": "Hội nghị TW 14 (1-1968), Tổng tiến công Tết Mậu Thân & Đàm phán Paris",
+      "summary": "Đòn tiến công chiến lược có tính bước ngoặt làm phá sản chiến lược “Chiến tranh cục bộ” của Mỹ.",
+      "bullets": [
+        "<strong>1-1968 (TW 14)</strong>: Thông qua NQ Bộ Chính trị (12-1967) về <em>tổng công kích – tổng khởi nghĩa</em>. Chiến dịch nghi binh Đường 9 – Khe Sanh (24-1 đến 15-7-1968).",
+        "<strong>Đêm 30 rạng 31-1-1968</strong>: Đồng loạt tiến công 4/6 thành phố, 37/42 thị xã (mạnh nhất Sài Gòn–Gia Định, làm chủ Huế 25 ngày). Lập <em>Liên minh các lực lượng dân tộc, dân chủ và hòa bình VN</em> (LS Trịnh Đình Thảo).",
+        "<strong>13-5-1968</strong>: Mở đầu đàm phán chính thức tại <strong>Paris</strong> (Trưởng đoàn: Xuân Thủy, Cố vấn: Lê Đức Thọ).",
+        "<strong>1-11-1968</strong>: Mỹ chấm dứt không điều kiện ném bom miền Bắc lần 1 (sau 4 năm miền Bắc bắn rơi >3.200 máy bay, 140 tàu chiến)."
+      ],
+      "note": "BẪY PT: Giáo trình chỉ rõ hạn chế sau đợt 1 Tết Mậu Thân: tiếp tục tiến công đô thị đợt 2 (5-1968) và đợt 3 (8-1968) khi hết bất ngờ là <strong>“sai lầm về chỉ đạo chiến lược”</strong>."
+    },
+    {
+      "id": "t47",
+      "era": "e4",
+      "date": "1969",
+      "hot": true,
+      "page": "tr. 107–110",
+      "title": "Chính phủ CMLT CHMNVN (6-6), Bác Hồ qua đời (2-9) & “Việt Nam hóa chiến tranh”",
+      "summary": "Tổng thống R. Nixon triển khai “Việt Nam hóa chiến tranh” (“dùng người Việt đánh người Việt”); dân tộc chịu mất mát lớn nhưng kiên định lời Bác.",
+      "bullets": [
+        "<strong>1-1-1969</strong>: Thư chúc Tết của Hồ Chí Minh nêu chủ trương 2 bước: <strong>“đánh cho Mỹ cút, đánh cho ngụy nhào”</strong>.",
+        "<strong>6-6-1969</strong>: Thành lập <strong>Chính phủ Cách mạng lâm thời CHMNVN</strong> (Chủ tịch: KTS <strong>Huỳnh Tấn Phát</strong>; Bộ trưởng Ngoại giao & Trưởng đoàn Paris: <strong>Nguyễn Thị Bình</strong>).",
+        "<strong>2-9-1969</strong>: Chủ tịch <strong>Hồ Chí Minh qua đời</strong> (hưởng thọ 79 tuổi), để lại Di chúc lịch sử. Ngày <strong>23-9-1969</strong>: Quốc hội bầu <strong>Tôn Đức Thắng</strong> làm Chủ tịch nước, Nguyễn Lương Bằng làm Phó Chủ tịch nước."
+      ]
+    },
+    {
+      "id": "t48",
+      "era": "e4",
+      "date": "1970 – 1972",
+      "hot": true,
+      "page": "tr. 109–111",
+      "title": "Hội nghị TW 18 (1-1970), Đường 9–Nam Lào (1971) & Tiến công chiến lược 1972",
+      "summary": "Đánh bại từng bước “Việt Nam hóa chiến tranh” trên cả 3 chiến trường Đông Dương.",
+      "bullets": [
+        "<strong>1-1970 (TW 18) & 6-1970 (BCT)</strong>: Chống “Việt Nam hóa chiến tranh”, lấy <strong>nông thôn làm hướng tiến công chính</strong>.",
+        "<strong>1970–1971</strong>: Phối hợp Lào–Campuchia thắng ở Cánh Đồng Chum (1970), đập tan cuộc hành quân <strong>“Lam Sơn 719”</strong> ở Đường 9 – Nam Lào (1971) và <strong>“Toàn thắng 1-1971”</strong> ở Đông Bắc Campuchia.",
+        "<strong>Xuân – Hè 1972</strong>: Cuộc tiến công chiến lược phá vỡ 3 tuyến phòng ngự mạnh nhất (Quảng Trị, Tây Nguyên, Đông Nam Bộ); cuộc chiến <strong>81 ngày đêm Thành cổ Quảng Trị (28-6 đến 16-9-1972)</strong> -> Mỹ phải “Mỹ hóa” trở lại và phá hoại miền Bắc lần 2 (từ 4-1972)."
+      ]
+    },
+    {
+      "id": "t49",
+      "era": "e4",
+      "date": "18 đến 30-12-1972",
+      "hot": true,
+      "page": "tr. 109",
+      "title": "Chiến thắng 12 ngày đêm “Điện Biên Phủ trên không”",
+      "summary": "Quân dân miền Bắc đập tan cuộc tập kích chiến lược bằng B.52 (hành quân Linebacker II) của Mỹ vào Hà Nội, Hải Phòng.",
+      "bullets": [
+        "Bắn rơi <strong>84 máy bay</strong>, trong đó có <strong>34 máy bay B.52</strong> và <strong>5 máy bay F.111A</strong>, bắt sống <strong>43 giặc lái</strong>.",
+        "<strong>15-1-1973</strong>: Mỹ tuyên bố ngừng mọi hoạt động phá hoại miền Bắc và trở lại bàn đàm phán Paris."
+      ],
+      "note": "BẪY PT: Giáo trình 2019 ghi chính xác mốc là <strong>18 đến 30-12-1972</strong> và số liệu <strong>84 máy bay / 34 B.52 / 5 F.111A / 43 giặc lái</strong>. Tổng 2 lần chống chiến tranh phá hoại: bắn rơi <strong>4.181 máy bay</strong>, bắn cháy <strong>271 tàu chiến</strong>."
+    },
+    {
+      "id": "t50",
+      "era": "e4",
+      "date": "27-1-1973",
+      "hot": true,
+      "page": "tr. 112",
+      "title": "Ký kết Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam",
+      "summary": "Hoàn thành xuất sắc mục tiêu chiến lược bước 1: “đánh cho Mỹ cút”.",
+      "bullets": [
+        "Trải qua <strong>4 năm 8 tháng 14 ngày</strong> đàm phán, <strong>202 phiên công khai</strong>, <strong>45 cuộc gặp riêng cấp cao</strong> (Lê Đức Thọ – H. Kissinger), 500 họp báo, 1.000 phỏng vấn.",
+        "Điều 1: Hoa Kỳ và các nước tôn trọng độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ VN như Hiệp định Giơnevơ 1954. Mỹ rút hết quân viễn chinh và chư hầu khỏi miền Nam."
+      ]
+    },
+    {
+      "id": "t51",
+      "era": "e4",
+      "date": "Tháng 7-1973",
+      "hot": true,
+      "page": "tr. 112–114",
+      "title": "Hội nghị Trung ương 21 (khóa III)",
+      "summary": "Trước âm mưu phá hoại Hiệp định Paris và xóa thế “da báo” của Nguyễn Văn Thiệu, Đảng khẳng định đường lối bạo lực cách mạng.",
+      "bullets": [
+        "Khẳng định: <strong>Con đường cách mạng miền Nam là con đường bạo lực cách mạng</strong>.",
+        "Nắm vững thời cơ, giữ vững đường lối chiến lược tiến công; tư tưởng chỉ đạo: <strong>tích cực phản công</strong>.",
+        "Từ 10-1973: Thành lập các quân đoàn chủ lực; thông suốt đường Đông Trường Sơn & đường ống xăng dầu. *(Chú ý: ngày <strong>20-1-1974</strong> quần đảo Hoàng Sa bị quân Trung Quốc đánh chiếm — tr. 114)*."
+      ]
+    },
+    {
+      "id": "t52",
+      "era": "e4",
+      "date": "Cuối 1974 – 6-1-1975",
+      "hot": true,
+      "page": "tr. 113–114",
+      "title": "Hội nghị Bộ Chính trị (cuối 1974 – đầu 1975) & Chiến thắng Phước Long (6-1-1975)",
+      "summary": "Hoạch định quyết tâm chiến lược giải phóng hoàn toàn miền Nam.",
+      "bullets": [
+        "Họp 2 đợt: <strong>30-9 đến 8-10-1974</strong> và <strong>8-12-1974 đến 7-1-1975</strong>.",
+        "<strong>6-1-1975</strong>: Giải phóng thị xã và toàn tỉnh <strong>Phước Long</strong> -> ý nghĩa như một <strong>“đòn thăm dò chiến lược”</strong> (ngụy không chiếm lại được, Mỹ không thể quay lại).",
+        "Kế hoạch giải phóng miền Nam trong <strong>2 năm 1975–1976</strong>; phương hướng linh hoạt: <strong>nếu thời cơ đến vào đầu hoặc cuối năm 1975 thì lập tức giải phóng miền Nam ngay trong năm 1975</strong>."
+      ]
+    },
+    {
+      "id": "t53",
+      "era": "e4",
+      "date": "10-3 đến 30-4-1975",
+      "hot": true,
+      "page": "tr. 114",
+      "title": "Tổng tiến công và nổi dậy Mùa Xuân 1975 (55 ngày đêm) — Chiến dịch Hồ Chí Minh toàn thắng",
+      "summary": "Giải phóng hoàn toàn miền Nam, kết thúc 21 năm chống Mỹ, 30 năm chiến tranh cách mạng, 117 năm chống đế quốc xâm lược.",
+      "bullets": [
+        "<strong>Chiến dịch Tây Nguyên</strong>: Mở tiến công <strong>Buôn Ma Thuột ngày 10-3-1975</strong>, làm tan rã Quân đoàn II / Quân khu II địch.",
+        "<strong>18-3-1975</strong>: Bộ Chính trị quyết định <strong>giải phóng miền Nam trong năm 1975</strong>; <strong>25-3-1975</strong>: bổ sung quyết tâm <strong>giải phóng miền Nam trước mùa mưa</strong>.",
+        "<strong>Chiến dịch Huế – Đà Nẵng</strong>: Mở màn 21-3 -> giải phóng <strong>Huế (26-3)</strong> -> giải phóng <strong>Đà Nẵng (29-3)</strong>.",
+        "<strong>6-4-1975</strong>: Đại tướng Võ Nguyên Giáp ra mệnh lệnh: <em>“Thần tốc, thần tốc hơn nữa, táo bạo, táo bạo hơn nữa...”</em>.",
+        "<strong>Chiến dịch Hồ Chí Minh (26-4 đến 30-4-1975)</strong>: Bộ Tư lệnh gồm Đại tướng <strong>Văn Tiến Dũng</strong> (Tư lệnh), <strong>Phạm Hùng</strong> (Chính ủy), <strong>Trần Văn Trà</strong> (Phó Tư lệnh). Lúc <strong>11h30 ngày 30-4-1975</strong> cắm cờ trên nóc dinh Độc Lập.",
+        "<strong>2-5-1975</strong>: Giải phóng hoàn toàn các tỉnh ĐBSCL, quần đảo <strong>Trường Sa</strong> và các đảo Biển Đông."
+      ],
+      "note": "BẪY PT: Giáo trình ghi rõ 55 ngày đêm (10-3 đến 30-4-1975), 21 năm chống Mỹ, 30 năm chiến tranh cách mạng, 117 năm chống đế quốc. Đánh giá <em>“Năm tháng sẽ trôi qua...”</em> là của <strong>Đại hội IV (12-1976)</strong>."
+    }
+  ],
+  "definitions": [
+    {
+      "cat": "Định nghĩa & Khái niệm",
+      "page": "tr. 16–17",
+      "title": "Tính chất xã hội Việt Nam thuộc địa nửa phong kiến & Mâu thuẫn chủ yếu",
+      "body": "Dưới ách thống trị của thực dân Pháp (1858–1930), xã hội phong kiến Việt Nam biến đổi thành xã hội <strong>thuộc địa nửa phong kiến</strong>.",
+      "points": [
+        "<strong>Mâu thuẫn chủ yếu nhất</strong>: Giữa <strong>toàn thể dân tộc Việt Nam</strong> với <strong>thực dân Pháp và phong kiến phản động</strong>.",
+        "<strong>Phân hóa giai cấp</strong>: Nông dân (>90% dân số, lực lượng hùng hậu); Công nhân (cuối 1929 >22 vạn, >1,2% dân số, có năng lực lãnh đạo cách mạng); Địa chủ, Tư sản (mại bản & dân tộc), Tiểu tư sản, Sĩ phu.",
+        "<strong>Nguyên nhân thất bại trước 1930</strong>: Thiếu đường lối chính trị đúng; chưa có tổ chức vững mạnh tập hợp toàn dân; chưa có phương pháp đấu tranh thích hợp."
+      ],
+      "tip": "Giai cấp công nhân Việt Nam ra đời <strong>trước</strong> giai cấp tư sản dân tộc Việt Nam (gắn với 2 cuộc khai thác thuộc địa)."
+    },
+    {
+      "cat": "Định nghĩa & Khái niệm",
+      "page": "tr. 30",
+      "title": "Quy luật ra đời đặc thù của Đảng Cộng sản Việt Nam",
+      "body": "Khác với quy luật chung ở phương Tây (CN Mác–Lênin + phong trào công nhân), Đảng Cộng sản Việt Nam ra đời là sản phẩm của sự kết hợp <strong>3 yếu tố</strong>:",
+      "points": [
+        "<strong>1. Chủ nghĩa Mác – Lênin</strong> (và tư tưởng Hồ Chí Minh)",
+        "<strong>2. Phong trào công nhân</strong>",
+        "<strong>3. Phong trào yêu nước Việt Nam</strong>"
+      ],
+      "quote": "“Chủ nghĩa Mác–Lênin kết hợp với phong trào công nhân và phong trào yêu nước đã dẫn tới việc thành lập Đảng Cộng sản Đông Dương vào đầu năm 1930.” — Hồ Chí Minh",
+      "tip": "Câu hỏi kinh điển trong mọi bài PT: nhớ đủ <strong>3 yếu tố</strong> (không được thiếu phong trào yêu nước!)."
+    },
+    {
+      "cat": "Định nghĩa & Khái niệm",
+      "page": "tr. 47, 51",
+      "title": "Đề cương văn hóa 1943 & Thực chất Cao trào kháng Nhật cứu nước (1945)",
+      "points": [
+        "<strong>3 nguyên tắc xây dựng nền văn hóa mới</strong> (<em>Đề cương về văn hóa Việt Nam</em>, 1943): <strong>Dân tộc – Khoa học – Đại chúng</strong>.",
+        "<strong>Thực chất Cao trào kháng Nhật cứu nước (3–8/1945)</strong>: Là một cuộc <strong>khởi nghĩa từng phần và chiến tranh du kích cục bộ</strong>, giành chính quyền ở những nơi có điều kiện, tạo tiền đề trực tiếp cho Tổng khởi nghĩa.",
+        "<strong>Thời cơ Tổng khởi nghĩa Tháng Tám</strong>: Chỉ tồn tại ngắn ngủi từ khi <strong>Nhật tuyên bố đầu hàng Đồng minh (15-8-1945)</strong> đến <strong>trước khi quân Đồng minh vào Đông Dương</strong>."
+      ]
+    },
+    {
+      "cat": "Định nghĩa & Khái niệm",
+      "page": "tr. 66, 69",
+      "title": "Nguyên tắc sách lược 1945–1946: “Dĩ bất biến, ứng vạn biến”",
+      "body": "Thực hiện sách lược <strong>“triệt để lợi dụng mâu thuẫn kẻ thù, hòa hoãn, nhân nhượng có nguyên tắc”</strong>:",
+      "points": [
+        "<strong>Cái bất biến</strong>: Độc lập, tự do, chủ quyền dân tộc.",
+        "<strong>Cái vạn biến</strong>: Sách lược ngoại giao, nhân nhượng mềm dẻo, linh hoạt theo từng thời điểm (9/1945–2/1946 hòa Tưởng đánh Pháp; từ 3/1946 hòa Pháp đuổi Tưởng).",
+        "<strong>Quan điểm chính quyền của Hồ Chí Minh (tr. 65)</strong>: Các cơ quan Chính phủ đều là <strong>“công bộc của dân”</strong>; khắc phục thói hư tật xấu: tư túng, cậy thế, hủ hóa, chia rẽ, kiêu ngạo."
+      ]
+    },
+    {
+      "cat": "Định nghĩa & Khái niệm",
+      "page": "tr. 90, 92",
+      "title": "Chủ trương “Điều – Lắng” (1958) & Hợp tác hóa / Cải tạo tư sản (TW 16, 4-1959)",
+      "points": [
+        "<strong>“Điều” và “Lắng”</strong> (miền Nam từ 1958, tr. 92): <em>“Điều”</em> là đưa cán bộ đi hoạt động ở địa phương khác khi đã bị lộ; <em>“Lắng”</em> là tạm thời rút vào hoạt động bí mật để bảo toàn lực lượng.",
+        "<strong>3 nguyên tắc hợp tác hóa nông nghiệp</strong> (TW 16, 4-1959): <strong>Tự nguyện, cùng có lợi, quản lý dân chủ</strong> (đi trước cơ giới hóa, đi đôi thủy lợi hóa).",
+        "<strong>Cải tạo công thương nghiệp tư bản tư doanh</strong> (TW 16): <strong>Cải tạo hòa bình</strong> — không tịch thu mà dùng chính sách <strong>chuộc lại</strong> qua hình thức <strong>công tư hợp doanh</strong>; về chính trị vẫn coi tư sản là thành viên Mặt trận Tổ quốc."
+      ],
+      "tip": "Rất hay ra câu hỏi định nghĩa về “Điều – Lắng” và 3 nguyên tắc hợp tác hóa nông nghiệp!"
+    },
+    {
+      "cat": "Định nghĩa & Khái niệm",
+      "page": "tr. 98–100",
+      "title": "“Chiến tranh đặc biệt” (1961–1965) & Phương châm “2 chân, 3 mũi, 3 vùng”",
+      "body": "Thuộc chiến lược toàn cầu <strong>“Phản ứng linh hoạt”</strong> của Mỹ (TT Kennedy). Công thức: <strong>“Cố vấn, vũ khí Mỹ + quân chủ lực Việt Nam Cộng hòa”</strong>; quốc sách <strong>17.000 ấp chiến lược</strong>; chiến thuật <em>trực thăng vận, thiết xa vận</em>.",
+      "points": [
+        "<strong>2 chân</strong>: Đấu tranh <strong>quân sự</strong> + <strong>chính trị</strong>.",
+        "<strong>3 mũi giáp công</strong>: <strong>Quân sự, chính trị, binh vận</strong>.",
+        "<strong>3 vùng chiến lược & phương châm</strong>: Vùng <em>rừng núi</em> lấy <strong>vũ trang</strong> là chủ yếu; vùng <em>nông thôn đồng bằng</em> <strong>kết hợp</strong> vũ trang & chính trị; vùng <em>đô thị</em> lấy <strong>chính trị</strong> là chủ yếu."
+      ],
+      "tip": "BẪY PT: Rừng núi = vũ trang; Đồng bằng = kết hợp; Đô thị = chính trị. Phân biệt 2 chân (không có binh vận) với 3 mũi (có binh vận)."
+    },
+    {
+      "cat": "Định nghĩa & Khái niệm",
+      "page": "tr. 100, 105, 110",
+      "title": "“Chiến tranh cục bộ”, Phương châm “Bốn bám” & “Việt Nam hóa chiến tranh”",
+      "points": [
+        "<strong>“Chiến tranh cục bộ” (1965–1968, TT Johnson)</strong>: Đưa <strong>quân chiến đấu Mỹ và chư hầu trực tiếp tham chiến</strong> đóng vai trò chủ yếu; quân Sài Gòn làm hỗ trợ và bình định.",
+        "<strong>Phương châm “Bốn bám” (tr. 105)</strong>: <em>“Cấp trên bám cấp dưới, Đảng bám dân, dân bám đất, bộ đội du kích bám địch, đánh địch.”</em>",
+        "<strong>“Việt Nam hóa chiến tranh” (1969–1973, TT Nixon)</strong>: Thuộc <strong>“Học thuyết Níchxơn”</strong> với <strong>3 nguyên tắc trụ cột</strong> (<em>“cùng chia sẻ”</em>, <em>“sức mạnh của Mỹ”</em>, <em>“sẵn sàng thương lượng”</em>); thực chất là <strong>“dùng người Việt Nam đánh người Việt Nam”</strong>."
+      ]
+    },
+    {
+      "cat": "Cương lĩnh & Văn kiện",
+      "page": "tr. 28–30",
+      "wide": true,
+      "title": "Cương lĩnh chính trị đầu tiên của Đảng (tháng 2-1930 — Nguyễn Ái Quốc soạn thảo)",
+      "body": "Gồm <strong>2 văn kiện</strong>: <em>Chánh cương vắn tắt của Đảng</em> và <em>Sách lược vắn tắt của Đảng</em> (thông qua tại Hội nghị thành lập Đảng 6/1–7/2/1930).",
+      "points": [
+        "<strong>1. Mục tiêu chiến lược</strong>: Làm <strong>tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản</strong>.",
+        "<strong>2. Nhiệm vụ chủ yếu trước mắt</strong>: <em>Chính trị</em>: Đánh đổ đế quốc Pháp và bọn phong kiến, làm cho nước Nam hoàn toàn độc lập (<strong>chống đế quốc, giành độc lập đặt lên hàng đầu</strong>). <em>Xã hội</em>: Dân chúng tự do tổ chức; nam nữ bình quyền; phổ thông giáo dục theo công nông hóa. <em>Kinh tế</em>: Thủ tiêu quốc trái; thâu sản nghiệp lớn của tư bản Pháp giao Chính phủ công nông binh; thâu ruộng đất đế quốc chia dân cày nghèo; bỏ sưu thuế; luật ngày làm 8 giờ.",
+        "<strong>3. Lực lượng cách mạng</strong>: Nòng cốt là <strong>công nhân</strong> (lãnh đạo) và <strong>nông dân</strong>; liên lạc kéo <strong>tiểu tư sản, trí thức, trung nông</strong> về phe vô sản; lợi dụng hoặc trung lập hóa <strong>phú nông, trung/tiểu địa chủ và tư bản An Nam</strong> chưa rõ mặt phản cách mạng; kiên quyết đánh đổ kẻ phản cách mạng (như <strong>Đảng Lập hiến</strong>) -> cơ sở tư tưởng <strong>đại đoàn kết toàn dân tộc</strong>.",
+        "<strong>4. Phương pháp</strong>: <strong>Bạo lực cách mạng của quần chúng</strong>, kiên quyết không thỏa hiệp.",
+        "<strong>5. Đoàn kết quốc tế</strong>: Gắn bó các dân tộc bị áp bức và giai cấp vô sản thế giới, <strong>nhất là giai cấp vô sản Pháp</strong>.",
+        "<strong>6. Vai trò lãnh đạo</strong>: Đảng là đội tiên phong của giai cấp vô sản."
+      ],
+      "tip": "Điểm sáng tạo nhất của Cương lĩnh 2/1930: đặt <strong>giải phóng dân tộc lên hàng đầu</strong> và chủ trương <strong>đại đoàn kết toàn dân tộc</strong>."
+    },
+    {
+      "cat": "Cương lĩnh & Văn kiện",
+      "page": "tr. 34–35",
+      "title": "Luận cương chính trị tháng 10-1930 (Trần Phú) & 3 Hạn chế lớn",
+      "body": "Thông qua tại Hội nghị Trung ương 1 (10-1930, Hương Cảng), đổi tên thành <strong>Đảng Cộng sản Đông Dương</strong>.",
+      "points": [
+        "<strong>Phương hướng</strong>: Cách mạng tư sản dân quyền có tính chất thổ địa và phản đế -> bỏ qua TBCN tiến thẳng lên CNXH.",
+        "<strong>Nhiệm vụ</strong>: Nhấn mạnh <strong>“Vấn đề thổ địa là cái cốt của cách mạng tư sản dân quyền”</strong>.",
+        "<strong>Động lực</strong>: Chỉ xác định <strong>công nhân và nông dân</strong> (công nhân là động lực chính và mạnh).",
+        "<strong>Phương pháp</strong>: Võ trang bạo động, <em>“phải tuân theo khuôn phép nhà binh”</em>.",
+        "<strong>3 Hạn chế lớn (do tư tưởng tả khuynh)</strong>: (1) Không nêu rõ mâu thuẫn chủ yếu của xã hội thuộc địa; (2) Không đặt GPDT lên hàng đầu, nặng đấu tranh giai cấp & ruộng đất; (3) Không đề ra chiến lược liên minh dân tộc rộng rãi."
+      ]
+    },
+    {
+      "cat": "Cương lĩnh & Văn kiện",
+      "page": "tr. 43–45",
+      "wide": true,
+      "title": "Nội dung 6 điểm của Hội nghị Trung ương 8 (5-1941) — Hoàn chỉnh chuyển hướng chiến lược",
+      "body": "Do Nguyễn Ái Quốc chủ trì tại Pác Bó (Cao Bằng); bầu Trường Chinh làm Tổng Bí thư.",
+      "points": [
+        "<strong>1. Mâu thuẫn chủ yếu</strong>: Giữa dân tộc Việt Nam với đế quốc phát xít Pháp – Nhật.",
+        "<strong>2. Nhiệm vụ cấp bách duy nhất</strong>: Chỉ giải quyết một vấn đề cần kíp <strong>“dân tộc giải phóng”</strong>; tạm gác khẩu hiệu chia ruộng đất cho dân cày (chỉ tịch thu của đế quốc, Việt gian; chia lại ruộng công; giảm tô, giảm tức).",
+        "<strong>3. Chính sách “dân tộc tự quyết”</strong>: Giải quyết vấn đề dân tộc trong khuôn khổ từng nước Đông Dương, mỗi nước lập mặt trận riêng.",
+        "<strong>4. Tập hợp lực lượng</strong>: Lập <strong>Mặt trận Việt Minh</strong>, các đoàn thể đều mang tên <strong>“cứu quốc”</strong>.",
+        "<strong>5. Chính quyền</strong>: Sau thành công lập nước <strong>Việt Nam Dân chủ Cộng hòa</strong> — nhà nước <em>“của chung cả toàn thể dân tộc”</em>.",
+        "<strong>6. Nhiệm vụ trung tâm</strong>: <strong>Chuẩn bị khởi nghĩa vũ trang</strong>; đi từ khởi nghĩa từng phần tiến tới tổng khởi nghĩa."
+      ],
+      "quote": "“Trong lúc này quyền lợi của bộ phận, của giai cấp phải đặt dưới sự sinh tử, tồn vong của quốc gia, của dân tộc. Trong lúc này nếu không giải quyết được vấn đề dân tộc giải phóng... thì quyền lợi của bộ phận, giai cấp đến vạn năm cũng không đòi lại được.”",
+      "tip": "Hội nghị TW 8 <strong>hoàn chỉnh</strong> chủ trương chuyển hướng từ 11-1939 và <strong>khắc phục triệt để</strong> hạn chế của Luận cương 10-1930."
+    },
+    {
+      "cat": "Cương lĩnh & Văn kiện",
+      "page": "tr. 63",
+      "title": "Chỉ thị “Kháng chiến kiến quốc” (25-11-1945)",
+      "points": [
+        "<strong>Kẻ thù chính</strong>: Thực dân Pháp xâm lược.",
+        "<strong>Mục tiêu</strong>: Dân tộc giải phóng. <strong>Khẩu hiệu</strong>: <em>“Dân tộc trên hết, Tổ quốc trên hết”</em>.",
+        "<strong>4 nhiệm vụ chủ yếu trước mắt</strong>: (1) Củng cố chính quyền; (2) Chống thực dân Pháp xâm lược; (3) Bài trừ nội phản; (4) Cải thiện đời sống nhân dân.",
+        "<strong>Ngoại giao</strong>: Ít kẻ thù, nhiều bạn đồng minh; với Tưởng: <em>“Hoa–Việt thân thiện”</em>; với Pháp: <em>“độc lập về chính trị, nhân nhượng về kinh tế”</em>."
+      ]
+    },
+    {
+      "cat": "Cương lĩnh & Văn kiện",
+      "page": "tr. 72–73",
+      "title": "Đường lối kháng chiến chống thực dân Pháp (1945–1947)",
+      "body": "Tập trung trong 6 văn kiện (3 văn kiện trực tiếp: <em>Chỉ thị Toàn dân kháng chiến</em> 12-12-1946, <em>Lời kêu gọi toàn quốc kháng chiến</em> 19-12-1946, <em>Kháng chiến nhất định thắng lợi</em> 8-1947 của Trường Chinh). Nội dung cơ bản: <strong>Toàn dân, toàn diện, lâu dài, dựa vào sức mình là chính</strong>.",
+      "points": [
+        "<strong>Toàn dân</strong>: <em>“Mỗi người dân là một chiến sĩ, mỗi làng xã là một pháo đài, mỗi đường phố là một mặt trận”</em>; <strong>Quân đội nhân dân làm nòng cốt</strong>.",
+        "<strong>Toàn diện</strong>: Đánh trên mọi mặt trận (quân sự, chính trị, kinh tế, văn hóa, tư tưởng, ngoại giao); <strong>mặt trận quân sự, đấu tranh vũ trang giữ vai trò mũi nhọn, quyết định</strong>.",
+        "<strong>Lâu dài</strong>: Là <strong>tư tưởng chỉ đạo chiến lược</strong>; lấy thời gian là lực lượng vật chất chuyển hóa yếu thành mạnh.",
+        "<strong>Dựa vào sức mình là chính</strong>: Lấy nội lực dân tộc làm chỗ dựa chủ yếu; <strong>độc lập, tự chủ về đường lối là yếu tố quan trọng hàng đầu</strong>."
+      ]
+    },
+    {
+      "cat": "Cương lĩnh & Văn kiện",
+      "page": "tr. 78–79",
+      "title": "Chính cương của Đảng Lao động Việt Nam (Đại hội II, 2-1951)",
+      "points": [
+        "<strong>3 tính chất xã hội VN</strong>: <strong>Dân chủ nhân dân, một phần thuộc địa và nửa phong kiến</strong>.",
+        "<strong>Đối tượng chính</strong>: Đế quốc xâm lược Pháp & can thiệp Mỹ; phong kiến phản động.",
+        "<strong>Nhiệm vụ</strong>: Đánh đuổi đế quốc giành độc lập thống nhất; xóa tàn tích phong kiến (người cày có ruộng); phát triển chế độ dân chủ nhân dân gây cơ sở cho CNXH (<em>chính lúc này là chống xâm lược, GPDT</em>).",
+        "<strong>Động lực</strong>: <strong>4 giai cấp</strong> (công nhân, nông dân, tiểu tư sản, tư sản dân tộc) + thân sĩ yêu nước. <strong>Nền tảng</strong>: <strong>công nhân, nông dân và lao động trí óc</strong>.",
+        "<strong>Triển vọng</strong>: Tiến lên CNXH qua <strong>3 giai đoạn</strong>; đề ra <strong>15 chính sách lớn</strong>."
+      ],
+      "tip": "BẪY PT hay hỏi nhất: Nền tảng động lực trong Chính cương 1951 có <strong>3 lực lượng</strong>: công nhân, nông dân và <strong>lao động trí óc</strong>!"
+    },
+    {
+      "cat": "Cương lĩnh & Văn kiện",
+      "page": "tr. 93–96",
+      "title": "Nghị quyết TW 15 (1-1959) & Đường lối Đại hội III (9-1960)",
+      "points": [
+        "<strong>Nghị quyết TW 15 (1-1959)</strong>: Sử dụng <strong>bạo lực cách mạng</strong> với 2 lực lượng chính trị & vũ trang, kết hợp đấu tranh chính trị với quân sự tiến tới khởi nghĩa vũ trang giành chính quyền ở miền Nam.",
+        "<strong>Đường lối Đại hội III (9-1960)</strong>: Tiến hành đồng thời <strong>2 chiến lược cách mạng</strong>: (1) CM XHCN ở miền Bắc giữ vai trò <strong>quyết định nhất</strong>; (2) CM DTDCND ở miền Nam giữ vai trò <strong>quyết định trực tiếp</strong>.",
+        "<strong>Xây dựng CNXH miền Bắc</strong>: Nhiệm vụ trung tâm là <strong>Công nghiệp hóa XHCN</strong> (ưu tiên CN nặng hợp lý, đồng thời phát triển nông nghiệp và CN nhẹ).",
+        "<strong>Thành công lớn nhất ĐH III</strong>: Hoàn chỉnh đường lối giương cao ngọn cờ <strong>độc lập dân tộc và chủ nghĩa xã hội</strong>."
+      ],
+      "tip": "NHỚ PHÂN BIỆT: Miền Bắc = <strong>quyết định nhất</strong> | Miền Nam = <strong>quyết định trực tiếp</strong>!"
+    },
+    {
+      "cat": "Cương lĩnh & Văn kiện",
+      "page": "tr. 101–102, 112–113",
+      "title": "Nghị quyết TW 11 & 12 (1965) và Nghị quyết TW 21 (7-1973)",
+      "points": [
+        "<strong>NQ TW 11 (3-1965) & TW 12 (12-1965)</strong>: Phát động kháng chiến chống Mỹ trên phạm vi cả nước. Khẩu hiệu chung: <strong>“Tất cả để đánh thắng giặc Mỹ xâm lược”</strong>. Miền Nam là <em>tiền tuyến lớn</em> (giữ vững và phát triển thế tiến công; đấu tranh quân sự quyết định trực tiếp), miền Bắc là <em>hậu phương lớn</em> (4 nhiệm vụ chuyển hướng kinh tế, quốc phòng, chi viện, tư tưởng–tổ chức).",
+        "<strong>NQ TW 21 (7-1973)</strong>: Sau Hiệp định Paris, khẳng định con đường cách mạng miền Nam vẫn là <strong>con đường bạo lực cách mạng</strong>; nắm vững thời cơ, giữ vững chiến lược tiến công; tư tưởng chỉ đạo là <strong>tích cực phản công</strong>."
+      ]
+    },
+    {
+      "cat": "Hội nghị & Tổng hợp chuỗi",
+      "page": "tr. 33–94",
+      "title": "Chuỗi Tổng Bí thư / Bí thư thứ nhất của Đảng (1930–1975)",
+      "points": [
+        "<strong>Trần Phú</strong>: Bầu tại Hội nghị TW 1 (<strong>10-1930</strong>, Hương Cảng); bị bắt 18-4-1931; hy sinh 6-9-1931.",
+        "<strong>Lê Hồng Phong</strong>: Bầu tại Đại hội I (<strong>3-1935</strong>, Ma Cao); hy sinh 6-9-1942 tại Côn Đảo.",
+        "<strong>Hà Huy Tập</strong>: Tổng Bí thư từ <strong>8-1936 đến 3-1938</strong>; bị xử bắn 26-8-1941.",
+        "<strong>Nguyễn Văn Cừ</strong>: Bầu tại Hội nghị TW <strong>3-1938</strong> (tác giả <em>Tự chỉ trích</em> 1939); bị bắt 17-1-1940, xử bắn 26-8-1941.",
+        "<strong>Trường Chinh</strong>: Bầu tại Hội nghị TW 8 (<strong>5-1941</strong>), bầu lại tại Đại hội II (<strong>2-1951</strong>) (Hồ Chí Minh làm Chủ tịch Đảng).",
+        "<strong>Lê Duẩn</strong>: Bầu làm <strong>Bí thư thứ nhất BCH TW</strong> tại Đại hội III (<strong>9-1960</strong>) (Hồ Chí Minh làm Chủ tịch Đảng)."
+      ],
+      "tip": "Cực hay hỏi ghép tên Tổng Bí thư với Hội nghị/Đại hội và tác phẩm!"
+    },
+    {
+      "cat": "Hội nghị & Tổng hợp chuỗi",
+      "page": "tr. 35–107",
+      "title": "Chuỗi các Mặt trận dân tộc thống nhất (1930–1975)",
+      "points": [
+        "<strong>18-11-1930</strong>: <strong>Hội phản đế Đồng minh</strong> (tổ chức mặt trận đầu tiên).",
+        "<strong>26-7-1936 (TW 2)</strong>: <strong>Mặt trận nhân dân phản đế rộng rãi</strong>.",
+        "<strong>29–30/3/1938 (TW 3-1938)</strong>: <strong>Mặt trận Dân chủ Đông Dương</strong>.",
+        "<strong>11-1939 (TW 6)</strong>: <strong>Mặt trận dân tộc thống nhất phản đế Đông Dương</strong>.",
+        "<strong>5-1941 (TW 8)</strong>: <strong>Mặt trận Việt Minh</strong> (Việt Nam độc lập đồng minh; các tổ chức mang tên “cứu quốc”; Tuyên ngôn 25-10-1941).",
+        "<strong>1946</strong>: Mở rộng lập thêm <strong>Hội Liên hiệp quốc dân Việt Nam (Liên Việt)</strong> (Huỳnh Thúc Kháng làm Hội trưởng, Tôn Đức Thắng làm Hội phó).",
+        "<strong>20-12-1960</strong>: <strong>Mặt trận Dân tộc giải phóng miền Nam Việt Nam</strong> (Tân Lập, Tây Ninh; Chủ tịch: LS Nguyễn Hữu Thọ).",
+        "<strong>1968</strong>: <strong>Liên minh các lực lượng dân tộc, dân chủ và hòa bình Việt Nam</strong> (LS Trịnh Đình Thảo)."
+      ]
+    },
+    {
+      "cat": "Hội nghị & Tổng hợp chuỗi",
+      "page": "tr. 88–113",
+      "title": "Bản đồ nhanh các Hội nghị Trung ương giai đoạn 1954–1975",
+      "points": [
+        "<strong>TW 6 khóa II (7-1954)</strong>: Xác định Mỹ là kẻ thù chính & trực tiếp của nhân dân Đông Dương.",
+        "<strong>TW 7 (3-1955) & TW 8 (8-1955)</strong>: Mỹ hất cẳng Pháp; củng cố miền Bắc, đẩy mạnh đấu tranh miền Nam.",
+        "<strong>TW 10 khóa II (9-1956)</strong>: Kiểm điểm, sửa sai Cải cách ruộng đất và chỉnh đốn tổ chức.",
+        "<strong>TW 14 (11-1958)</strong>: Kế hoạch 3 năm (1958–1960) | <strong>TW 16 (4-1959)</strong>: Hợp tác hóa nông nghiệp & cải tạo hòa bình tư sản.",
+        "<strong>TW 15 khóa II (1-1959)</strong>: Nghị quyết bạo lực cách mạng ở miền Nam -> dẫn tới Đồng Khởi.",
+        "<strong>TW 9 khóa III (12-1963)</strong>: Đấu tranh vũ trang đóng vai trò quyết định trực tiếp trên chiến trường.",
+        "<strong>TW 11 (3-1965) & TW 12 (12-1965)</strong>: Phát động kháng chiến chống Mỹ trên phạm vi cả nước.",
+        "<strong>TW 13 khóa III (28-1-1967)</strong>: Mở mặt trận ngoại giao -> cục diện <em>“vừa đánh, vừa đàm”</em>.",
+        "<strong>TW 14 khóa III (1-1968)</strong>: Tổng công kích – tổng khởi nghĩa (Tết Mậu Thân 1968).",
+        "<strong>TW 18 khóa III (1-1970)</strong>: Chống “Việt Nam hóa chiến tranh”, lấy nông thôn làm hướng tiến công chính.",
+        "<strong>TW 21 khóa III (7-1973)</strong>: Khẳng định bạo lực cách mạng, tư tưởng chỉ đạo <em>tích cực phản công</em>."
+      ]
+    },
+    {
+      "cat": "Ý nghĩa & Bài học",
+      "page": "tr. 56–60",
+      "wide": true,
+      "title": "Cách mạng Tháng Tám 1945: Tính chất, Ý nghĩa lịch sử & 4 Bài học kinh nghiệm",
+      "points": [
+        "<strong>Tính chất</strong>: Cuộc <strong>cách mạng giải phóng dân tộc mang tính chất dân chủ mới</strong> (tính giải phóng dân tộc điển hình; tính dân chủ <strong>chưa đầy đủ và sâu sắc</strong> vì mới giảm tô 25%, chưa làm cách mạng ruộng đất; có tính nhân văn sâu sắc).",
+        "<strong>Ý nghĩa trong nước</strong>: Lập nước VNDCCH — <strong>nhà nước của nhân dân đầu tiên ở Đông Nam Á</strong>; giải quyết thành công vấn đề chính quyền; Đảng (15 tuổi) trở thành <strong>đảng cầm quyền</strong>; mở ra kỷ nguyên độc lập tự do và hướng tới CNXH.",
+        "<strong>Ý nghĩa quốc tế</strong>: Mở đầu thời kỳ suy sụp, tan rã của <strong>chủ nghĩa thực dân cũ</strong>; chứng minh CM GPDT ở thuộc địa có thể thắng lợi <strong>trước khi giai cấp công nhân ở chính quốc nắm chính quyền</strong>.",
+        "<strong>4 Bài học kinh nghiệm</strong>: (1) <em>Chỉ đạo chiến lược</em>: Giương cao ngọn cờ GPDT, đặt GPDT lên hàng đầu; (2) <em>Xây dựng lực lượng</em>: Trên nền liên minh công–nông, lập mặt trận rộng rãi (Việt Minh — theo Lênin là <strong>“lò lửa khởi nghĩa dân tộc”</strong>); (3) <em>Phương pháp</em>: Bạo lực cách mạng, kết hợp chính trị–vũ trang, khởi nghĩa từng phần -> chớp thời cơ tổng khởi nghĩa; (4) <em>Xây dựng Đảng</em>: Tiên phong, vững mạnh, phát huy chủ động sáng tạo địa phương."
+      ]
+    },
+    {
+      "cat": "Ý nghĩa & Bài học",
+      "page": "tr. 85–87",
+      "wide": true,
+      "title": "Kháng chiến chống Pháp (1945–1954): Ý nghĩa lịch sử & 5 Bài học kinh nghiệm",
+      "points": [
+        "<strong>Ý nghĩa</strong>: Bảo vệ phát triển thành quả CMT8; <strong>giải phóng hoàn toàn miền Bắc</strong> làm tiền đề đi lên CNXH và làm hậu phương lớn cho miền Nam. <em>Quốc tế</em>: <strong>Lần đầu tiên trong lịch sử phong trào GPDT, một nước thuộc địa nhỏ bé đánh thắng một cường quốc thực dân</strong>, cổ vũ Á–Phi–Mỹ Latinh.",
+        "<strong>5 Kinh nghiệm lãnh đạo</strong>: (1) Đề ra đường lối đúng đắn, sáng tạo ngay từ đầu (kháng chiến–kiến quốc, toàn dân, toàn diện, tự lực cánh sinh); (2) Kết hợp chặt chẽ vừa kháng chiến vừa kiến quốc, chống đế quốc & chống phong kiến (lấy <strong>quân sự làm nòng cốt</strong>); (3) Hoàn thiện phương thức chiến tranh nhân dân, kết hợp chính quy–du kích, <em>“đánh chắc, tiến chắc, chắc thắng”</em>; (4) Xây dựng <strong>lực lượng vũ trang 3 thứ quân</strong> (chủ lực, địa phương, dân quân du kích), quan trọng nhất là về <strong>tư tưởng–chính trị</strong> (“Bộ đội Cụ Hồ”, Công an là “bạn dân”); (5) Coi trọng xây dựng, chỉnh đốn Đảng, khắc phục giáo điều tả/hữu khuynh, chủ quan duy ý chí."
+      ]
+    },
+    {
+      "cat": "Ý nghĩa & Bài học",
+      "page": "tr. 115–116",
+      "wide": true,
+      "title": "Kháng chiến chống Mỹ (1954–1975): Ý nghĩa, 4 Bài học kinh nghiệm & Hạn chế",
+      "points": [
+        "<strong>Ý nghĩa trong nước</strong>: Kết thúc <strong>21 năm</strong> chống Mỹ, <strong>30 năm</strong> chiến tranh cách mạng, <strong>117 năm</strong> chống đế quốc; hoàn thành CM DTDCND trên cả nước; mở ra kỷ nguyên cả nước hòa bình, thống nhất, đi lên CNXH.",
+        "<strong>Ý nghĩa quốc tế</strong>: Đánh bại cuộc chiến tranh xâm lược lớn nhất, dài ngày nhất từ sau CTTG II; mở ra sự sụp đổ của <strong>chủ nghĩa thực dân mới</strong>.",
+        "<strong>4 Bài học kinh nghiệm</strong>: (1) Giương cao ngọn cờ độc lập dân tộc và CNXH; (2) Tìm ra phương pháp đấu tranh đúng đắn, sáng tạo (khởi nghĩa toàn dân, chiến tranh nhân dân, phương pháp cách mạng tổng hợp); (3) Công tác tổ chức chiến đấu giỏi của các cấp bộ Đảng và chi ủy quân đội, giành thắng lợi từng bước tiến tới toàn thắng; (4) Coi trọng xây dựng Đảng, lực lượng cách mạng và tranh thủ tối đa ủng hộ quốc tế.",
+        "<strong>Hạn chế (tr. 116)</strong>: Có thời điểm đánh giá so sánh lực lượng chưa thật đầy đủ; còn biểu hiện <strong>nóng vội, chủ quan, duy ý chí</strong> trong xây dựng CNXH ở miền Bắc."
+      ],
+      "quote": "“Năm tháng sẽ trôi qua, nhưng thắng lợi của nhân dân ta trong sự nghiệp kháng chiến chống Mỹ, cứu nước mãi mãi được ghi vào lịch sử dân tộc ta như một trong những trang chói lọi nhất... một chiến công vĩ đại của thế kỷ XX...” — Văn kiện Đại hội IV (12-1976)"
+    }
+  ],
+  "comparisons": [
+    {
+      "title": "1. Cương lĩnh chính trị đầu tiên (2/1930) vs Luận cương chính trị (10/1930)",
+      "subtitle": "Cặp so sánh số 1 hay bị hỏi bẫy nhất trong Progress Test Chương 1!",
+      "page": "tr. 28–30, 34–35",
+      "headers": [
+        "Tiêu chí",
+        "Cương lĩnh chính trị đầu tiên (2-1930)",
+        "Luận cương chính trị (10-1930)"
+      ],
+      "rows": [
+        [
+          "Người soạn & Hội nghị",
+          "<strong>Nguyễn Ái Quốc</strong> — Hội nghị thành lập Đảng (6/1–7/2/1930, Cửu Long)",
+          "<strong>Trần Phú</strong> — Hội nghị TW 1 (14–31/10/1930, Hương Cảng)"
+        ],
+        [
+          "Tên Đảng",
+          "<strong>Đảng Cộng sản Việt Nam</strong>",
+          "Đổi thành <strong>Đảng Cộng sản Đông Dương</strong>"
+        ],
+        [
+          "Phạm vi",
+          "Chủ yếu giải quyết cho cách mạng <strong>Việt Nam</strong>",
+          "Phạm vi cả 3 nước <strong>Đông Dương</strong>"
+        ],
+        [
+          "Mâu thuẫn chủ yếu",
+          "Xác định rõ mâu thuẫn giữa <strong>dân tộc VN với đế quốc Pháp</strong>",
+          "<span class='highlight-red'>Không nêu rõ</span> mâu thuẫn chủ yếu của xã hội thuộc địa"
+        ],
+        [
+          "Vị trí nhiệm vụ GPDT & Ruộng đất",
+          "<span class='highlight-green'>Đặt chống đế quốc, giải phóng dân tộc lên hàng đầu</span>",
+          "<span class='highlight-red'>Nặng về đấu tranh giai cấp & cách mạng ruộng đất</span> (<em>“Vấn đề thổ địa là cái cốt”</em>)"
+        ],
+        [
+          "Lực lượng / Động lực cách mạng",
+          "Công–nông là gốc; lôi kéo tiểu tư sản, trí thức, trung nông; lợi dụng/trung lập phú nông, trung/tiểu địa chủ, tư bản dân tộc -> <strong>đại đoàn kết rộng rãi</strong>",
+          "Chỉ xác định <strong>công nhân và nông dân</strong> là hai động lực chính -> <span class='highlight-red'>chưa thấy khả năng đoàn kết rộng rãi</span>"
+        ],
+        [
+          "Điểm giống nhau",
+          "Cùng xác định phương hướng đi lên CNXH/CNCS; lãnh đạo là Đảng Cộng sản; phương pháp là bạo lực cách mạng; đoàn kết quốc tế với vô sản thế giới (đặc biệt vô sản Pháp).",
+          "Giống về phương hướng tiến lên CNXH, vai trò lãnh đạo của Đảng, phương pháp bạo lực cách mạng và đoàn kết quốc tế."
+        ]
+      ]
+    },
+    {
+      "title": "2. Ba Cao trào cách mạng giành chính quyền (1930–1945)",
+      "subtitle": "Nắm chắc sự thay đổi về kẻ thù, nhiệm vụ trước mắt, mặt trận và hình thức đấu tranh.",
+      "page": "tr. 31–56",
+      "headers": [
+        "Tiêu chí",
+        "1930–1931 (Xô viết Nghệ–Tĩnh)",
+        "1936–1939 (Phong trào Dân chủ)",
+        "1939–1945 (Giải phóng dân tộc)"
+      ],
+      "rows": [
+        [
+          "Kẻ thù trực tiếp trước mắt",
+          "Đế quốc Pháp và phong kiến tay sai",
+          "<strong>Bọn phản động thuộc địa và tay sai</strong> (chống phát xít, chống chiến tranh)",
+          "Đế quốc phát xít Pháp–Nhật -> từ 12-3-1945 là <strong>duy nhất phát xít Nhật</strong>"
+        ],
+        [
+          "Nhiệm vụ / Khẩu hiệu",
+          "Độc lập dân tộc & người cày có ruộng",
+          "Đòi <strong>tự do, dân chủ, cơm áo và hòa bình</strong> (tạm gác khẩu hiệu độc lập & ruộng đất)",
+          "<strong>Giải phóng dân tộc là tối cao</strong> (tạm gác khẩu hiệu CM ruộng đất)"
+        ],
+        [
+          "Tổ chức Mặt trận",
+          "Hội phản đế Đồng minh (18-11-1930)",
+          "MT nhân dân phản đế (7-1936) -> <strong>MT Dân chủ Đông Dương (3-1938)</strong>",
+          "MT dân tộc thống nhất phản đế (11-1939) -> <strong>Mặt trận Việt Minh (5-1941)</strong>"
+        ],
+        [
+          "Hình thức đấu tranh",
+          "Bí mật, bất hợp pháp, bãi công, biểu tình vũ trang lập Xô viết",
+          "<strong>Công khai, nửa công khai, hợp pháp, nửa hợp pháp</strong> kết hợp bí mật (báo chí, nghị trường, Đông Dương đại hội)",
+          "Rút vào bí mật, đấu tranh vũ trang, <strong>khởi nghĩa từng phần -> Tổng khởi nghĩa</strong>"
+        ]
+      ]
+    },
+    {
+      "title": "3. Sách lược hòa hoãn 1945–1946 & 4 Chỉ thị bản lề",
+      "subtitle": "Phân biệt rõ 2 giai đoạn hòa hoãn và ngày ban hành 4 Chỉ thị cực dễ bị trộn đề.",
+      "page": "tr. 63–72",
+      "headers": [
+        "Hạng mục",
+        "Giai đoạn 9/1945 – 2/1946",
+        "Giai đoạn 3/1946 – 12/1946"
+      ],
+      "rows": [
+        [
+          "Sách lược",
+          "<strong>Hòa với Tưởng để đánh Pháp</strong> ở Nam Bộ (<em>“Hoa–Việt thân thiện”</em>)",
+          "<strong>Hòa với Pháp để đuổi 20 vạn quân Tưởng</strong> về nước (<em>“Hòa để tiến”</em>)"
+        ],
+        [
+          "Biện pháp nhân nhượng",
+          "Tuyên bố Đảng “tự giải tán” (11-11-1945); nuôi quân Tưởng, tiêu tiền Quan kim/Quốc tệ; nhượng <strong>70 ghế Quốc hội</strong> không qua bầu cử cho Việt Quốc, Việt Cách",
+          "Ký <strong>Hiệp định Sơ bộ (6-3-1946, Hà Nội)</strong> cho 15.000 quân Pháp ra Bắc rút trong 5 năm; ký <strong>Tạm ước (14-9-1946, Marseill)</strong> nhượng thêm kinh tế, văn hóa"
+        ],
+        [
+          "4 Chỉ thị cần thuộc ngày",
+          "• <strong>25-11-1945</strong>: Chỉ thị <em>Kháng chiến kiến quốc</em><br/>• (Kẻ thù chính: Pháp; 4 nhiệm vụ trước mắt)",
+          "• <strong>3-3-1946</strong>: Chỉ thị <em>Tình hình và chủ trương</em> (“dàn hòa với Pháp”)<br/>• <strong>9-3-1946</strong>: Chỉ thị <em>Hòa để tiến</em> (sau HĐ Sơ bộ 3 ngày)<br/>• <strong>12-12-1946</strong>: Chỉ thị <em>Toàn dân kháng chiến</em>"
+        ]
+      ]
+    },
+    {
+      "title": "4. Ba Đại hội đại biểu toàn quốc của Đảng giai đoạn 1930–1975",
+      "subtitle": "Ghi nhớ thời gian, địa điểm, người đứng đầu và quyết sách cốt lõi của Đại hội I, II, III.",
+      "page": "tr. 37–38, 77–80, 94–96",
+      "headers": [
+        "Tiêu chí",
+        "Đại hội I (3-1935)",
+        "Đại hội II (11–19/2/1951)",
+        "Đại hội III (9-1960)"
+      ],
+      "rows": [
+        [
+          "Địa điểm",
+          "<strong>Ma Cao (Trung Quốc)</strong>",
+          "<strong>Chiêm Hóa, Tuyên Quang</strong> (xã Vinh Quang / nay là Kim Bình)",
+          "<strong>Thủ đô Hà Nội</strong>"
+        ],
+        [
+          "Tên Đảng",
+          "Đảng Cộng sản Đông Dương",
+          "Đổi thành <strong>Đảng Lao động Việt Nam</strong> (hoạt động công khai, tách 3 Đảng Đông Dương)",
+          "Đảng Lao động Việt Nam"
+        ],
+        [
+          "Lãnh đạo cao nhất",
+          "Tổng Bí thư: <strong>Lê Hồng Phong</strong>",
+          "Chủ tịch Đảng: <strong>Hồ Chí Minh</strong><br/>Tổng Bí thư: <strong>Trường Chinh</strong>",
+          "Chủ tịch Đảng: <strong>Hồ Chí Minh</strong><br/>Bí thư thứ nhất: <strong>Lê Duẩn</strong>"
+        ],
+        [
+          "Văn kiện / Quyết sách chính",
+          "3 nhiệm vụ trước mắt; đánh dấu phục hồi hệ thống tổ chức Đảng",
+          "<em>“Đại hội kháng chiến kiến quốc”</em>; <strong>Chính cương Đảng LĐVN</strong> (3 tính chất, 4 giai cấp, nền tảng công–nông–trí óc, 15 chính sách); Điều lệ 13 chương 71 điều",
+          "Đường lối <strong>2 chiến lược ở 2 miền</strong> (Bắc quyết định nhất, Nam quyết định trực tiếp); CNH XHCN; Kế hoạch 5 năm lần I (1961–1965); chọn <strong>3-2</strong> là ngày thành lập Đảng"
+        ],
+        [
+          "Hạn chế được chỉ rõ",
+          "Chưa đặt GPDT lên hàng đầu, chưa sát thực tiễn",
+          "Tư tưởng tả khuynh, giáo điều, đưa lý luận Xtalin & tư tưởng Mao Trạch Đông làm nền tảng",
+          "Nhận thức về đường lên CNXH còn giản đơn, chưa dự kiến chặng đường đầu tiên"
+        ]
+      ]
+    },
+    {
+      "title": "5. Các Chiến lược chiến tranh của Mỹ ở miền Nam (1954–1975)",
+      "subtitle": "Bảng chốt hạ toàn bộ Chương 2 Mục II — hỏi cực nhiều về Tổng thống Mỹ, công thức và trận đánh phá sản!",
+      "page": "tr. 91–114",
+      "headers": [
+        "Tiêu chí",
+        "Thực dân mới / Đơn phương (1954–1960)",
+        "Chiến tranh đặc biệt (1961–1965)",
+        "Chiến tranh cục bộ (1965–1968)",
+        "Việt Nam hóa chiến tranh (1969–1973/75)"
+      ],
+      "rows": [
+        [
+          "Tổng thống Mỹ",
+          "D. Eisenhower",
+          "<strong>J. F. Kennedy</strong> (sau là L. Johnson)",
+          "<strong>L. B. Johnson</strong>",
+          "<strong>R. Nixon</strong> (Học thuyết Níchxơn)"
+        ],
+        [
+          "Lực lượng chủ yếu",
+          "Chính quyền & quân đội Ngô Đình Diệm + cố vấn, viện trợ Mỹ",
+          "<strong>Quân chủ lực VNCH</strong> + cố vấn, vũ khí Mỹ",
+          "<strong>Quân viễn chinh Mỹ & chư hầu</strong> trực tiếp chiến đấu + quân Sài Gòn hỗ trợ",
+          "<strong>Quân Sài Gòn</strong> (xương sống) + hỏa lực, không quân, cố vấn Mỹ (“dùng người Việt đánh người Việt”)"
+        ],
+        [
+          "Thủ đoạn / Kế hoạch",
+          "Tố cộng diệt cộng, khu trù mật, Luật 10/59",
+          "KH Stalay–Taylo (18 tháng), Giônxơn–Mắc Namara; <strong>17.000 ấp chiến lược</strong>; trực thăng vận, thiết xa vận; chất độc da cam (10-8-1961)",
+          "2 cuộc phản công mùa khô (tìm diệt & bình định) + <strong>Chiến tranh phá hoại miền Bắc lần 1</strong> (5-8-1964 – 1-11-1968)",
+          "Bình định nông thôn, mở rộng chiến tranh sang Lào–Campuchia + <strong>Phá hoại miền Bắc lần 2</strong> (4–12/1972, B.52)"
+        ],
+        [
+          "Văn kiện chỉ đạo của Đảng",
+          "Đề cương Lê Duẩn (8-1956), <strong>NQ TW 15 (1-1959)</strong>",
+          "Đại hội III (9-1960), Chỉ thị BCT (1961–1962), <strong>NQ TW 9 (12-1963)</strong>",
+          "<strong>NQ TW 11 & 12 (1965)</strong>, TW 13 (1-1967), <strong>TW 14 (1-1968)</strong>",
+          "<strong>NQ TW 18 (1-1970)</strong>, <strong>NQ TW 21 (7-1973)</strong>, Hội nghị BCT cuối 1974–đầu 1975"
+        ],
+        [
+          "Chiến thắng đánh bại",
+          "<strong>Đồng Khởi (17-1-1960)</strong> ở Bến Tre",
+          "<strong>Ấp Bắc (2-1-1963)</strong>, <strong>Bình Giã (12-1964), Ba Gia (5-1965), Đồng Xoài (7-1965)</strong>",
+          "Núi Thành, Vạn Tường, thắng 2 mùa khô, đỉnh cao <strong>Tết Mậu Thân 1968</strong>",
+          "Đường 9–Nam Lào (1971), Tiến công 1972, <strong>Điện Biên Phủ trên không (12-1972)</strong> -> Hiệp định Paris (27-1-1973) -> <strong>Mùa Xuân 1975</strong>"
+        ]
+      ]
+    },
+    {
+      "title": "6. Hiệp định Giơnevơ (1954) vs Hiệp định Paris (1973) & Phong trào thi đua miền Bắc",
+      "subtitle": "So sánh 2 mốc ngoại giao lịch sử và bảng ghép đúng phong trào thi đua miền Bắc 1961–1968.",
+      "page": "tr. 84–85, 97, 103, 112",
+      "headers": [
+        "Tiêu chí",
+        "Hiệp định Giơnevơ (21-7-1954)",
+        "Hiệp định Paris (27-1-1973)"
+      ],
+      "rows": [
+        [
+          "Thời gian đàm phán",
+          "<strong>75 ngày</strong> (8-5 đến 21-7-1954), 8 phiên toàn thể, 23 phiên trưởng đoàn",
+          "<strong>4 năm 8 tháng 14 ngày</strong> (từ 13-5-1968), 202 phiên công khai, 45 gặp riêng cấp cao"
+        ],
+        [
+          "Đại diện Việt Nam",
+          "Phó Thủ tướng <strong>Phạm Văn Đồng</strong>",
+          "VNDCCH: <strong>Xuân Thủy</strong> & cố vấn <strong>Lê Đức Thọ</strong>; CHMNVN: <strong>Nguyễn Thị Bình</strong>"
+        ],
+        [
+          "Quyết định bước ngoặt",
+          "Chiến thắng <strong>Điện Biên Phủ (7-5-1954)</strong>",
+          "Chiến thắng <strong>12 ngày đêm “Điện Biên Phủ trên không” (18–30/12/1972)</strong>"
+        ],
+        [
+          "Ý nghĩa pháp lý",
+          "<strong>Văn bản pháp lý quốc tế đầu tiên</strong> công nhận độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ VN, Lào, Campuchia (Mỹ không ký)",
+          "Mỹ trực tiếp ký cam kết tôn trọng các quyền dân tộc cơ bản, rút hết quân viễn chinh -> hoàn thành <strong>“đánh cho Mỹ cút”</strong>"
+        ],
+        [
+          "Phong trào thi đua miền Bắc (để nhớ ghép!)",
+          "<strong>1961–1965 (KH 5 năm I, tr. 97)</strong>:<br/>• Nông nghiệp: <strong>Đại Phong</strong> (Quảng Bình)<br/>• Công nghiệp: <strong>Duyên Hải</strong> (Hải Phòng)<br/>• Tiểu thủ CN: <strong>Thành Công</strong> (Thanh Hóa)<br/>• Giáo dục: <strong>Bắc Lý</strong> (Hà Nam)<br/>• Quân đội: <strong>“Ba nhất”</strong> | 3-1964: <em>“Mỗi người làm việc bằng hai”</em>",
+          "<strong>1965–1968 (Chống Mỹ, tr. 103)</strong>:<br/>• Thanh niên: <strong>“Ba sẵn sàng”</strong><br/>• Phụ nữ: <strong>“Ba đảm đang”</strong><br/>• Nông dân: <strong>“Tay cày tay súng”</strong><br/>• Công nhân: <strong>“Tay búa, tay súng”</strong><br/>• Chi viện: <em>“Thóc không thiếu một cân, quân không thiếu một người”</em>"
+        ]
+      ]
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "f01",
+      "cat": "Mốc thời gian",
+      "q": "Hội nghị thành lập Đảng Cộng sản Việt Nam họp vào thời gian nào, ở đâu? Ai chủ trì?",
+      "a": "<strong>6-1 đến 7-2-1930</strong> tại <strong>Cửu Long (Hồng Kông)</strong> do <strong>Nguyễn Ái Quốc</strong> chủ trì (2 đại biểu Đông Dương CS Đảng: Trịnh Đình Cửu, Nguyễn Đức Cảnh; 2 đại biểu An Nam CS Đảng: Châu Văn Liêm, Nguyễn Thiệu). Đại hội III (9-1960) lấy <strong>3-2</strong> làm ngày kỷ niệm thành lập Đảng. <em>(tr. 26–27)</em>"
+    },
+    {
+      "id": "f02",
+      "cat": "Bẫy dễ nhầm PT",
+      "q": "Đông Dương Cộng sản Liên đoàn gia nhập Đảng Cộng sản Việt Nam vào ngày nào?",
+      "a": "Ngày <strong>24-2-1930</strong> theo Quyết nghị của Lâm thời chấp ủy Đảng CSVN (không dự Hội nghị hợp nhất tại Cửu Long). <em>(tr. 28)</em>"
+    },
+    {
+      "id": "f03",
+      "cat": "Định nghĩa & Văn kiện",
+      "q": "Cương lĩnh chính trị đầu tiên (2-1930) gồm những văn kiện nào? Khác gì 4 văn kiện thông qua tại Hội nghị?",
+      "a": "Cương lĩnh chính trị đầu tiên gồm <strong>2 văn kiện</strong>: <em>Chánh cương vắn tắt</em> và <em>Sách lược vắn tắt</em>.<br/>Còn tại Hội nghị thông qua tổng cộng <strong>4 văn kiện</strong> (thêm <em>Chương trình tóm tắt</em> và <em>Điều lệ vắn tắt</em>). <em>(tr. 27–28)</em>"
+    },
+    {
+      "id": "f04",
+      "cat": "Định nghĩa & Văn kiện",
+      "q": "Quy luật ra đời đặc thù của Đảng Cộng sản Việt Nam gồm 3 yếu tố nào?",
+      "a": "<strong>Chủ nghĩa Mác – Lênin</strong> (cùng tư tưởng Hồ Chí Minh) + <strong>Phong trào công nhân</strong> + <strong>Phong trào yêu nước Việt Nam</strong>. <em>(tr. 30)</em>"
+    },
+    {
+      "id": "f05",
+      "cat": "Bẫy dễ nhầm PT",
+      "q": "Nêu tên, địa điểm, thời gian và cơ quan ngôn luận của 3 tổ chức cộng sản năm 1929?",
+      "a": "1. <strong>Đông Dương CS Đảng</strong> (17-6-1929, 312 Khâm Thiên Hà Nội, báo <em>Búa liềm</em>).<br/>2. <strong>An Nam CS Đảng</strong> (11-1929, Khánh Hội Sài Gòn, <em>Tạp chí Bônsơvich</em>).<br/>3. <strong>Đông Dương CS Liên đoàn</strong> (9–12/1929, từ Tân Việt, Đại hội tại Đức Thọ – Hà Tĩnh). <em>(tr. 25–26)</em>"
+    },
+    {
+      "id": "f06",
+      "cat": "Mốc thời gian",
+      "q": "Hội nghị Trung ương 1 (thông qua Luận cương chính trị) họp khi nào, ở đâu, đổi tên Đảng thành gì và bầu ai làm Tổng Bí thư?",
+      "a": "<strong>14 đến 31-10-1930</strong> tại <strong>Hương Cảng (Hồng Kông)</strong>; đổi tên thành <strong>Đảng Cộng sản Đông Dương</strong>; bầu đồng chí <strong>Trần Phú</strong> làm Tổng Bí thư. <em>(tr. 33)</em>"
+    },
+    {
+      "id": "f07",
+      "cat": "Định nghĩa & Văn kiện",
+      "q": "Nêu 3 hạn chế lớn của Luận cương chính trị tháng 10-1930 so với Cương lĩnh tháng 2-1930?",
+      "a": "1. Không nêu rõ mâu thuẫn chủ yếu của xã hội thuộc địa.<br/>2. Không đặt nhiệm vụ giải phóng dân tộc lên hàng đầu mà nặng đấu tranh giai cấp, ruộng đất (<em>“Vấn đề thổ địa là cái cốt”</em>).<br/>3. Không đề ra chiến lược liên minh dân tộc rộng rãi (chỉ coi công–nông là động lực). Nguyên nhân: ảnh hưởng tư tưởng <strong>tả khuynh</strong>. <em>(tr. 34–35)</em>"
+    },
+    {
+      "id": "f08",
+      "cat": "Mốc thời gian",
+      "q": "Tổ chức mặt trận đầu tiên của Đảng có tên là gì và thành lập theo Chỉ thị ngày nào?",
+      "a": "<strong>Hội phản đế Đồng minh</strong> — Chỉ thị ngày <strong>18-11-1930</strong> của Thường vụ Trung ương Đảng. <em>(tr. 35)</em>"
+    },
+    {
+      "id": "f09",
+      "cat": "Mốc thời gian",
+      "q": "Quốc tế Cộng sản ra Nghị quyết công nhận Đảng Cộng sản Đông Dương là chi bộ độc lập vào ngày nào?",
+      "a": "Ngày <strong>11-4-1931</strong>. <em>(tr. 36)</em>"
+    },
+    {
+      "id": "f10",
+      "cat": "Mốc thời gian",
+      "q": "Đại hội đại biểu lần thứ nhất của Đảng họp khi nào, ở đâu và bầu ai làm Tổng Bí thư?",
+      "a": "<strong>Tháng 3-1935</strong> tại <strong>Ma Cao (Trung Quốc)</strong>; bầu đồng chí <strong>Lê Hồng Phong</strong> làm Tổng Bí thư. Ý nghĩa: đánh dấu sự phục hồi hệ thống tổ chức của Đảng. <em>(tr. 37–38)</em>"
+    },
+    {
+      "id": "f11",
+      "cat": "Bẫy dễ nhầm PT",
+      "q": "Văn kiện nào đánh dấu bước đầu khắc phục hạn chế của Luận cương 10-1930? Hội nghị nào khắc phục triệt để?",
+      "a": "• <strong>Bước đầu khắc phục</strong>: Văn kiện <em>Chung quanh vấn đề chiến sách mới</em> (<strong>10-1936</strong>).<br/>• <strong>Mở đầu chuyển hướng</strong>: Hội nghị TW 6 (<strong>11-1939</strong>).<br/>• <strong>Khắc phục triệt để & hoàn chỉnh chuyển hướng</strong>: Hội nghị TW 8 (<strong>5-1941</strong>). <em>(tr. 39, 43, 45)</em>"
+    },
+    {
+      "id": "f12",
+      "cat": "Định nghĩa & Văn kiện",
+      "q": "Tác giả của 4 tác phẩm lý luận công khai 1937–1939: <em>Tờrốtxky và phản cách mạng</em>, <em>Vấn đề dân cày</em>, <em>Chủ nghĩa Các Mác</em>, <em>Tự chỉ trích</em>?",
+      "a": "• <em>Tờrốtxky và phản cách mạng</em> (1937): <strong>Hà Huy Tập</strong> (bút danh Thanh Hương).<br/>• <em>Vấn đề dân cày</em> (1938): <strong>Qua Ninh (Trường Chinh) & Vân Đình (Võ Nguyên Giáp)</strong>.<br/>• <em>Chủ nghĩa Các Mác</em> (1938): <strong>Hải Triều</strong>.<br/>• <em>Tự chỉ trích</em> (1939): <strong>Nguyễn Văn Cừ</strong>. <em>(tr. 40–41)</em>"
+    },
+    {
+      "id": "f13",
+      "cat": "Mốc thời gian",
+      "q": "Hội nghị Trung ương 6 (11-1939) họp ở đâu và thành lập Mặt trận nào?",
+      "a": "Họp tại <strong>Bà Điểm (Hóc Môn, Gia Định)</strong>; lập <strong>Mặt trận dân tộc thống nhất phản đế Đông Dương</strong>; lấy quyền lợi dân tộc làm tối cao, tạm gác khẩu hiệu cách mạng ruộng đất. <em>(tr. 43)</em>"
+    },
+    {
+      "id": "f14",
+      "cat": "Mốc thời gian",
+      "q": "3 cuộc khởi nghĩa / binh biến báo hiệu khởi nghĩa toàn quốc cuối 1940 – đầu 1941?",
+      "a": "1. Khởi nghĩa <strong>Bắc Sơn</strong> (<strong>27-9-1940</strong>, chiếm đồn Mỏ Nhài).<br/>2. Khởi nghĩa <strong>Nam Kỳ</strong> (đêm <strong>23-11-1940</strong>).<br/>3. Binh biến <strong>Đô Lương</strong> (<strong>13-1-1941</strong>, đồn Chợ Rạng, Đội Cung chỉ huy). <em>(tr. 45–46)</em>"
+    },
+    {
+      "id": "f15",
+      "cat": "Mốc thời gian",
+      "q": "Nguyễn Ái Quốc về nước ngày nào? Hội nghị TW 8 họp khi nào và bầu ai làm Tổng Bí thư?",
+      "a": "Nguyễn Ái Quốc về nước ngày <strong>28-1-1941</strong> tại Cao Bằng. <strong>Hội nghị TW 8 họp tháng 5-1941</strong> (Pác Bó), lập <strong>Mặt trận Việt Minh</strong>, bầu <strong>Trường Chinh</strong> làm Tổng Bí thư. <em>(tr. 43–45)</em>"
+    },
+    {
+      "id": "f16",
+      "cat": "Định nghĩa & Văn kiện",
+      "q": "3 nguyên tắc của Đề cương về văn hóa Việt Nam (1943) là gì?",
+      "a": "<strong>Dân tộc – Khoa học – Đại chúng</strong>. <em>(tr. 47)</em>"
+    },
+    {
+      "id": "f17",
+      "cat": "Mốc thời gian",
+      "q": "Đội Việt Nam tuyên truyền giải phóng quân thành lập ngày nào? Đánh thắng 2 trận đầu tiên nào?",
+      "a": "Thành lập <strong>22-12-1944</strong> (do Võ Nguyên Giáp tổ chức tại Cao Bằng). Thắng liên tiếp <strong>Phai Khắt (25-12-1944)</strong> và <strong>Nà Ngần (26-12-1944)</strong>. <em>(tr. 48)</em>"
+    },
+    {
+      "id": "f18",
+      "cat": "Định nghĩa & Văn kiện",
+      "q": "Chỉ thị ngày 12-3-1945 có tên là gì? Xác định kẻ thù và đổi khẩu hiệu ra sao?",
+      "a": "Chỉ thị <strong>“Nhật, Pháp bắn nhau và hành động của chúng ta”</strong> (họp ở Đình Bảng, Bắc Ninh). Xác định kẻ thù cụ thể, trước mắt và <strong>duy nhất</strong> là <strong>phát xít Nhật</strong>; đổi khẩu hiệu thành <strong>“đánh đuổi phát xít Nhật”</strong>; khẩu hiệu hành động: <strong>“Phá kho thóc, giải quyết nạn đói”</strong>. <em>(tr. 49–50)</em>"
+    },
+    {
+      "id": "f19",
+      "cat": "Mốc thời gian",
+      "q": "Quân lệnh số 1, Hội nghị toàn quốc của Đảng và Đại hội quốc dân Tân Trào diễn ra vào các ngày nào?",
+      "a": "• <strong>23h ngày 13-8-1945</strong>: <em>Quân lệnh số 1</em>.<br/>• <strong>14–15/8/1945</strong>: Hội nghị toàn quốc của Đảng (3 nguyên tắc: <strong>tập trung, thống nhất, kịp thời</strong>).<br/>• <strong>16-8-1945</strong>: Đại hội quốc dân Tân Trào (~60 đại biểu, 10 chính sách Việt Minh, lập Ủy ban GPDT do Hồ Chí Minh làm Chủ tịch). <em>(tr. 52–53)</em>"
+    },
+    {
+      "id": "f20",
+      "cat": "Bẫy dễ nhầm PT",
+      "q": "4 tỉnh giành chính quyền sớm nhất trong Cách mạng Tháng Tám 1945 (14–18/8) và 3 mốc Hà Nội – Huế – Sài Gòn?",
+      "a": "• 4 tỉnh sớm nhất: <strong>Hải Dương, Bắc Giang, Hà Tĩnh, Quảng Nam</strong>.<br/>• Hà Nội: <strong>19-8</strong> | Huế: <strong>23-8</strong> | Sài Gòn: <strong>25-8-1945</strong> (tỉnh thí điểm Nam Kỳ: <strong>Tân An</strong>). <em>(tr. 53–54)</em>"
+    },
+    {
+      "id": "f21",
+      "cat": "Bẫy dễ nhầm PT",
+      "q": "Vì sao tính chất dân chủ của Cách mạng Tháng Tám 1945 được đánh giá là “chưa đầy đủ và sâu sắc”?",
+      "a": "Vì mới giải quyết một phần quyền lợi nông dân (giảm địa tô <strong>25%</strong>, xóa một số nợ, tịch thu đất đế quốc & Việt gian), <strong>chưa làm cách mạng ruộng đất</strong>, chưa thực hiện khẩu hiệu “người cày có ruộng”, chưa xóa bỏ hoàn toàn chế độ chiếm hữu ruộng đất phong kiến. <em>(tr. 57–58)</em>"
+    },
+    {
+      "id": "f22",
+      "cat": "Bẫy dễ nhầm PT",
+      "q": "Lực lượng quân đội nước ngoài có mặt ở Việt Nam sau Cách mạng Tháng Tám 1945? Thách thức lớn nhất là gì?",
+      "a": "• Bắc vĩ tuyến 16: <strong>>20 vạn quân Tưởng</strong> (theo Hiệp ước Potsdam).<br/>• Nam vĩ tuyến 16: <strong>2 vạn quân Anh–Ấn</strong>.<br/>• Trên cả nước: <strong>6 vạn quân Nhật</strong> chưa giải giáp.<br/>• <strong>Thách thức lớn nhất, nghiêm trọng nhất</strong>: Âm mưu tái xâm lược của <strong>thực dân Pháp</strong>. <em>(tr. 62–63)</em>"
+    },
+    {
+      "id": "f23",
+      "cat": "Định nghĩa & Văn kiện",
+      "q": "Chỉ thị Kháng chiến kiến quốc (25-11-1945) xác định khẩu hiệu và 4 nhiệm vụ chủ yếu trước mắt nào?",
+      "a": "• Kẻ thù chính: <strong>thực dân Pháp xâm lược</strong>.<br/>• Khẩu hiệu: <strong>“Dân tộc trên hết, Tổ quốc trên hết”</strong>.<br/>• 4 nhiệm vụ: <strong>Củng cố chính quyền, chống thực dân Pháp xâm lược, bài trừ nội phản, cải thiện đời sống cho nhân dân</strong>. <em>(tr. 63)</em>"
+    },
+    {
+      "id": "f24",
+      "cat": "Mốc thời gian",
+      "q": "Ngày Đảng tuyên bố “tự giải tán”, ngày Tổng tuyển cử Quốc hội khóa I và ngày thông qua Hiến pháp đầu tiên?",
+      "a": "• Đảng rút bí mật (“Hội nghiên cứu CN Mác ở Đông Dương”): <strong>11-11-1945</strong>.<br/>• Tổng tuyển cử QH khóa I: <strong>6-1-1946</strong> (>89% cử tri, 333 đại biểu).<br/>• Thông qua Hiến pháp đầu tiên: <strong>9-11-1946</strong>. <em>(tr. 64–66)</em>"
+    },
+    {
+      "id": "f25",
+      "cat": "Bẫy dễ nhầm PT",
+      "q": "Phân biệt Hiệp định Sơ bộ (6-3-1946) và Tạm ước (14-9-1946): ai ký, ở đâu, nội dung chính?",
+      "a": "• <strong>Hiệp định Sơ bộ (6-3-1946)</strong>: Ký tại <strong>Hà Nội</strong> giữa <strong>Hồ Chí Minh & J. Sainteny</strong> -> công nhận VN là <strong>quốc gia tự do</strong>, 15.000 quân Pháp ra Bắc rút trong 5 năm.<br/>• <strong>Tạm ước (14-9-1946)</strong>: Ký tại <strong>Marseill (Pháp)</strong> giữa <strong>Hồ Chí Minh & M. Moutet</strong> -> nhượng thêm quyền lợi kinh tế, văn hóa, đình chiến Nam Bộ. <em>(tr. 67–68)</em>"
+    },
+    {
+      "id": "f26",
+      "cat": "Mốc thời gian",
+      "q": "Toàn quốc kháng chiến chống Pháp bùng nổ lúc mấy giờ, ngày nào? Hội nghị quyết định họp ở đâu?",
+      "a": "Hội nghị BTV TW mở rộng ngày <strong>18-12-1946</strong> tại <strong>làng Vạn Phúc (Hà Đông)</strong>.<br/>Nổ súng lúc <strong>20 giờ ngày 19-12-1946</strong> (20h03 Pháo đài Láng bắn loạt đầu tiên); Hà Nội đánh <strong>60 ngày đêm</strong> (Trung đoàn Thủ đô). <em>(tr. 71)</em>"
+    },
+    {
+      "id": "f27",
+      "cat": "Định nghĩa & Văn kiện",
+      "q": "Trong Đường lối kháng chiến chống Pháp, vai trò của từng phương châm (toàn dân, toàn diện, lâu dài, tự lực cánh sinh) là gì?",
+      "a": "• <em>Toàn dân</em>: <strong>Quân đội nhân dân làm nòng cốt</strong>.<br/>• <em>Toàn diện</em>: <strong>Mặt trận quân sự, đấu tranh vũ trang</strong> là mũi nhọn, quyết định.<br/>• <em>Lâu dài</em>: <strong>Tư tưởng chỉ đạo chiến lược</strong>.<br/>• <em>Dựa vào sức mình là chính</em>: <strong>Độc lập, tự chủ về đường lối</strong> là quan trọng hàng đầu. <em>(tr. 72–73)</em>"
+    },
+    {
+      "id": "f28",
+      "cat": "Bẫy dễ nhầm PT",
+      "q": "Phân biệt ý nghĩa của Chiến thắng Việt Bắc Thu–Đông 1947 và Chiến dịch Biên giới Thu–Đông 1950?",
+      "a": "• <strong>Việt Bắc 1947</strong> (75 ngày đêm, 15/10 chỉ thị phá tan): Đánh bại hoàn toàn kế hoạch <strong>“đánh nhanh, thắng nhanh”</strong> của Pháp.<br/>• <strong>Biên giới 1950</strong> (16/9–17/10, 30 ngày đêm): Chiến dịch lớn <strong>đầu tiên ta chủ động mở</strong> -> <strong>kết thúc thời kỳ chiến đấu trong vòng vây</strong>, mở ra cục diện mới. <em>(tr. 74, 77)</em>"
+    },
+    {
+      "id": "f29",
+      "cat": "Định nghĩa & Văn kiện",
+      "q": "Chính cương Đảng Lao động Việt Nam (2-1951) xác định tính chất xã hội và nền tảng động lực cách mạng như thế nào?",
+      "a": "• <strong>3 tính chất xã hội</strong>: <em>Dân chủ nhân dân, một phần thuộc địa và nửa phong kiến</em>.<br/>• <strong>Động lực</strong>: 4 giai cấp (công nhân, nông dân, tiểu tư sản, tư sản dân tộc) + thân sĩ yêu nước.<br/>• <strong>Nền tảng</strong>: <strong>Giai cấp công, giai cấp nông và lao động trí óc</strong>. <em>(tr. 78–79)</em>"
+    },
+    {
+      "id": "f30",
+      "cat": "Mốc thời gian",
+      "q": "Các mốc then chốt của Chiến dịch Điện Biên Phủ (1954) và Hiệp định Giơnevơ (1954)?",
+      "a": "• <strong>6-12-1953</strong>: BCT quyết định mở chiến dịch (Tư lệnh: Võ Nguyên Giáp; phương châm: <em>đánh chắc, tiến chắc</em>).<br/>• <strong>13-3 đến 17h30 ngày 7-5-1954</strong>: <strong>56 ngày đêm, 3 đợt</strong>, bắt sống Đờ Cátơri.<br/>• <strong>21-7-1954</strong>: Ký <strong>Hiệp định Giơnevơ</strong> (75 ngày đàm phán, trưởng đoàn Phạm Văn Đồng; Mỹ không ký). <em>(tr. 82–85)</em>"
+    },
+    {
+      "id": "f31",
+      "cat": "Mốc thời gian",
+      "q": "Hội nghị nào xác định Mỹ là kẻ thù chính & trực tiếp ngay năm 1954? Hội nghị nào sửa sai Cải cách ruộng đất?",
+      "a": "• <strong>Hội nghị TW 6 khóa II (15–17/7/1954)</strong>: Xác định đế quốc Mỹ là kẻ thù chính và trực tiếp của nhân dân Đông Dương.<br/>• <strong>Hội nghị TW 10 khóa II (9-1956)</strong>: Kiểm điểm và sửa sai Cải cách ruộng đất. <em>(tr. 90–91)</em>"
+    },
+    {
+      "id": "f32",
+      "cat": "Mốc thời gian",
+      "q": "Tác giả & thời điểm ra đời của “Đề cương đường lối CM Việt Nam ở miền Nam” và “Nghị quyết Trung ương 15”?",
+      "a": "• <em>Đề cương đường lối CM VN ở miền Nam</em>: <strong>Lê Duẩn</strong> dự thảo tháng <strong>8-1956</strong>.<br/>• <strong>Nghị quyết TW 15</strong>: Tháng <strong>1-1959</strong> -> mở đường dùng <strong>bạo lực cách mạng</strong> (2 lực lượng chính trị & vũ trang) dẫn tới Đồng Khởi. <em>(tr. 92–93)</em>"
+    },
+    {
+      "id": "f33",
+      "cat": "Bẫy dễ nhầm PT",
+      "q": "Phân biệt ngày mở Đường 559 (trên bộ) và Đường 759 (trên biển)?",
+      "a": "• <strong>Đường 559</strong> (đường Hồ Chí Minh trên bộ): <strong>19-5-1959</strong>.<br/>• <strong>Đường 759</strong> (đường Hồ Chí Minh trên biển): <strong>23-10-1961</strong>. <em>(tr. 93)</em>"
+    },
+    {
+      "id": "f34",
+      "cat": "Mốc thời gian",
+      "q": "Phong trào Đồng Khởi bùng nổ ngày nào, ở đâu, do ai lãnh đạo và có ý nghĩa bước ngoặt gì?",
+      "a": "Ngày <strong>17-1-1960</strong> tại huyện <strong>Mỏ Cày (Bến Tre)</strong> do <strong>Nguyễn Thị Định</strong> lãnh đạo.<br/>Ý nghĩa: Chuyển cách mạng miền Nam <strong>từ thế giữ gìn lực lượng sang thế tiến công, từ khởi nghĩa từng phần sang chiến tranh cách mạng</strong>. <em>(tr. 93–94)</em>"
+    },
+    {
+      "id": "f35",
+      "cat": "Định nghĩa & Văn kiện",
+      "q": "Đại hội III (9-1960) xác định vị trí, vai trò của cách mạng hai miền Nam – Bắc như thế nào?",
+      "a": "• <strong>Miền Bắc</strong> (CM XHCN): Giữ vai trò <strong>quyết định nhất</strong> đối với sự phát triển toàn bộ CMVN và thống nhất nước nhà.<br/>• <strong>Miền Nam</strong> (CM DTDCND): Giữ vai trò <strong>quyết định trực tiếp</strong> đối với sự nghiệp giải phóng miền Nam. <em>(tr. 94)</em>"
+    },
+    {
+      "id": "f36",
+      "cat": "Bẫy dễ nhầm PT",
+      "q": "Phương châm đấu tranh trên 3 vùng chiến lược ở miền Nam (1961–1965)?",
+      "a": "• <strong>Vùng rừng núi</strong>: Lấy đấu tranh <strong>vũ trang</strong> là chủ yếu.<br/>• <strong>Vùng nông thôn đồng bằng</strong>: <strong>Kết hợp</strong> vũ trang và chính trị.<br/>• <strong>Vùng đô thị</strong>: Lấy đấu tranh <strong>chính trị</strong> là chủ yếu. <em>(tr. 98)</em>"
+    },
+    {
+      "id": "f37",
+      "cat": "Mốc thời gian",
+      "q": "Các mốc thắng lợi lớn đánh bại “Chiến tranh đặc biệt” (1961–1965)?",
+      "a": "<strong>Ấp Bắc (2-1-1963)</strong> -> <strong>Bình Giã (12-1964)</strong> -> <strong>Ba Gia (5-1965)</strong> -> <strong>Đồng Xoài (7-1965)</strong>. (Giữa chừng có NQ TW 9 tháng 12-1963 khẳng định đấu tranh vũ trang quyết định trực tiếp trên chiến trường). <em>(tr. 99)</em>"
+    },
+    {
+      "id": "f38",
+      "cat": "Mốc thời gian",
+      "q": "Ngày Mỹ dựng sự kiện vịnh Bắc Bộ, ngày Mỹ đổ bộ Đà Nẵng và 2 Hội nghị TW phát động chống Mỹ trên cả nước?",
+      "a": "• Sự kiện vịnh Bắc Bộ: <strong>5-8-1964</strong>.<br/>• Quân Mỹ đổ bộ Đà Nẵng: <strong>8-3-1965</strong>.<br/>• Phát động kháng chiến chống Mỹ toàn quốc: <strong>Hội nghị TW 11 (3-1965) & TW 12 (12-1965)</strong> — khẩu hiệu chung: <em>“Tất cả để đánh thắng giặc Mỹ xâm lược”</em>. <em>(tr. 100–102)</em>"
+    },
+    {
+      "id": "f39",
+      "cat": "Mốc thời gian",
+      "q": "Hội nghị TW 13 (khóa III) họp ngày nào và có quyết định đột phá nào?",
+      "a": "Ngày <strong>28-1-1967</strong>: Quyết định <strong>mở mặt trận ngoại giao</strong>, tạo cục diện <strong>“vừa đánh, vừa đàm”</strong>. <em>(tr. 106)</em>"
+    },
+    {
+      "id": "f40",
+      "cat": "Mốc thời gian",
+      "q": "Ngày Bác Hồ ra Lời kêu gọi “Không có gì quý hơn độc lập, tự do” và ngày ra Thư chúc Tết “đánh cho Mỹ cút, đánh cho ngụy nhào”?",
+      "a": "• <em>“Không có gì quý hơn độc lập, tự do”</em>: <strong>17-7-1966</strong>.<br/>• <em>“Đánh cho Mỹ cút, đánh cho ngụy nhào”</em>: <strong>1-1-1969</strong>. <em>(tr. 103, 110)</em>"
+    },
+    {
+      "id": "f41",
+      "cat": "Bẫy dễ nhầm PT",
+      "q": "Mốc thời gian & con số bắn rơi máy bay trong 12 ngày đêm “Điện Biên Phủ trên không” theo đúng Giáo trình 2019?",
+      "a": "Từ <strong>18 đến 30-12-1972</strong>; bắn rơi <strong>84 máy bay</strong> (trong đó có <strong>34 máy bay B.52</strong> và <strong>5 máy bay F.111A</strong>), bắt sống <strong>43 giặc lái</strong>. <em>(tr. 109)</em>"
+    },
+    {
+      "id": "f42",
+      "cat": "Mốc thời gian",
+      "q": "Hiệp định Paris ký ngày nào? Trải qua bao nhiêu thời gian và bao nhiêu phiên họp?",
+      "a": "Ký ngày <strong>27-1-1973</strong> sau <strong>4 năm 8 tháng 14 ngày</strong> đàm phán (từ 13-5-1968), <strong>202 phiên họp công khai</strong>, <strong>45 cuộc gặp riêng cấp cao</strong> giữa Lê Đức Thọ và H. Kissinger. <em>(tr. 112)</em>"
+    },
+    {
+      "id": "f43",
+      "cat": "Định nghĩa & Văn kiện",
+      "q": "Nội dung cốt lõi của Hội nghị Trung ương 21 (7-1973) và ý nghĩa chiến thắng Phước Long (6-1-1975)?",
+      "a": "• <strong>NQ TW 21 (7-1973)</strong>: Khẳng định con đường CM miền Nam là <strong>bạo lực cách mạng</strong>, tư tưởng chỉ đạo là <strong>tích cực phản công</strong>.<br/>• <strong>Phước Long (6-1-1975)</strong>: Mang ý nghĩa như một <strong>“đòn thăm dò chiến lược”</strong> (Mỹ không thể quay lại, ngụy không chiếm lại được). <em>(tr. 112–113)</em>"
+    },
+    {
+      "id": "f44",
+      "cat": "Mốc thời gian",
+      "q": "Tóm tắt 5 mốc vàng của Tổng tiến công và nổi dậy Mùa Xuân 1975 (55 ngày đêm)?",
+      "a": "• <strong>10-3</strong>: Tiến công Buôn Ma Thuột (Chiến dịch Tây Nguyên).<br/>• <strong>18-3</strong>: Quyết định giải phóng trong năm 1975 (<strong>25-3</strong>: trước mùa mưa).<br/>• <strong>26-3</strong>: Giải phóng Huế | <strong>29-3</strong>: Giải phóng Đà Nẵng.<br/>• <strong>26-4 đến 11h30 ngày 30-4-1975</strong>: <strong>Chiến dịch Hồ Chí Minh</strong> toàn thắng (Tư lệnh: Văn Tiến Dũng, Chính ủy: Phạm Hùng, Phó Tư lệnh: Trần Văn Trà).<br/>• <strong>2-5-1975</strong>: Giải phóng hoàn toàn ĐBSCL & quần đảo Trường Sa. <em>(tr. 114)</em>"
+    },
+    {
+      "id": "f45",
+      "cat": "Bẫy dễ nhầm PT",
+      "q": "Miền Bắc chi viện bao nhiêu % bộ đội, vũ khí và thực phẩm cho miền Nam? Tổng 2 lần chống chiến tranh phá hoại bắn rơi bao nhiêu máy bay?",
+      "a": "• Chi viện: <strong>80% bộ đội chủ lực</strong>, <strong>70% vũ khí và lương thực</strong>, <strong>65% thực phẩm</strong>.<br/>• 2 lần chống chiến tranh phá hoại: bắn rơi <strong>4.181 máy bay</strong>, bắn cháy <strong>271 tàu chiến</strong>. <em>(tr. 109–110)</em>"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q01",
+      "era": "e1",
+      "page": "tr. 17",
+      "q": "Mâu thuẫn cơ bản và chủ yếu nhất trong xã hội Việt Nam thuộc địa nửa phong kiến đầu thế kỷ XX là gì?",
+      "opts": [
+        "Mâu thuẫn giữa giai cấp nông dân với giai cấp địa chủ phong kiến",
+        "Mâu thuẫn giữa giai cấp công nhân với giai cấp tư sản",
+        "Mâu thuẫn giữa toàn thể dân tộc Việt Nam với thực dân Pháp và phong kiến phản động",
+        "Mâu thuẫn giữa tiểu tư sản trí thức với chính quyền thuộc địa"
+      ],
+      "ans": 2,
+      "exp": "Mâu thuẫn giữa toàn thể dân tộc Việt Nam với thực dân Pháp xâm lược và tay sai phong kiến phản động ngày càng gay gắt là mâu thuẫn chủ yếu nhất (tr. 17)."
+    },
+    {
+      "id": "q02",
+      "era": "e1",
+      "page": "tr. 25",
+      "q": "Chi bộ Cộng sản đầu tiên ở Việt Nam được thành lập vào thời gian nào và ở đâu?",
+      "opts": [
+        "Tháng 3-1929 tại số 5D phố Hàm Long (Hà Nội)",
+        "Ngày 17-6-1929 tại số 312 phố Khâm Thiên (Hà Nội)",
+        "Tháng 11-1929 tại Khánh Hội (Sài Gòn)",
+        "Tháng 6-1925 tại Quảng Châu (Trung Quốc)"
+      ],
+      "ans": 0,
+      "exp": "Tháng 3-1929, Chi bộ Cộng sản đầu tiên được thành lập tại nhà số 5D, phố Hàm Long, Hà Nội (tr. 25). 312 Khâm Thiên là nơi lập Đông Dương CS Đảng (17-6-1929)."
+    },
+    {
+      "id": "q03",
+      "era": "e1",
+      "page": "tr. 26–27",
+      "q": "Hội nghị hợp nhất thành lập Đảng Cộng sản Việt Nam (6/1–7/2/1930) tại Cửu Long (Hồng Kông) có sự tham dự của đại biểu những tổ chức cộng sản nào?",
+      "opts": [
+        "Cả 3 tổ chức: Đông Dương CS Đảng, An Nam CS Đảng và Đông Dương CS Liên đoàn",
+        "Đông Dương CS Đảng và An Nam CS Đảng",
+        "Đông Dương CS Đảng và Đông Dương CS Liên đoàn",
+        "An Nam CS Đảng và Hội Việt Nam Cách mạng thanh niên"
+      ],
+      "ans": 1,
+      "exp": "Hội nghị chỉ có 2 đại biểu Đông Dương CS Đảng (Trịnh Đình Cửu, Nguyễn Đức Cảnh) và 2 đại biểu An Nam CS Đảng (Châu Văn Liêm, Nguyễn Thiệu). Đông Dương CS Liên đoàn gia nhập sau vào ngày 24-2-1930 (tr. 27–28)."
+    },
+    {
+      "id": "q04",
+      "era": "e1",
+      "page": "tr. 26",
+      "q": "Quyết nghị lấy ngày 3-2 dương lịch hằng năm làm ngày kỷ niệm thành lập Đảng được thông qua tại Đại hội nào của Đảng?",
+      "opts": [
+        "Hội nghị thành lập Đảng (2-1930)",
+        "Đại hội đại biểu lần thứ I (3-1935)",
+        "Đại hội đại biểu toàn quốc lần thứ II (2-1951)",
+        "Đại hội đại biểu toàn quốc lần thứ III (9-1960)"
+      ],
+      "ans": 3,
+      "exp": "Đại hội đại biểu toàn quốc lần thứ III của Đảng (9-1960) quyết nghị lấy ngày 3 tháng 2 dương lịch hằng năm làm ngày kỷ niệm thành lập Đảng (tr. 26, chú thích 3)."
+    },
+    {
+      "id": "q05",
+      "era": "e1",
+      "page": "tr. 28",
+      "q": "Theo Giáo trình, Cương lĩnh chính trị đầu tiên của Đảng (2-1930) bao gồm những văn kiện nào?",
+      "opts": [
+        "Chánh cương vắn tắt của Đảng và Sách lược vắn tắt của Đảng",
+        "Chánh cương vắn tắt, Sách lược vắn tắt và Điều lệ vắn tắt",
+        "Cả 4 văn kiện thông qua tại Hội nghị thành lập Đảng",
+        "Luận cương chính trị và Chương trình tóm tắt"
+      ],
+      "ans": 0,
+      "exp": "Trong 4 văn kiện thông qua tại Hội nghị, hai văn kiện là Chánh cương vắn tắt và Sách lược vắn tắt hợp thành Cương lĩnh chính trị đầu tiên của Đảng (theo Thông báo 31-TB/TW, tr. 28)."
+    },
+    {
+      "id": "q06",
+      "era": "e1",
+      "page": "tr. 28",
+      "q": "Mục tiêu chiến lược của cách mạng Việt Nam được xác định trong Cương lĩnh chính trị đầu tiên (2-1930) là:",
+      "opts": [
+        "Làm cách mạng tư sản dân quyền có tính chất thổ địa và phản đế",
+        "Làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản",
+        "Đánh đổ phong kiến trước rồi mới đánh đổ thực dân Pháp",
+        "Xây dựng chế độ dân chủ nhân dân, hoàn thành công nghiệp hóa XHCN"
+      ],
+      "ans": 1,
+      "exp": "Cương lĩnh 2-1930 xác định: “chủ trương làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản” (tr. 28)."
+    },
+    {
+      "id": "q07",
+      "era": "e1",
+      "page": "tr. 28–29",
+      "q": "Trong Cương lĩnh chính trị đầu tiên (2-1930), nhiệm vụ nào được đặt ở vị trí hàng đầu?",
+      "opts": [
+        "Đánh đổ phong kiến, chia ruộng đất cho dân cày",
+        "Xóa bỏ chế độ bóc lột tư bản chủ nghĩa",
+        "Chống đế quốc, giành độc lập cho dân tộc",
+        "Phổ thông giáo dục theo công nông hóa"
+      ],
+      "ans": 2,
+      "exp": "Chống đế quốc và chống phong kiến là nhiệm vụ cơ bản, trong đó chống đế quốc, giành độc lập cho dân tộc được đặt ở vị trí hàng đầu (tr. 28–29)."
+    },
+    {
+      "id": "q08",
+      "era": "e1",
+      "page": "tr. 29",
+      "q": "Tổ chức chính trị nào bị Cương lĩnh chính trị đầu tiên (2-1930) nêu đích danh là đã ra mặt phản cách mạng nên kiên quyết phải đánh đổ?",
+      "opts": [
+        "Việt Nam Quốc dân đảng",
+        "Tân Việt Cách mạng đảng",
+        "Đảng Lập hiến",
+        "Đảng Thanh niên"
+      ],
+      "ans": 2,
+      "exp": "Cương lĩnh nêu rõ: “bộ phận nào đã ra mặt phản cách mạng (Đảng Lập hiến, v.v.) thì phải đánh đổ” (tr. 29)."
+    },
+    {
+      "id": "q09",
+      "era": "e1",
+      "page": "tr. 30",
+      "q": "Đảng Cộng sản Việt Nam ra đời là sản phẩm của sự kết hợp những yếu tố nào?",
+      "opts": [
+        "Chủ nghĩa Mác–Lênin với phong trào công nhân",
+        "Chủ nghĩa Mác–Lênin với phong trào yêu nước",
+        "Chủ nghĩa Mác–Lênin (tư tưởng Hồ Chí Minh) với phong trào công nhân và phong trào yêu nước Việt Nam",
+        "Tư tưởng dân chủ tư sản với phong trào công nhân và nông dân"
+      ],
+      "ans": 2,
+      "exp": "Đây là quy luật ra đời đặc thù của Đảng Cộng sản Việt Nam: sự kết hợp 3 yếu tố (chủ nghĩa Mác–Lênin + phong trào công nhân + phong trào yêu nước) (tr. 30)."
+    },
+    {
+      "id": "q10",
+      "era": "e1",
+      "page": "tr. 25",
+      "q": "Cơ quan ngôn luận của Đông Dương Cộng sản Đảng và An Nam Cộng sản Đảng (1929) lần lượt là:",
+      "opts": [
+        "Báo Thanh niên và báo Người cùng khổ",
+        "Báo Búa liềm và Tạp chí Bônsơvich",
+        "Báo Người lao khổ và báo Đỏ",
+        "Báo Cứu quốc và báo Cờ giải phóng"
+      ],
+      "ans": 1,
+      "exp": "Đông Dương CS Đảng ra báo Búa liềm; An Nam CS Đảng ra Tạp chí Bônsơvich (tr. 25)."
+    },
+    {
+      "id": "q11",
+      "era": "e2",
+      "page": "tr. 33–34",
+      "q": "Hội nghị Ban Chấp hành Trung ương lần thứ nhất (10-1930) đã quyết định những nội dung trọng đại nào?",
+      "opts": [
+        "Thông qua Luận cương chính trị, đổi tên thành Đảng CS Đông Dương, bầu Trần Phú làm Tổng Bí thư",
+        "Thông qua Cương lĩnh đầu tiên, lập Mặt trận Việt Minh, bầu Lê Hồng Phong làm Tổng Bí thư",
+        "Phát động phong trào dân chủ 1936–1939, bầu Hà Huy Tập làm Tổng Bí thư",
+        "Chuyển hướng chiến lược đặt GPDT lên hàng đầu, bầu Nguyễn Văn Cừ làm Tổng Bí thư"
+      ],
+      "ans": 0,
+      "exp": "Hội nghị TW 1 (14–31/10/1930 tại Hương Cảng) thông qua Luận cương chính trị, đổi tên thành Đảng Cộng sản Đông Dương, bầu Trần Phú làm Tổng Bí thư (tr. 33)."
+    },
+    {
+      "id": "q12",
+      "era": "e2",
+      "page": "tr. 34–35",
+      "q": "Hạn chế cốt lõi của Luận cương chính trị tháng 10-1930 so với Cương lĩnh chính trị đầu tiên (2-1930) là gì?",
+      "opts": [
+        "Không khẳng định vai trò lãnh đạo của Đảng Cộng sản",
+        "Không chủ trương bạo lực cách mạng và đoàn kết quốc tế",
+        "Không nêu rõ mâu thuẫn chủ yếu, nặng đấu tranh giai cấp/ruộng đất hơn GPDT, không có chiến lược đại đoàn kết dân tộc rộng rãi",
+        "Chủ trương thỏa hiệp với thực dân Pháp và phong kiến"
+      ],
+      "ans": 2,
+      "exp": "Do ảnh hưởng tư tưởng tả khuynh, Luận cương 10-1930 coi “vấn đề thổ địa là cái cốt”, chỉ lấy công–nông làm động lực, chưa đặt GPDT lên hàng đầu (tr. 34–35)."
+    },
+    {
+      "id": "q13",
+      "era": "e2",
+      "page": "tr. 35",
+      "q": "Tổ chức mặt trận dân tộc thống nhất đầu tiên do Thường vụ Trung ương Đảng chủ trương thành lập (18-11-1930) có tên là gì?",
+      "opts": [
+        "Mặt trận Dân chủ Đông Dương",
+        "Hội phản đế Đồng minh",
+        "Mặt trận Việt Minh",
+        "Mặt trận dân tộc thống nhất phản đế Đông Dương"
+      ],
+      "ans": 1,
+      "exp": "Ngày 18-11-1930, Thường vụ TW ra Chỉ thị thành lập “Hội phản đế Đồng minh” — tổ chức mặt trận đầu tiên (tr. 35)."
+    },
+    {
+      "id": "q14",
+      "era": "e2",
+      "page": "tr. 36",
+      "q": "Quốc tế Cộng sản ra Nghị quyết công nhận Đảng Cộng sản Đông Dương là một chi bộ độc lập vào thời điểm nào?",
+      "opts": [
+        "Ngày 3-2-1930",
+        "Ngày 11-4-1931",
+        "Ngày 15-6-1932",
+        "Tháng 3-1935"
+      ],
+      "ans": 1,
+      "exp": "Ngày 11-4-1931, Quốc tế Cộng sản ra Nghị quyết công nhận Đảng Cộng sản Đông Dương là chi bộ độc lập (tr. 36)."
+    },
+    {
+      "id": "q15",
+      "era": "e2",
+      "page": "tr. 37–38",
+      "q": "Đại hội đại biểu lần thứ nhất của Đảng (3-1935) họp ở đâu và bầu ai làm Tổng Bí thư?",
+      "opts": [
+        "Hương Cảng — Trần Phú",
+        "Thượng Hải — Hà Huy Tập",
+        "Ma Cao (Trung Quốc) — Lê Hồng Phong",
+        "Cao Bằng — Trường Chinh"
+      ],
+      "ans": 2,
+      "exp": "Đại hội I (3-1935) họp tại Ma Cao (Trung Quốc), bầu đồng chí Lê Hồng Phong làm Tổng Bí thư, đánh dấu sự phục hồi hệ thống tổ chức Đảng (tr. 37–38)."
+    },
+    {
+      "id": "q16",
+      "era": "e2",
+      "page": "tr. 38–39",
+      "q": "Nhiệm vụ trước mắt của cách mạng Đông Dương trong giai đoạn 1936–1939 (Hội nghị TW 2, 7-1936) là gì?",
+      "opts": [
+        "Đánh đuổi đế quốc Pháp và phát xít Nhật giành độc lập hoàn toàn",
+        "Chống phát xít, chống chiến tranh đế quốc, chống phản động thuộc địa và tay sai, đòi tự do, dân chủ, cơm áo, hòa bình",
+        "Tịch thu ruộng đất của địa chủ chia cho dân cày nghèo",
+        "Tổng khởi nghĩa vũ trang giành chính quyền về tay công–nông"
+      ],
+      "ans": 1,
+      "exp": "Hội nghị TW 2 (26-7-1936 tại Thượng Hải) xác định nhiệm vụ trước mắt là chống phát xít, chống chiến tranh đế quốc, chống phản động thuộc địa và tay sai, đòi tự do, dân chủ, cơm áo và hòa bình (tr. 38–39)."
+    },
+    {
+      "id": "q17",
+      "era": "e2",
+      "page": "tr. 39",
+      "q": "Văn kiện nào tháng 10-1936 đánh dấu bước đầu khắc phục hạn chế của Luận cương 10-1930 về mối quan hệ giữa giải phóng dân tộc và cách mạng điền địa?",
+      "opts": [
+        "Tự chỉ trích",
+        "Chung quanh vấn đề chiến sách mới",
+        "Chương trình hành động của Đảng CS Đông Dương",
+        "Vấn đề dân cày"
+      ],
+      "ans": 1,
+      "exp": "Văn kiện “Chung quanh vấn đề chiến sách mới” (10-1936) nêu rõ cuộc dân tộc giải phóng không nhất thiết kết chặt với cách mạng điền địa, bước đầu khắc phục hạn chế Luận cương 10-1930 (tr. 39–40)."
+    },
+    {
+      "id": "q18",
+      "era": "e2",
+      "page": "tr. 41",
+      "q": "Tác phẩm “Tự chỉ trích” (1939) có ý nghĩa lý luận sâu sắc về xây dựng Đảng là của ai?",
+      "opts": [
+        "Trường Chinh",
+        "Hà Huy Tập",
+        "Lê Hồng Phong",
+        "Tổng Bí thư Nguyễn Văn Cừ"
+      ],
+      "ans": 3,
+      "exp": "Năm 1939, Tổng Bí thư Nguyễn Văn Cừ xuất bản cuốn “Tự chỉ trích” về tự phê bình và phê bình trong xây dựng Đảng (tr. 41)."
+    },
+    {
+      "id": "q19",
+      "era": "e2",
+      "page": "tr. 43",
+      "q": "Hội nghị nào của Đảng mở đầu quá trình chuyển hướng chỉ đạo chiến lược (đặt quyền lợi dân tộc lên tối cao, tạm gác khẩu hiệu CM ruộng đất)?",
+      "opts": [
+        "Hội nghị TW 6 (11-1939) tại Bà Điểm, Hóc Môn, Gia Định",
+        "Hội nghị TW 7 (11-1940) tại Đình Bảng, Bắc Ninh",
+        "Hội nghị TW 8 (5-1941) tại Pác Bó, Cao Bằng",
+        "Hội nghị BTV TW (12-3-1945)"
+      ],
+      "ans": 0,
+      "exp": "Hội nghị TW 6 (11-1939) mở đầu chuyển hướng; TW 7 (11-1940) còn trăn trở; TW 8 (5-1941) hoàn chỉnh chuyển hướng (tr. 43–45)."
+    },
+    {
+      "id": "q20",
+      "era": "e2",
+      "page": "tr. 44–45",
+      "q": "Hội nghị Trung ương 8 (5-1941) do Nguyễn Ái Quốc chủ trì xác định nhiệm vụ trung tâm của Đảng và nhân dân là gì?",
+      "opts": [
+        "Tiến hành đồng thời cách mạng phản đế và cách mạng thổ địa",
+        "Chuẩn bị khởi nghĩa vũ trang",
+        "Đấu tranh công khai trên mặt trận nghị trường và báo chí",
+        "Phá kho thóc giải quyết nạn đói"
+      ],
+      "ans": 1,
+      "exp": "Hội nghị TW 8 (5-1941) xác định chuẩn bị khởi nghĩa vũ trang là nhiệm vụ trung tâm của Đảng và nhân dân, đi từ khởi nghĩa từng phần tiến tới tổng khởi nghĩa (tr. 45)."
+    },
+    {
+      "id": "q21",
+      "era": "e2",
+      "page": "tr. 47",
+      "q": "Ba nguyên tắc xây dựng nền văn hóa mới được nêu trong “Đề cương về văn hóa Việt Nam” (1943) là:",
+      "opts": [
+        "Độc lập, tự do, hạnh phúc",
+        "Tập trung, thống nhất, kịp thời",
+        "Dân tộc, khoa học, đại chúng",
+        "Toàn dân, toàn diện, lâu dài"
+      ],
+      "ans": 2,
+      "exp": "Đề cương về văn hóa Việt Nam (1943) xác định 3 nguyên tắc: dân tộc, khoa học và đại chúng (tr. 47)."
+    },
+    {
+      "id": "q22",
+      "era": "e2",
+      "page": "tr. 48",
+      "q": "Hai trận đánh thắng đầu tiên của Đội Việt Nam tuyên truyền giải phóng quân (thành lập 22-12-1944) là:",
+      "opts": [
+        "Bắc Sơn và Võ Nhai",
+        "Phai Khắt (25-12-1944) và Nà Ngần (26-12-1944)",
+        "Đông Khê và Thất Khê",
+        "Ba Tơ và Đô Lương"
+      ],
+      "ans": 1,
+      "exp": "Đội VNTTGPQ do Võ Nguyên Giáp tổ chức (22-12-1944) đã đánh thắng liên tiếp 2 trận Phai Khắt (25-12) và Nà Ngần (26-12-1944) (tr. 48)."
+    },
+    {
+      "id": "q23",
+      "era": "e2",
+      "page": "tr. 49–50",
+      "q": "Chỉ thị “Nhật, Pháp bắn nhau và hành động của chúng ta” (12-3-1945) xác định kẻ thù cụ thể, trước mắt và duy nhất là ai?",
+      "opts": [
+        "Thực dân Pháp và phát xít Nhật",
+        "Phát xít Nhật",
+        "Thực dân Pháp và chính phủ Trần Trọng Kim",
+        "Quân đội Đồng minh chuẩn bị vào Đông Dương"
+      ],
+      "ans": 1,
+      "exp": "Sau khi Nhật đảo chính Pháp (9-3-1945), Chỉ thị 12-3-1945 xác định kẻ thù cụ thể, trước mắt và duy nhất là phát xít Nhật; đổi khẩu hiệu thành “đánh đuổi phát xít Nhật” (tr. 49–50)."
+    },
+    {
+      "id": "q24",
+      "era": "e2",
+      "page": "tr. 52–53",
+      "q": "Ba nguyên tắc chỉ đạo Tổng khởi nghĩa được Hội nghị toàn quốc của Đảng ở Tân Trào (14–15/8/1945) đề ra là:",
+      "opts": [
+        "Nhanh chóng, bí mật, bất ngờ",
+        "Tập trung, thống nhất và kịp thời",
+        "Toàn dân, toàn diện và tự lực cánh sinh",
+        "Vũ trang, chính trị và binh vận"
+      ],
+      "ans": 1,
+      "exp": "Hội nghị toàn quốc của Đảng ở Tân Trào (14–15/8/1945) đề ra 3 nguyên tắc chỉ đạo khởi nghĩa: tập trung, thống nhất và kịp thời (tr. 52)."
+    },
+    {
+      "id": "q25",
+      "era": "e2",
+      "page": "tr. 53",
+      "q": "Bốn tỉnh giành được chính quyền sớm nhất trong cả nước (14 đến 18-8-1945) là:",
+      "opts": [
+        "Hà Nội, Huế, Sài Gòn, Đà Nẵng",
+        "Cao Bằng, Lạng Sơn, Thái Nguyên, Tuyên Quang",
+        "Hải Dương, Bắc Giang, Hà Tĩnh, Quảng Nam",
+        "Hải Phòng, Nam Định, Nghệ An, Bình Định"
+      ],
+      "ans": 2,
+      "exp": "Từ 14 đến 18-8-1945, 4 tỉnh giành chính quyền sớm nhất là Hải Dương, Bắc Giang, Hà Tĩnh, Quảng Nam (tr. 53)."
+    },
+    {
+      "id": "q26",
+      "era": "e2",
+      "page": "tr. 57–58",
+      "q": "Theo Giáo trình, vì sao tính chất dân chủ của Cách mạng Tháng Tám 1945 còn “chưa đầy đủ và sâu sắc”?",
+      "opts": [
+        "Vì chưa xóa bỏ được chế độ quân chủ chuyên chế",
+        "Vì chưa thành lập được nhà nước cộng hòa dân chủ",
+        "Vì mới giảm tô 25%, chưa làm cách mạng ruộng đất, chưa thực hiện khẩu hiệu “người cày có ruộng”",
+        "Vì chưa lôi kéo được tầng lớp trí thức và tư sản dân tộc"
+      ],
+      "ans": 2,
+      "exp": "CMT8 mới tịch thu một phần ruộng đất đế quốc, Việt gian, giảm tô 25%, chưa làm cách mạng ruộng đất nên quan hệ địa chủ–nông dân cơ bản vẫn như cũ (tr. 57–58)."
+    },
+    {
+      "id": "q27",
+      "era": "e3",
+      "page": "tr. 62",
+      "q": "Sau Cách mạng Tháng Tám 1945, thách thức lớn nhất và nghiêm trọng nhất đối với nước Việt Nam Dân chủ Cộng hòa là gì?",
+      "opts": [
+        "Nạn đói làm 2 triệu người chết và 95% dân số mù chữ",
+        "Hơn 20 vạn quân Tưởng kéo vào miền Bắc",
+        "Âm mưu và hành động quay trở lại thống trị Việt Nam một lần nữa của thực dân Pháp",
+        "Ngân khố quốc gia trống rỗng"
+      ],
+      "ans": 2,
+      "exp": "Giáo trình khẳng định rõ: thách thức lớn nhất, nghiêm trọng nhất lúc này là âm mưu, hành động quay trở lại thống trị Việt Nam một lần nữa của thực dân Pháp (tr. 62)."
+    },
+    {
+      "id": "q28",
+      "era": "e3",
+      "page": "tr. 63",
+      "q": "Chỉ thị “Kháng chiến kiến quốc” (25-11-1945) xác định khẩu hiệu đấu tranh và kẻ thù chính của ta là gì?",
+      "opts": [
+        "“Không có gì quý hơn độc lập, tự do” — Đế quốc Mỹ",
+        "“Dân tộc trên hết, Tổ quốc trên hết” — Thực dân Pháp xâm lược",
+        "“Đánh đuổi phát xít Nhật” — Quân Tưởng Giới Thạch",
+        "“Tất cả cho tiền tuyến” — Quân Anh và Pháp"
+      ],
+      "ans": 1,
+      "exp": "Chỉ thị Kháng chiến kiến quốc (25-11-1945) nêu khẩu hiệu “Dân tộc trên hết, Tổ quốc trên hết”, xác định kẻ thù chính là thực dân Pháp xâm lược (tr. 63)."
+    },
+    {
+      "id": "q29",
+      "era": "e3",
+      "page": "tr. 64–66",
+      "q": "Ngày 11-11-1945, Đảng ra thông cáo “tự ý tự giải tán” và chỉ để lại một bộ phận hoạt động công khai dưới danh nghĩa nào?",
+      "opts": [
+        "Hội Liên hiệp quốc dân Việt Nam",
+        "Đảng Lao động Việt Nam",
+        "Hội nghiên cứu chủ nghĩa Mác ở Đông Dương",
+        "Tổng bộ Việt Minh"
+      ],
+      "ans": 2,
+      "exp": "Để tránh mũi nhọn chống phá của quân Tưởng và tay sai, ngày 11-11-1945 Đảng rút vào bí mật, giữ hoạt động công khai dưới danh nghĩa “Hội nghiên cứu chủ nghĩa Mác ở Đông Dương” (tr. 66)."
+    },
+    {
+      "id": "q30",
+      "era": "e3",
+      "page": "tr. 64–65",
+      "q": "Cuộc Tổng tuyển cử bầu Quốc hội khóa I diễn ra vào ngày nào và bầu được bao nhiêu đại biểu?",
+      "opts": [
+        "Ngày 6-1-1946, bầu 333 đại biểu (>89% cử tri đi bầu)",
+        "Ngày 2-3-1946, bầu 403 đại biểu",
+        "Ngày 9-11-1946, bầu 333 đại biểu",
+        "Ngày 6-1-1946, bầu 250 đại biểu"
+      ],
+      "ans": 0,
+      "exp": "Ngày 6-1-1946, hơn 89% cử tri cả nước đi bầu, bầu ra 333 đại biểu Quốc hội khóa I (sau đó nhượng thêm 70 ghế không qua bầu cử cho Việt Quốc, Việt Cách) (tr. 64, 67)."
+    },
+    {
+      "id": "q31",
+      "era": "e3",
+      "page": "tr. 67–68",
+      "q": "Theo Hiệp định Sơ bộ (6-3-1946), Chính phủ Pháp công nhận Việt Nam là một:",
+      "opts": [
+        "Quốc gia hoàn toàn độc lập ngoài khối Liên hiệp Pháp",
+        "Quốc gia tự do nằm trong Liên bang Đông Dương thuộc khối Liên hiệp Pháp",
+        "Xứ tự trị thuộc địa của Pháp",
+        "Nước cộng hòa độc lập có chủ quyền toàn vẹn"
+      ],
+      "ans": 1,
+      "exp": "Hiệp định Sơ bộ (6-3-1946, ký tại Hà Nội giữa Hồ Chí Minh và J. Sainteny) công nhận VN là “quốc gia tự do” có chính phủ, nghị viện, tài chính, quân đội riêng nằm trong Liên bang Đông Dương thuộc khối Liên hiệp Pháp (tr. 67–68)."
+    },
+    {
+      "id": "q32",
+      "era": "e3",
+      "page": "tr. 67–68",
+      "q": "Chỉ thị nào được Thường vụ Trung ương Đảng ban hành ngay sau khi ký Hiệp định Sơ bộ (6-3-1946) 3 ngày?",
+      "opts": [
+        "Chỉ thị Kháng chiến kiến quốc (25-11-1945)",
+        "Chỉ thị Tình hình và chủ trương (3-3-1946)",
+        "Chỉ thị Hòa để tiến (9-3-1946)",
+        "Chỉ thị Toàn dân kháng chiến (12-12-1946)"
+      ],
+      "ans": 2,
+      "exp": "Ngày 3-3-1946 là Chỉ thị Tình hình và chủ trương (trước HĐ Sơ bộ 3 ngày); ngày 9-3-1946 là Chỉ thị Hòa để tiến (sau HĐ Sơ bộ 3 ngày) (tr. 67–68)."
+    },
+    {
+      "id": "q33",
+      "era": "e3",
+      "page": "tr. 68",
+      "q": "Trưởng phái đoàn Quốc hội Việt Nam đàm phán chính thức tại Hội nghị Fontainebleau (7–9/1946) là ai?",
+      "opts": [
+        "Chủ tịch Hồ Chí Minh",
+        "Phạm Văn Đồng",
+        "Võ Nguyên Giáp",
+        "Huỳnh Thúc Kháng"
+      ],
+      "ans": 1,
+      "exp": "Phạm Văn Đồng dẫn đầu phái đoàn đàm phán tại Hội nghị Fontainebleau (6-7 đến 10-9-1946); Hồ Chí Minh sang thăm chính thức Pháp với tư cách thượng khách và ký Tạm ước 14-9 tại Marseill (tr. 68)."
+    },
+    {
+      "id": "q34",
+      "era": "e3",
+      "page": "tr. 71",
+      "q": "Hội nghị Ban Thường vụ Trung ương Đảng mở rộng quyết định phát động toàn quốc kháng chiến (18-12-1946) họp tại đâu?",
+      "opts": [
+        "Làng Đình Bảng (Từ Sơn, Bắc Ninh)",
+        "Tân Trào (Tuyên Quang)",
+        "Làng Vạn Phúc (Hà Đông)",
+        "Chiêm Hóa (Tuyên Quang)"
+      ],
+      "ans": 2,
+      "exp": "Ngày 18-12-1946, Hội nghị BTV TW mở rộng họp tại làng Vạn Phúc, Hà Đông quyết định phát động toàn quốc kháng chiến (tr. 71)."
+    },
+    {
+      "id": "q35",
+      "era": "e3",
+      "page": "tr. 72–73",
+      "q": "Trong Đường lối kháng chiến chống thực dân Pháp, đâu là “tư tưởng chỉ đạo chiến lược của Đảng”?",
+      "opts": [
+        "Kháng chiến toàn dân",
+        "Kháng chiến toàn diện",
+        "Kháng chiến lâu dài",
+        "Kháng chiến dựa vào sức mình là chính"
+      ],
+      "ans": 2,
+      "exp": "Giáo trình nêu rõ: Kháng chiến lâu dài là tư tưởng chỉ đạo chiến lược của Đảng (lấy thời gian là lực lượng vật chất để chuyển hóa yếu thành mạnh) (tr. 72–73)."
+    },
+    {
+      "id": "q36",
+      "era": "e3",
+      "page": "tr. 74",
+      "q": "Thắng lợi của Chiến dịch Việt Bắc Thu – Đông 1947 (75 ngày đêm) có ý nghĩa chiến lược quan trọng nhất là:",
+      "opts": [
+        "Kết thúc thời kỳ chiến đấu trong vòng vây",
+        "Bảo toàn cơ quan đầu não và đánh bại âm mưu “đánh nhanh, thắng nhanh” của thực dân Pháp",
+        "Đập tan hoàn toàn Kế hoạch Nava",
+        "Buộc Pháp phải ký Hiệp định Giơnevơ"
+      ],
+      "ans": 1,
+      "exp": "Chiến thắng Việt Bắc Thu–Đông 1947 (kết thúc 21-12-1947) bảo toàn cơ quan đầu não, căn cứ địa và đánh bại hoàn toàn kế hoạch “đánh nhanh, thắng nhanh” của Pháp (tr. 74)."
+    },
+    {
+      "id": "q37",
+      "era": "e3",
+      "page": "tr. 75, 77",
+      "q": "Chiến dịch quân sự lớn, quan trọng đầu tiên do quân ta chủ động mở trong kháng chiến chống Pháp, giúp “kết thúc thời kỳ chiến đấu trong vòng vây” là:",
+      "opts": [
+        "Chiến dịch Việt Bắc Thu – Đông 1947",
+        "Chiến dịch Biên giới Thu – Đông 1950",
+        "Chiến dịch Hòa Bình 1951",
+        "Chiến dịch Tây Bắc 1952"
+      ],
+      "ans": 1,
+      "exp": "Chiến dịch Biên giới Thu–Đông 1950 (16-9 đến 17-10-1950, 30 ngày đêm) là chiến dịch lớn đầu tiên ta chủ động mở, đích thân Hồ Chí Minh chỉ đạo, kết thúc thời kỳ chiến đấu trong vòng vây (tr. 77)."
+    },
+    {
+      "id": "q38",
+      "era": "e3",
+      "page": "tr. 77–80",
+      "q": "Tại Đại hội đại biểu toàn quốc lần thứ II của Đảng (2-1951), Đảng ra hoạt động công khai với tên gọi mới là gì?",
+      "opts": [
+        "Đảng Cộng sản Việt Nam",
+        "Đảng Cộng sản Đông Dương",
+        "Đảng Lao động Việt Nam",
+        "Đảng Nhân dân cách mạng Việt Nam"
+      ],
+      "ans": 2,
+      "exp": "Đại hội II (11–19/2/1951 tại Chiêm Hóa, Tuyên Quang) quyết định tách 3 Đảng ở 3 nước Đông Dương; ở VN lấy tên Đảng Lao động Việt Nam, bầu Hồ Chí Minh làm Chủ tịch Đảng, Trường Chinh làm Tổng Bí thư (tr. 78–80)."
+    },
+    {
+      "id": "q39",
+      "era": "e3",
+      "page": "tr. 78–79",
+      "q": "Chính cương của Đảng Lao động Việt Nam (2-1951) xác định nền tảng của động lực cách mạng Việt Nam gồm những lực lượng nào?",
+      "opts": [
+        "Công nhân và nông dân",
+        "Giai cấp công, giai cấp nông và lao động trí óc",
+        "Công nhân, nông dân và tiểu tư sản",
+        "Bốn giai cấp: công, nông, tiểu tư sản, tư sản dân tộc"
+      ],
+      "ans": 1,
+      "exp": "Động lực gồm 4 giai cấp + thân sĩ yêu nước, nhưng NỀN TẢNG của động lực là: giai cấp công, giai cấp nông và lao động trí óc (tr. 79)."
+    },
+    {
+      "id": "q40",
+      "era": "e3",
+      "page": "tr. 81",
+      "q": "Cương lĩnh ruộng đất (23 điều) và Luật Cải cách ruộng đất lần lượt được thông qua vào thời gian nào?",
+      "opts": [
+        "Tháng 1-1953 và tháng 11-1953",
+        "Tháng 11-1953 (TW 5) và ngày 4-12-1953 (Quốc hội khóa I kỳ họp thứ 3)",
+        "Tháng 2-1951 và tháng 4-1952",
+        "Tháng 12-1953 và tháng 10-1956"
+      ],
+      "ans": 1,
+      "exp": "Hội nghị TW 5 & HN toàn quốc lần I (11-1953) thông qua Cương lĩnh ruộng đất 23 điều; ngày 4-12-1953 Quốc hội thông qua Luật CCRĐ (19-12-1953 Hồ Chí Minh ký ban hành) (tr. 81)."
+    },
+    {
+      "id": "q41",
+      "era": "e3",
+      "page": "tr. 82–83",
+      "q": "Phương châm tác chiến của ta trong Chiến dịch Điện Biên Phủ (13-3 đến 7-5-1954, 56 ngày đêm) là gì?",
+      "opts": [
+        "Đánh nhanh, thắng nhanh",
+        "Thần tốc, táo bạo, bất ngờ, chắc thắng",
+        "Đánh chắc, tiến chắc, đánh chắc thắng",
+        "Vây lấn, tấn công đồng loạt"
+      ],
+      "ans": 2,
+      "exp": "Ta tập trung ~5 vạn quân thực hiện phương châm “đánh chắc, tiến chắc”, “đánh chắc thắng” qua 56 ngày đêm, 3 đợt tiến công, bắt sống tướng Đờ Cátơri lúc 17h30 ngày 7-5-1954 (tr. 83)."
+    },
+    {
+      "id": "q42",
+      "era": "e3",
+      "page": "tr. 84–85",
+      "q": "Ý nghĩa pháp lý quốc tế nổi bật của Hiệp định Giơnevơ (21-7-1954) là gì?",
+      "opts": [
+        "Là văn bản đầu tiên buộc Mỹ ký cam kết rút toàn bộ quân viễn chinh",
+        "Là văn bản pháp lý quốc tế đầu tiên công nhận các quyền dân tộc cơ bản của Việt Nam, Lào và Campuchia",
+        "Chấm dứt vĩnh viễn sự chia cắt hai miền đất nước",
+        "Công nhận Việt Nam là quốc gia tự do trong khối Liên hiệp Pháp"
+      ],
+      "ans": 1,
+      "exp": "Hiệp định Giơnevơ (21-7-1954) là văn bản pháp lý quốc tế đầu tiên công nhận độc lập, chủ quyền, thống nhất và toàn vẹn lãnh thổ của VN, Lào, Campuchia (Mỹ không ký Tuyên bố cuối cùng) (tr. 84–85)."
+    },
+    {
+      "id": "q43",
+      "era": "e4",
+      "page": "tr. 90–91",
+      "q": "Hội nghị nào ngay tháng 7-1954 đã chỉ rõ “đế quốc Mỹ đang trở thành kẻ thù chính và trực tiếp của nhân dân Đông Dương”?",
+      "opts": [
+        "Hội nghị TW 6 khóa II (15–17/7/1954)",
+        "Hội nghị TW 7 khóa II (3-1955)",
+        "Hội nghị TW 10 khóa II (9-1956)",
+        "Hội nghị TW 15 khóa II (1-1959)"
+      ],
+      "ans": 0,
+      "exp": "Hội nghị TW 6 (15–17/7/1954) chỉ rõ Mỹ là kẻ thù chính và trực tiếp của nhân dân Đông Dương; đồng thời chuyển từ đấu tranh quân sự sang đấu tranh chính trị ở miền Nam (tr. 91)."
+    },
+    {
+      "id": "q44",
+      "era": "e4",
+      "page": "tr. 90",
+      "q": "Ba nguyên tắc hợp tác hóa nông nghiệp ở miền Bắc được Hội nghị TW 16 (4-1959) thông qua là:",
+      "opts": [
+        "Tập trung, thống nhất, kịp thời",
+        "Tự nguyện, cùng có lợi, quản lý dân chủ",
+        "Cơ giới hóa, điện khí hóa, thủy lợi hóa",
+        "Tịch thu, trưng thu, trưng mua"
+      ],
+      "ans": 1,
+      "exp": "Hội nghị TW 16 (4-1959) đề ra 3 nguyên tắc hợp tác hóa nông nghiệp: tự nguyện, cùng có lợi, quản lý dân chủ; và cải tạo hòa bình tư sản qua công tư hợp doanh (tr. 90)."
+    },
+    {
+      "id": "q45",
+      "era": "e4",
+      "page": "tr. 92–93",
+      "q": "Văn kiện nào tháng 1-1959 mở đường cho cách mạng miền Nam sử dụng bạo lực cách mạng với 2 lực lượng chính trị và vũ trang?",
+      "opts": [
+        "Đề cương đường lối CM VN ở miền Nam (8-1956)",
+        "Nghị quyết Hội nghị TW 15 khóa II (1-1959)",
+        "Nghị quyết Đại hội III (9-1960)",
+        "Nghị quyết Hội nghị TW 9 khóa III (12-1963)"
+      ],
+      "ans": 1,
+      "exp": "Nghị quyết TW 15 (1-1959) chủ trương sử dụng bạo lực cách mạng với 2 lực lượng chính trị và vũ trang tiến tới khởi nghĩa vũ trang giành chính quyền -> tạo đà trực tiếp cho Đồng Khởi (tr. 93)."
+    },
+    {
+      "id": "q46",
+      "era": "e4",
+      "page": "tr. 93–94",
+      "q": "Phong trào Đồng Khởi (17-1-1960 tại Mỏ Cày, Bến Tre do Nguyễn Thị Định lãnh đạo) có ý nghĩa bước ngoặt gì?",
+      "opts": [
+        "Làm phá sản hoàn toàn chiến lược Chiến tranh đặc biệt",
+        "Chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công, từ khởi nghĩa từng phần sang chiến tranh cách mạng",
+        "Buộc Mỹ phải chấm dứt ném bom miền Bắc",
+        "Chấm dứt hoàn toàn chế độ Ngô Đình Diệm"
+      ],
+      "ans": 1,
+      "exp": "Đồng Khởi (17-1-1960) là bước nhảy vọt chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công, từ khởi nghĩa từng phần sang chiến tranh cách mạng (tr. 94)."
+    },
+    {
+      "id": "q47",
+      "era": "e4",
+      "page": "tr. 94",
+      "q": "Theo đường lối Đại hội III của Đảng (9-1960), cách mạng XHCN ở miền Bắc và cách mạng DTDCND ở miền Nam lần lượt giữ vai trò gì?",
+      "opts": [
+        "Miền Bắc quyết định trực tiếp — Miền Nam quyết định nhất",
+        "Miền Bắc quyết định nhất — Miền Nam quyết định trực tiếp",
+        "Cả hai miền đều giữ vai trò quyết định trực tiếp",
+        "Miền Bắc là tiền tuyến lớn — Miền Nam là hậu phương lớn"
+      ],
+      "ans": 1,
+      "exp": "Đại hội III (9-1960) xác định: Cách mạng XHCN ở miền Bắc giữ vai trò QUYẾT ĐỊNH NHẤT đối với toàn bộ CMVN; Cách mạng DTDCND ở miền Nam giữ vai trò QUYẾT ĐỊNH TRỰC TIẾP đối với sự nghiệp giải phóng miền Nam (tr. 94)."
+    },
+    {
+      "id": "q48",
+      "era": "e4",
+      "page": "tr. 95–96",
+      "q": "Đại hội III (9-1960) xác định nhiệm vụ trung tâm trong suốt thời kỳ quá độ lên CNXH ở miền Bắc là gì?",
+      "opts": [
+        "Cải cách ruộng đất triệt để",
+        "Công nghiệp hóa xã hội chủ nghĩa",
+        "Xây dựng kinh tế thị trường định hướng XHCN",
+        "Xóa nạn mù chữ và cải tạo hòa bình"
+      ],
+      "ans": 1,
+      "exp": "Đại hội III xác định công nghiệp hóa XHCN là nhiệm vụ trung tâm (ưu tiên phát triển công nghiệp nặng một cách hợp lý, đồng thời ra sức phát triển nông nghiệp và công nghiệp nhẹ) (tr. 95–96)."
+    },
+    {
+      "id": "q49",
+      "era": "e4",
+      "page": "tr. 97",
+      "q": "Trong Kế hoạch 5 năm lần thứ nhất (1961–1965), các ngọn cờ thi đua tiêu biểu trong Nông nghiệp, Công nghiệp và Giáo dục lần lượt là:",
+      "opts": [
+        "Ba sẵn sàng — Ba đảm đang — Ba nhất",
+        "Đại Phong (Quảng Bình) — Duyên Hải (Hải Phòng) — Bắc Lý (Hà Nam)",
+        "Thành Công — Đại Phong — Duyên Hải",
+        "Tay cày tay súng — Tay búa tay súng — Bắc Lý"
+      ],
+      "ans": 1,
+      "exp": "Nông nghiệp: HTX Đại Phong (Quảng Bình); Công nghiệp: Nhà máy cơ khí Duyên Hải (Hải Phòng); Tiểu thủ CN: Thành Công (Thanh Hóa); Giáo dục: Trường cấp II Bắc Lý (Hà Nam); Quân đội: “Ba nhất” (tr. 97)."
+    },
+    {
+      "id": "q50",
+      "era": "e4",
+      "page": "tr. 98",
+      "q": "Phương châm đấu tranh trên 3 vùng chiến lược ở miền Nam (1961–1965) quy định vùng đô thị lấy hình thức nào là chủ yếu?",
+      "opts": [
+        "Đấu tranh vũ trang là chủ yếu",
+        "Kết hợp song song vũ trang và chính trị",
+        "Đấu tranh chính trị là chủ yếu",
+        "Đấu tranh binh vận là chủ yếu"
+      ],
+      "ans": 2,
+      "exp": "Rừng núi: vũ trang là chủ yếu; Nông thôn đồng bằng: kết hợp vũ trang và chính trị; Đô thị: chính trị là chủ yếu (tr. 98)."
+    },
+    {
+      "id": "q51",
+      "era": "e4",
+      "page": "tr. 99",
+      "q": "Chuỗi chiến thắng tiêu biểu nào đã làm phá sản hoàn toàn chiến lược “Chiến tranh đặc biệt” (1961–1965) của Mỹ?",
+      "opts": [
+        "Núi Thành, Vạn Tường, Plâyme",
+        "Ấp Bắc (1963), Bình Giã (12-1964), Ba Gia (5-1965), Đồng Xoài (7-1965)",
+        "Đường 9 – Nam Lào (1971), Thành cổ Quảng Trị (1972)",
+        "Phước Long, Buôn Ma Thuột, Huế – Đà Nẵng"
+      ],
+      "ans": 1,
+      "exp": "Từ Ấp Bắc (2-1-1963) đến các chiến thắng Bình Giã (12-1964), Ba Gia (5-1965), Đồng Xoài (7-1965) với phương châm “2 chân, 3 mũi, 3 vùng”, chiến lược “Chiến tranh đặc biệt” phá sản hoàn toàn (tr. 99–100)."
+    },
+    {
+      "id": "q52",
+      "era": "e4",
+      "page": "tr. 101–102",
+      "q": "Khẩu hiệu chung của nhân dân cả nước được đề ra tại Hội nghị TW 11 (3-1965) và TW 12 (12-1965) là gì?",
+      "opts": [
+        "“Dân tộc trên hết, Tổ quốc trên hết”",
+        "“Tất cả để đánh thắng giặc Mỹ xâm lược”",
+        "“Mỗi người làm việc bằng hai”",
+        "“Thần tốc, táo bạo, bất ngờ, chắc thắng”"
+      ],
+      "ans": 1,
+      "exp": "Hội nghị TW 11 & 12 (1965) phát động kháng chiến chống Mỹ trên cả nước với khẩu hiệu chung: “Tất cả để đánh thắng giặc Mỹ xâm lược” (tr. 102)."
+    },
+    {
+      "id": "q53",
+      "era": "e4",
+      "page": "tr. 106",
+      "q": "Hội nghị Trung ương 13 khóa III (28-1-1967) có quyết định quan trọng nào tạo bước ngoặt phối hợp đấu tranh?",
+      "opts": [
+        "Quyết định tổng công kích – tổng khởi nghĩa Tết Mậu Thân",
+        "Quyết định mở mặt trận ngoại giao, mở ra cục diện “vừa đánh, vừa đàm”",
+        "Chủ trương lấy nông thôn làm hướng tiến công chính",
+        "Chuyển sang tích cực phản công sau Hiệp định Paris"
+      ],
+      "ans": 1,
+      "exp": "Ngày 28-1-1967, Hội nghị TW 13 quyết định mở mặt trận ngoại giao, mở ra cục diện “vừa đánh, vừa đàm” (tr. 106)."
+    },
+    {
+      "id": "q54",
+      "era": "e4",
+      "page": "tr. 107–108",
+      "q": "Sự kiện nào đánh thẳng vào ý chí xâm lược của Mỹ, làm phá sản chiến lược “Chiến tranh cục bộ” và buộc Mỹ chấp nhận đàm phán Paris?",
+      "opts": [
+        "Chiến thắng Vạn Tường (8-1965)",
+        "Tổng tiến công và nổi dậy Tết Mậu Thân 1968",
+        "Chiến thắng Đường 9 – Nam Lào (1971)",
+        "Cuộc tiến công chiến lược Xuân – Hè 1972"
+      ],
+      "ans": 1,
+      "exp": "Tổng tiến công và nổi dậy Tết Mậu Thân 1968 (đêm 30 rạng 31-1-1968) làm phá sản “Chiến tranh cục bộ”, buộc Mỹ đàm phán Paris (13-5-1968) và chấm dứt không điều kiện ném bom miền Bắc lần 1 (1-11-1968) (tr. 104, 107)."
+    },
+    {
+      "id": "q55",
+      "era": "e4",
+      "page": "tr. 110",
+      "q": "Ba nguyên tắc trụ cột của “Học thuyết Níchxơn” (nền tảng chiến lược “Việt Nam hóa chiến tranh”) là gì?",
+      "opts": [
+        "Tìm diệt, bình định, trực thăng vận",
+        "Cùng chia sẻ, sức mạnh của Mỹ, sẵn sàng thương lượng",
+        "Cố vấn Mỹ, vũ khí Mỹ, ấp chiến lược",
+        "Mỹ hóa, hòa hoãn, bao vây kinh tế"
+      ],
+      "ans": 1,
+      "exp": "Học thuyết Níchxơn dựa trên 3 nguyên tắc trụ cột: “cùng chia sẻ”, “sức mạnh của Mỹ”, “sẵn sàng thương lượng” nhằm “dùng người Việt Nam đánh người Việt Nam” (tr. 110)."
+    },
+    {
+      "id": "q56",
+      "era": "e4",
+      "page": "tr. 109",
+      "q": "Theo Giáo trình 2019, trận “Điện Biên Phủ trên không” (18 đến 30-12-1972) đã bắn rơi bao nhiêu máy bay Mỹ, trong đó có bao nhiêu B.52?",
+      "opts": [
+        "81 máy bay, trong đó có 34 B.52",
+        "84 máy bay, trong đó có 34 máy bay B.52 và 5 máy bay F.111A",
+        "74 máy bay, trong đó có 24 B.52",
+        "100 máy bay, trong đó có 43 B.52"
+      ],
+      "ans": 1,
+      "exp": "Giáo trình tr. 109 ghi chính xác: từ 18 đến 30-12-1972, bắn rơi 84 máy bay (34 B.52 và 5 F.111A), bắt sống 43 giặc lái."
+    },
+    {
+      "id": "q57",
+      "era": "e4",
+      "page": "tr. 112–113",
+      "q": "Trước hành động phá hoại Hiệp định Paris (27-1-1973) của chính quyền Sài Gòn, Hội nghị Trung ương 21 (7-1973) đã khẳng định điều gì?",
+      "opts": [
+        "Tạm ngừng đấu tranh vũ trang để giữ gìn Hiệp định Paris",
+        "Con đường cách mạng miền Nam vẫn là con đường bạo lực cách mạng, tư tưởng chỉ đạo là tích cực phản công",
+        "Chỉ đấu tranh chính trị tại các đô thị lớn",
+        "Hoãn giải phóng miền Nam sang kế hoạch 5 năm sau"
+      ],
+      "ans": 1,
+      "exp": "Hội nghị TW 21 (7-1973) khẳng định con đường cách mạng miền Nam là con đường bạo lực cách mạng, nắm vững thời cơ, giữ vững chiến lược tiến công, tư tưởng chỉ đạo là tích cực phản công (tr. 112–113)."
+    },
+    {
+      "id": "q58",
+      "era": "e4",
+      "page": "tr. 113",
+      "q": "Chiến thắng nào ngày 6-1-1975 có ý nghĩa như một “đòn thăm dò chiến lược”, chứng tỏ quân ngụy không thể chiếm lại và Mỹ không thể quay trở lại?",
+      "opts": [
+        "Chiến thắng Buôn Ma Thuột",
+        "Chiến thắng Phước Long",
+        "Chiến thắng Huế – Đà Nẵng",
+        "Chiến thắng Xuân Lộc"
+      ],
+      "ans": 1,
+      "exp": "Chiến thắng giải phóng tỉnh Phước Long (6-1-1975) là “đòn thăm dò chiến lược” giúp Bộ Chính trị củng cố quyết tâm giải phóng miền Nam (tr. 113)."
+    },
+    {
+      "id": "q59",
+      "era": "e4",
+      "page": "tr. 114",
+      "q": "Bộ Tư lệnh Chiến dịch Hồ Chí Minh (26-4 đến 30-4-1975) gồm các đồng chí nào?",
+      "opts": [
+        "Võ Nguyên Giáp (Tư lệnh), Lê Duẩn (Chính ủy)",
+        "Văn Tiến Dũng (Tư lệnh), Phạm Hùng (Chính ủy), Trần Văn Trà (Phó Tư lệnh)",
+        "Nguyễn Chí Thanh (Tư lệnh), Nguyễn Văn Linh (Chính ủy)",
+        "Hoàng Văn Thái (Tư lệnh), Trường Chinh (Chính ủy)"
+      ],
+      "ans": 1,
+      "exp": "Bộ Tư lệnh Chiến dịch Hồ Chí Minh: Đại tướng Văn Tiến Dũng (Tư lệnh), đồng chí Phạm Hùng (Chính ủy), đồng chí Trần Văn Trà (Phó Tư lệnh) (tr. 114)."
+    },
+    {
+      "id": "q60",
+      "era": "e4",
+      "page": "tr. 115",
+      "q": "Đánh giá nổi tiếng “Năm tháng sẽ trôi qua, nhưng thắng lợi của nhân dân ta trong sự nghiệp kháng chiến chống Mỹ, cứu nước mãi mãi được ghi vào lịch sử dân tộc ta như một trong những trang chói lọi nhất...” trích từ văn kiện nào?",
+      "opts": [
+        "Nghị quyết Đại hội III (9-1960)",
+        "Nghị quyết Hội nghị TW 21 (7-1973)",
+        "Văn kiện Đại hội đại biểu toàn quốc lần thứ IV (12-1976)",
+        "Di chúc của Chủ tịch Hồ Chí Minh (1969)"
+      ],
+      "ans": 2,
+      "exp": "Câu đánh giá kinh điển này được trích trong Văn kiện Đại hội đại biểu toàn quốc lần thứ IV của Đảng (tháng 12-1976) (tr. 115)."
+    }
+  ]
+};
+
+    // ====== APP STATE & PERSISTENCE ======
+    const STORAGE_KEY = 'lsd_1930_1975_state_v1';
+    const defaultState = {
+      theme: 'light',
+      masteredTimeline: [],
+      fcKnown: [],
+      fcHard: [],
+      quizAnswers: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch { return { ...defaultState }; }
+    }
+
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    // UI Filters
+    let activeEra = 'all';
+    let tlHotOnly = false;
+    let tlHideDate = false;
+    let tlHideEvent = false;
+    let tlUnmasteredOnly = false;
+    let tlQuery = '';
+
+    let activeDefCat = 'all';
+    let defQuery = '';
+
+    let activeFcCat = 'all';
+    let fcOnlyUnknown = false;
+    let fcDeck = [];
+    let fcIndex = 0;
+
+    let activeQuizEra = 'all';
+    let quizDeck = [];
+    let quizIndex = 0;
+    let quizWrongOnly = false;
+
+    const $ = (id) => document.getElementById(id);
+
+    function norm(str) {
+      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      $('themeBtn').textContent = state.theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+    }
+
+    function updateMasteredProgress() {
+      const total = STUDY_DATA.timeline.length;
+      const done = state.masteredTimeline.length;
+      $('masteredCount').textContent = `${done}/${total}`;
+      $('masteredFill').style.width = total ? `${Math.round((done / total) * 100)}%` : '0%';
+    }
+
+    // ====== TABS ======
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        $('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    $('themeBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+
+    $('printBtn').addEventListener('click', () => window.print());
+
+    // ====== TAB 1: TIMELINE ======
+    function renderEras() {
+      const grid = $('eraGrid');
+      const allCount = STUDY_DATA.timeline.length;
+      const cards = [
+        { id: 'all', years: '1930 – 1975', title: 'Toàn bộ giai đoạn', color: '#b91c1c', count: allCount, pages: 'Tr. 14–116' },
+        ...STUDY_DATA.eras.map(e => ({
+          ...e,
+          count: STUDY_DATA.timeline.filter(t => t.era === e.id).length
+        }))
+      ];
+      grid.innerHTML = cards.map(c => `
+        <div class="era-card ${activeEra === c.id ? 'active' : ''}" data-era="${c.id}" style="--era-color:${c.color}">
+          <div class="era-years">${c.years}</div>
+          <div class="era-title">${c.title}</div>
+          <div class="era-meta">${c.count} mốc • ${c.pages}</div>
+        </div>
+      `).join('');
+      grid.querySelectorAll('.era-card').forEach(el => {
+        el.addEventListener('click', () => {
+          activeEra = el.dataset.era;
+          renderEras();
+          renderTimeline();
+        });
+      });
+    }
+
+    function renderTimeline() {
+      const q = norm(tlQuery);
+      const list = STUDY_DATA.timeline.filter(item => {
+        if (activeEra !== 'all' && item.era !== activeEra) return false;
+        if (tlHotOnly && !item.hot) return false;
+        if (tlUnmasteredOnly && state.masteredTimeline.includes(item.id)) return false;
+        if (q) {
+          const hay = norm(`${item.date} ${item.title} ${item.summary} ${(item.bullets || []).join(' ')} ${item.note || ''}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = $('timelineList');
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">Không tìm thấy mốc thời gian phù hợp với bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const isDone = state.masteredTimeline.includes(item.id);
+        const eraObj = STUDY_DATA.eras.find(e => e.id === item.era);
+        return `
+          <article class="tl-item ${item.hot ? 'must-know' : ''} ${isDone ? 'mastered' : ''}">
+            <span class="tl-dot"></span>
+            <div class="tl-head">
+              <div class="tl-left">
+                <span class="date-badge ${tlHideDate ? 'blurred' : ''}" onclick="this.classList.toggle('revealed')" title="Nhấp để hiện/ẩn ngày">${item.date}</span>
+                ${item.hot ? '<span class="tag hot">⭐ Trọng tâm PT</span>' : ''}
+                ${eraObj ? `<span class="tag">${eraObj.short}</span>` : ''}
+                ${item.page ? `<span class="tag page">${item.page}</span>` : ''}
+              </div>
+              <button class="master-btn ${isDone ? 'done' : ''}" data-id="${item.id}">
+                ${isDone ? '✓ Đã thuộc' : '○ Đánh dấu thuộc'}
+              </button>
+            </div>
+            <div class="${tlHideEvent ? 'blurred' : ''}" onclick="${tlHideEvent ? "this.classList.toggle('revealed')" : ''}">
+              <div class="tl-title">${item.title}</div>
+              <div class="tl-body">
+                ${item.summary ? `<p>${item.summary}</p>` : ''}
+                ${item.bullets && item.bullets.length ? `<ul>${item.bullets.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+              </div>
+              ${item.note ? `<div class="tl-note">💡 <strong>Mẹo nhớ / Bẫy PT:</strong> ${item.note}</div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.master-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          if (state.masteredTimeline.includes(id)) {
+            state.masteredTimeline = state.masteredTimeline.filter(x => x !== id);
+          } else {
+            state.masteredTimeline.push(id);
+          }
+          saveState();
+          updateMasteredProgress();
+          renderTimeline();
+        });
+      });
+    }
+
+    $('tlSearch').addEventListener('input', (e) => { tlQuery = e.target.value; renderTimeline(); });
+    $('tlHotToggle').addEventListener('click', (e) => { tlHotOnly = !tlHotOnly; e.target.classList.toggle('active', tlHotOnly); renderTimeline(); });
+    $('tlHideDateToggle').addEventListener('click', (e) => { tlHideDate = !tlHideDate; e.target.classList.toggle('active', tlHideDate); renderTimeline(); });
+    $('tlHideEventToggle').addEventListener('click', (e) => { tlHideEvent = !tlHideEvent; e.target.classList.toggle('active', tlHideEvent); renderTimeline(); });
+    $('tlUnmasteredToggle').addEventListener('click', (e) => { tlUnmasteredOnly = !tlUnmasteredOnly; e.target.classList.toggle('active', tlUnmasteredOnly); renderTimeline(); });
+
+    // ====== TAB 2: DEFINITIONS & DOCUMENTS ======
+    function renderDefFilters() {
+      const cats = ['all', ...new Set(STUDY_DATA.definitions.map(d => d.cat))];
+      $('defFilters').innerHTML = cats.map(c => `
+        <button class="pill-btn ${activeDefCat === c ? 'active' : ''}" data-cat="${c}">
+          ${c === 'all' ? 'Tất cả' : c}
+        </button>
+      `).join('');
+      $('defFilters').querySelectorAll('.pill-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          activeDefCat = b.dataset.cat;
+          renderDefFilters();
+          renderDefinitions();
+        });
+      });
+    }
+
+    function renderDefinitions() {
+      const q = norm(defQuery);
+      const list = STUDY_DATA.definitions.filter(d => {
+        if (activeDefCat !== 'all' && d.cat !== activeDefCat) return false;
+        if (q) {
+          const hay = norm(`${d.cat} ${d.title} ${d.body} ${(d.points || []).join(' ')} ${d.quote || ''} ${d.tip || ''}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const grid = $('defGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">Không có mục nào khớp với từ khóa.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(d => `
+        <article class="def-card ${d.wide ? 'wide' : ''}">
+          <div class="def-header">
+            <div>
+              <span class="def-cat">${d.cat}</span>
+              <h3 class="def-title">${d.title}</h3>
+            </div>
+            ${d.page ? `<span class="tag page">${d.page}</span>` : ''}
+          </div>
+          <div class="def-content">
+            ${d.body ? `<p>${d.body}</p>` : ''}
+            ${d.points && d.points.length ? `<ul>${d.points.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}
+          </div>
+          ${d.quote ? `<div class="quote-box">${d.quote}</div>` : ''}
+          ${d.tip ? `<div class="pt-tip">🎯 <strong>Lưu ý PT:</strong> ${d.tip}</div>` : ''}
+        </article>
+      `).join('');
+    }
+
+    $('defSearch').addEventListener('input', (e) => { defQuery = e.target.value; renderDefinitions(); });
+
+    // ====== TAB 3: COMPARISONS ======
+    function renderComparisons() {
+      $('compList').innerHTML = STUDY_DATA.comparisons.map(c => `
+        <section class="comp-card">
+          <h3>${c.title} ${c.page ? `<span class="tag page">${c.page}</span>` : ''}</h3>
+          <p class="comp-sub">${c.subtitle}</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>${c.headers.map(h => `<th>${h}</th>`).join('')}</tr>
+              </thead>
+              <tbody>
+                ${c.rows.map(r => `<tr>${r.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `).join('');
+    }
+
+    // ====== TAB 4: FLASHCARDS ======
+    function buildFcDeck(shuffle = false) {
+      let arr = STUDY_DATA.flashcards.filter(f => {
+        if (activeFcCat !== 'all' && f.cat !== activeFcCat) return false;
+        if (fcOnlyUnknown && state.fcKnown.includes(f.id)) return false;
+        return true;
+      });
+      if (shuffle) arr = [...arr].sort(() => Math.random() - 0.5);
+      fcDeck = arr;
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function renderFcFilters() {
+      const cats = ['all', ...new Set(STUDY_DATA.flashcards.map(f => f.cat))];
+      $('fcFilters').innerHTML = cats.map(c => `
+        <button class="pill-btn ${activeFcCat === c ? 'active' : ''}" data-cat="${c}">
+          ${c === 'all' ? 'Tất cả thẻ' : c}
+        </button>
+      `).join('');
+      $('fcFilters').querySelectorAll('.pill-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          activeFcCat = b.dataset.cat;
+          renderFcFilters();
+          buildFcDeck();
+        });
+      });
+    }
+
+    function renderFlashcard() {
+      const card = $('fcCard');
+      card.classList.remove('flipped');
+      if (!fcDeck.length) {
+        $('fcCat').textContent = 'Hoàn thành';
+        $('fcCounter').textContent = '0 / 0';
+        $('fcCounterBack').textContent = '0 / 0';
+        $('fcQ').textContent = '🎉 Bạn đã thuộc hết các thẻ trong nhóm này! Bấm "Chỉ ôn chưa nhớ" để xem lại toàn bộ.';
+        $('fcA').innerHTML = '';
+        return;
+      }
+      const item = fcDeck[fcIndex];
+      const known = state.fcKnown.includes(item.id);
+      $('fcCat').textContent = `${item.cat}${known ? ' • ✅ Đã nhớ' : ''}`;
+      $('fcCounter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+      $('fcCounterBack').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+      $('fcQ').innerHTML = item.q;
+      $('fcA').innerHTML = item.a;
+    }
+
+    $('fcCard').addEventListener('click', () => $('fcCard').classList.toggle('flipped'));
+    $('fcPrev').addEventListener('click', () => { if (!fcDeck.length) return; fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); });
+    $('fcNext').addEventListener('click', () => { if (!fcDeck.length) return; fcIndex = (fcIndex + 1) % fcDeck.length; renderFlashcard(); });
+    $('fcMarkKnown').addEventListener('click', () => {
+      if (!fcDeck.length) return;
+      const id = fcDeck[fcIndex].id;
+      if (!state.fcKnown.includes(id)) state.fcKnown.push(id);
+      state.fcHard = state.fcHard.filter(x => x !== id);
+      saveState();
+      if (fcOnlyUnknown) { buildFcDeck(); } else { fcIndex = (fcIndex + 1) % fcDeck.length; renderFlashcard(); }
+    });
+    $('fcMarkHard').addEventListener('click', () => {
+      if (!fcDeck.length) return;
+      const id = fcDeck[fcIndex].id;
+      state.fcKnown = state.fcKnown.filter(x => x !== id);
+      if (!state.fcHard.includes(id)) state.fcHard.push(id);
+      saveState();
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    });
+    $('fcOnlyUnknown').addEventListener('click', (e) => {
+      fcOnlyUnknown = !fcOnlyUnknown;
+      e.target.classList.toggle('active', fcOnlyUnknown);
+      buildFcDeck();
+    });
+    $('fcShuffle').addEventListener('click', () => buildFcDeck(true));
+
+    // ====== TAB 5: QUIZ ======
+    function renderQuizFilters() {
+      const opts = [
+        { id: 'all', label: 'Tất cả (1930–1975)' },
+        ...STUDY_DATA.eras.map(e => ({ id: e.id, label: e.short }))
+      ];
+      $('quizFilters').innerHTML = opts.map(o => `
+        <button class="pill-btn ${activeQuizEra === o.id ? 'active' : ''}" data-era="${o.id}">${o.label}</button>
+      `).join('');
+      $('quizFilters').querySelectorAll('.pill-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          activeQuizEra = b.dataset.era;
+          quizWrongOnly = false;
+          $('quizWrongOnlyBtn').classList.remove('active');
+          renderQuizFilters();
+          buildQuizDeck();
+        });
+      });
+    }
+
+    function buildQuizDeck(shuffle = false) {
+      let arr = STUDY_DATA.quiz.filter(q => {
+        if (activeQuizEra !== 'all' && q.era !== activeQuizEra) return false;
+        if (quizWrongOnly) {
+          const ans = state.quizAnswers[q.id];
+          return ans !== undefined && ans !== q.ans;
+        }
+        return true;
+      });
+      if (shuffle) arr = [...arr].sort(() => Math.random() - 0.5);
+      quizDeck = arr;
+      quizIndex = 0;
+      renderQuiz();
+    }
+
+    function updateQuizStats() {
+      const total = quizDeck.length;
+      let done = 0, ok = 0, bad = 0;
+      quizDeck.forEach(q => {
+        const a = state.quizAnswers[q.id];
+        if (a !== undefined) {
+          done++;
+          if (a === q.ans) ok++; else bad++;
+        }
+      });
+      $('qStatDone').textContent = `${done}/${total}`;
+      $('qStatCorrect').textContent = ok;
+      $('qStatWrong').textContent = bad;
+      $('qStatScore').textContent = done ? `${Math.round((ok / done) * 100)}%` : '0%';
+    }
+
+    function renderQuiz() {
+      updateQuizStats();
+      if (!quizDeck.length) {
+        $('quizEraBadge').textContent = 'Thông báo';
+        $('quizIdxBadge').textContent = '0 / 0';
+        $('quizQ').textContent = quizWrongOnly
+          ? '🎉 Hiện chưa có câu sai nào trong bộ lọc này!'
+          : 'Không có câu hỏi nào.';
+        $('quizOpts').innerHTML = '';
+        $('quizExplain').classList.remove('show');
+        $('quizNavGrid').innerHTML = '';
+        return;
+      }
+      const q = quizDeck[quizIndex];
+      const eraObj = STUDY_DATA.eras.find(e => e.id === q.era);
+      const chosen = state.quizAnswers[q.id];
+      const letters = ['A', 'B', 'C', 'D'];
+
+      $('quizEraBadge').textContent = eraObj ? eraObj.title : 'Tổng hợp';
+      $('quizIdxBadge').textContent = `Câu ${quizIndex + 1} / ${quizDeck.length}${q.page ? ' • ' + q.page : ''}`;
+      $('quizQ').textContent = q.q;
+
+      $('quizOpts').innerHTML = q.opts.map((opt, idx) => {
+        let cls = '';
+        if (chosen !== undefined) {
+          if (idx === q.ans) cls = 'correct';
+          else if (idx === chosen) cls = 'wrong';
+        }
+        return `
+          <button class="quiz-opt ${cls}" data-idx="${idx}" ${chosen !== undefined ? 'disabled' : ''}>
+            <span class="opt-letter">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      $('quizOpts').querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.quizAnswers[q.id] = Number(btn.dataset.idx);
+          saveState();
+          renderQuiz();
+        });
+      });
+
+      const exp = $('quizExplain');
+      if (chosen !== undefined) {
+        const isOk = chosen === q.ans;
+        exp.innerHTML = `<strong>${isOk ? '✅ Chính xác!' : '❌ Chưa chính xác — Đáp án đúng là ' + letters[q.ans] + '.'}</strong><br/>${q.exp}`;
+        exp.classList.add('show');
+      } else {
+        exp.classList.remove('show');
+      }
+
+      $('quizPrevBtn').disabled = quizIndex === 0;
+      $('quizNextBtn').disabled = quizIndex === quizDeck.length - 1;
+
+      $('quizNavGrid').innerHTML = quizDeck.map((item, idx) => {
+        const a = state.quizAnswers[item.id];
+        let cls = idx === quizIndex ? 'current' : '';
+        if (a !== undefined) cls += a === item.ans ? ' ok' : ' bad';
+        return `<button class="q-dot ${cls}" data-idx="${idx}">${idx + 1}</button>`;
+      }).join('');
+
+      $('quizNavGrid').querySelectorAll('.q-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          quizIndex = Number(dot.dataset.idx);
+          renderQuiz();
+        });
+      });
+    }
+
+    $('quizPrevBtn').addEventListener('click', () => { if (quizIndex > 0) { quizIndex--; renderQuiz(); } });
+    $('quizNextBtn').addEventListener('click', () => { if (quizIndex < quizDeck.length - 1) { quizIndex++; renderQuiz(); } });
+    $('quizShuffleBtn').addEventListener('click', () => buildQuizDeck(true));
+    $('quizWrongOnlyBtn').addEventListener('click', (e) => {
+      quizWrongOnly = !quizWrongOnly;
+      e.target.classList.toggle('active', quizWrongOnly);
+      buildQuizDeck();
+    });
+    $('quizResetBtn').addEventListener('click', () => {
+      if (!confirm('Xóa toàn bộ kết quả trắc nghiệm để làm lại từ đầu?')) return;
+      state.quizAnswers = {};
+      saveState();
+      quizWrongOnly = false;
+      $('quizWrongOnlyBtn').classList.remove('active');
+      buildQuizDeck();
+    });
+
+    // Keyboard shortcuts for Flashcards & Quiz
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      const fcActive = $('tab-flashcards').classList.contains('active');
+      const qActive = $('tab-quiz').classList.contains('active');
+      if (fcActive) {
+        if (e.code === 'Space') { e.preventDefault(); $('fcCard').classList.toggle('flipped'); }
+        if (e.key === 'ArrowRight') $('fcNext').click();
+        if (e.key === 'ArrowLeft') $('fcPrev').click();
+        if (e.key === '1') $('fcMarkHard').click();
+        if (e.key === '2') $('fcMarkKnown').click();
+      } else if (qActive) {
+        if (e.key === 'ArrowRight') $('quizNextBtn').click();
+        if (e.key === 'ArrowLeft') $('quizPrevBtn').click();
+      }
+    });
+
+    // ====== INIT ======
+    function initApp() {
+      applyTheme();
+      $('cnt-timeline').textContent = STUDY_DATA.timeline.length;
+      $('cnt-def').textContent = STUDY_DATA.definitions.length;
+      $('cnt-comp').textContent = STUDY_DATA.comparisons.length;
+      $('cnt-fc').textContent = STUDY_DATA.flashcards.length;
+      $('cnt-quiz').textContent = STUDY_DATA.quiz.length;
+      updateMasteredProgress();
+      renderEras();
+      renderTimeline();
+      renderDefFilters();
+      renderDefinitions();
+      renderComparisons();
+      renderFcFilters();
+      buildFcDeck();
+      renderQuizFilters();
+      buildQuizDeck();
+    }
+
+    if (typeof STUDY_DATA !== 'undefined') initApp();
+  </script>
+</body>
+</html>
